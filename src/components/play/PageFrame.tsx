@@ -10,16 +10,23 @@ interface Props {
   title: string;
   /** Go back to the list of videos instead of the start screen. */
   toVideos?: boolean;
+  /** Replaces the single column with another layout. */
+  className?: string;
   children: ReactNode;
 }
 
-/** The header and column shared by every screen other than the game. */
-export function PageFrame({ title, toVideos, children }: Props) {
+/** The header and layout shared by every screen other than the game. */
+export function PageFrame({
+  title,
+  toVideos,
+  className = 'dk-page',
+  children,
+}: Props) {
   const { t } = useTranslation();
   const openHome = useGameStore(s => s.openHome);
   const showPanel = usePlaySettings(s => s.showPanel);
   return (
-    <div className="dk-page">
+    <div className={className}>
       <header className="dk-top">
         {toVideos ? (
           <Link
