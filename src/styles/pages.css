@@ -253,6 +253,8 @@
   }
   .dk-page .dk-progress li {
     grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
     align-content: start;
     gap: 6px;
     padding: 14px;
