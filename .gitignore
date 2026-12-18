@@ -45,3 +45,7 @@ Thumbs.db
 # Testing
 coverage/
 .nyc_output/
+
+# Agent harness working files
+.claude/tasks/
+.claude/worktrees/
