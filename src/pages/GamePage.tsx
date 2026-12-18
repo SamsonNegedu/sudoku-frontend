@@ -9,25 +9,10 @@ export function GamePage() {
     isGeneratingPuzzle,
     showCompletionAnimation,
     showMistakesModal,
-    hideCompletionAnimation,
     continueWithUnlimitedMistakes,
     restartCurrentGame,
     startNewGame,
   } = useGameStore()
-
-  const formatCompletionTime = () => {
-    if (!currentGame?.startTime || !currentGame?.currentTime) return '00:00'
-
-    const totalElapsedMs = new Date(currentGame.currentTime).getTime() -
-      new Date(currentGame.startTime).getTime() -
-      (currentGame.totalPausedTime || 0)
-
-    const totalElapsedSeconds = Math.floor(totalElapsedMs / 1000)
-    const minutes = Math.floor(totalElapsedSeconds / 60)
-    const seconds = totalElapsedSeconds % 60
-
-    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
-  }
 
   // Show welcome/loading screen if no active game
   if (!currentGame) {

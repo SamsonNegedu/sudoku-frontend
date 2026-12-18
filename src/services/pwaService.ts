@@ -12,7 +12,6 @@ export interface BeforeInstallPromptEvent extends Event {
 class PWAService {
   private deferredPrompt: BeforeInstallPromptEvent | null = null;
   private installCallbacks: ((canInstall: boolean) => void)[] = [];
-  private updateCallbacks: ((needsUpdate: boolean) => void)[] = [];
 
   constructor() {
     this.setupInstallPrompt();
@@ -38,7 +37,7 @@ class PWAService {
     const isIOS = /iphone|ipad|ipod/.test(userAgent);
     const isAndroid = /android/.test(userAgent);
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
-    const isInWebAppiOS = (window.navigator as any).standalone === true;
+    const isInWebAppiOS = (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
     return {
       isIOS,
@@ -97,19 +96,8 @@ class PWAService {
     };
   }
 
-  public onUpdateAvailable(callback: (needsUpdate: boolean) => void) {
-    this.updateCallbacks.push(callback);
-    return () => {
-      this.updateCallbacks = this.updateCallbacks.filter(cb => cb !== callback);
-    };
-  }
-
   private notifyInstallListeners(canInstall: boolean) {
     this.installCallbacks.forEach(callback => callback(canInstall));
-  }
-
-  private notifyUpdateListeners(needsUpdate: boolean) {
-    this.updateCallbacks.forEach(callback => callback(needsUpdate));
   }
 
   public isInstalled(): boolean {

@@ -26,7 +26,7 @@ export const HintDisplay: React.FC<HintDisplayProps> = ({
       role="alert"
       aria-live="polite"
     >
-      <Card className={`${getHintColor(hint)} border-2 shadow-xl`}>
+      <Card className={`${getHintColor()} border-2 shadow-xl`}>
         <div className="p-2 lg:p-4">
           <HintHeader hint={hint} onClose={onClose} />
           <HintContent hint={hint} onClose={onClose} />

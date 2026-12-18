@@ -1,10 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { LearningProvider, useLearning } from '../../contexts/LearningContext';
-import { TechniqueDetail } from './TechniqueDetail';
+import { LearningProvider, useLearning } from '../../../../contexts/LearningContext';
+import { TechniqueDetail } from '../TechniqueDetail';
 import { TechniqueGrid } from './TechniqueGrid';
 import { LevelFilter } from './LevelFilter';
-import { useTechniqueFiltering } from '../../hooks/useTechniqueFiltering';
+import { useTechniqueFiltering } from '../../../../hooks/useTechniqueFiltering';
 import {
     PlayIcon,
     ReaderIcon,

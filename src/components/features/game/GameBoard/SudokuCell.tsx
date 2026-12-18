@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/context-menu';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Pencil1Icon, TrashIcon, LightningBoltIcon } from '@radix-ui/react-icons';
-import type { SudokuCell as CellType, SudokuBoard } from '../../../../types/';
+import type { SudokuCell as CellType } from '../../../../types/';
 
 // Forward ref wrapper for cell content to work with Radix UI triggers
 const CellContentWrapper = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(

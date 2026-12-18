@@ -26,14 +26,13 @@ The glossary and ADRs do not exist yet; create them at these paths when first ne
 
 ## Commands
 
-Run from the repo root, after `npm ci` if `node_modules` is missing. Results below were observed on 2026-12-18 at `2a6601b`; update a line when its check is repaired.
+Run from the repo root, after `npm ci` if `node_modules` is missing.
 
-- Format: `npx prettier --write <files>` (124 files under `src` are unformatted, so touching one can reformat all of it)
-- Lint: `npx eslint <files>`; add no new errors (baseline for `npm run lint`: 10 errors, 3 warnings)
-- Typecheck or build: `npm run build` (bundles only, does not check types)
-- Typecheck: broken, not a gate. `npm run type-check` passes without checking any file (root `tsconfig.json` has `files: []`); `tsconfig.app.json` uses options TypeScript 5.2.2 does not know, and has type errors under 5.9
-- Unit tests (one file): `npx vitest run --maxWorkers=2 <file>`; broken, not a gate. `src/test/setup.ts` is missing, and 6 tests in `analyticsStore.test.ts` fail once it is stubbed
-- Full local CI: `npm run build`, plus the lint rule above on touched files
+- Format: `npx prettier --write <files>` (most files under `src` are unformatted, so touching one can reformat all of it)
+- Lint: `npx eslint <files>`; whole repo `npm run lint`, which allows no warnings
+- Typecheck or build: `npm run type-check`; `npm run build` runs it first
+- Unit tests (one file): `npx vitest run --maxWorkers=2 <file>`
+- Full local CI: `npm run ci`
 - Heavy-command limits: `--maxWorkers=2` for vitest
 
 ## Worktrees and servers

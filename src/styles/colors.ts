@@ -287,17 +287,6 @@ export const componentColors = {
  */
 
 /**
- * Get a color value by path
- * @example getColor('primary', 500) => '#3b82f6'
- */
-export function getColor(
-  category: keyof typeof colors,
-  shade: keyof typeof colors.primary
-): string {
-  return colors[category][shade];
-}
-
-/**
  * Generate gradient classes
  */
 export const gradients = {

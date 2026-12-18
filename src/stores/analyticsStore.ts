@@ -109,6 +109,11 @@ const calculateOverallStats = (gamesPlayed: GameAnalytics[]): OverallStats => {
   };
 };
 
+interface ProgressDataGetter {
+  (difficulty: Difficulty): DifficultyProgressData | null;
+  (): Record<Difficulty, DifficultyProgressData> | null;
+}
+
 interface AnalyticsStore {
   // State
   currentGameAnalytics: GameAnalytics | null;
@@ -143,12 +148,7 @@ interface AnalyticsStore {
   getGameInsights: (gameId?: string) => AnalyticsInsight[];
   getUserInsights: () => AnalyticsInsight[];
   getTechniqueInsights: () => Record<string, unknown>[];
-  getProgressData: (
-    difficulty?: Difficulty
-  ) =>
-    | DifficultyProgressData
-    | Record<Difficulty, DifficultyProgressData>
-    | null;
+  getProgressData: ProgressDataGetter;
   // Privacy
   clearAllData: () => void;
 }
@@ -364,7 +364,8 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
         }
 
         // Ensure we have user analytics without causing recursive calls
-        let userAnalytics = state.userAnalytics;
+        // Read again: abandoning the previous game above just updated the history.
+        let userAnalytics = get().userAnalytics;
         if (!userAnalytics) {
           // Create user analytics inline instead of calling initializeUser
           const newUser: UserAnalytics = {
@@ -797,15 +798,14 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
           updatedUserAnalytics.gamesPlayed
         );
 
-        // Use setTimeout to break the synchronous update cycle
-        setTimeout(() => {
-          set({
-            currentGameAnalytics: null,
-            userAnalytics: updatedUserAnalytics,
-            isRecording: false,
-            cellHesitationTracker: new Map(),
-          });
-        }, 0);
+        // Must stay synchronous: startGameRecording abandons the old game and
+        // then sets the new one, so a late reset would wipe the new recording.
+        set({
+          currentGameAnalytics: null,
+          userAnalytics: updatedUserAnalytics,
+          isRecording: false,
+          cellHesitationTracker: new Map(),
+        });
       },
 
       stopGameRecording: () => {
@@ -1065,7 +1065,7 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
         });
       },
 
-      getProgressData: (difficulty?: Difficulty) => {
+      getProgressData: ((difficulty?: Difficulty) => {
         const state = get();
         if (!state.userAnalytics) return null;
 
@@ -1180,7 +1180,7 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
         });
 
         return result;
-      },
+      }) as ProgressDataGetter,
 
       clearAllData: () => {
         set({
