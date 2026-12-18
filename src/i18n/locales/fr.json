@@ -162,11 +162,8 @@
     "skills": "Ce qui vous ralentit",
     "practise": "C'est ici que vos longues pauses sont les plus fréquentes : {{skill}}.",
     "toLesson": "Voir la leçon",
-    "skillsHow": "Votre temps habituel jusqu'à l'étape suivante, selon la technique la plus simple sur la grille. Sur vos 10 derniers sudokus résolus.",
+    "skillsHow": "Votre temps habituel jusqu'à l'étape suivante, sur vos 10 derniers sudokus résolus.",
     "skillsEmpty": "Résolvez un sudoku pour voir quelles techniques vous prennent le plus de temps.",
-    "tooFew": "Pas encore assez",
-    "long": "Longues pauses : {{n}}",
-    "square": "Une case allumée vaut 10 secondes.",
     "total": "Résolues : {{solved}} sur {{games}}.",
     "averageTime": "Temps moyen : {{time}}."
   },

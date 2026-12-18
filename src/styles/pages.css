@@ -252,55 +252,27 @@
 }
 .dk-skills a {
   height: 100%;
-  min-height: 116px;
+  min-height: 88px;
   padding: 14px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-content: start;
-  align-items: center;
-  gap: 2px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
   border-radius: 14px;
   background: var(--tile, var(--well));
   color: var(--on, var(--fg-dim));
 }
-.dk-skills i {
-  grid-area: 1 / 1;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 8px;
-  display: grid;
-  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
-  gap: 2px;
-}
-.dk-skills u {
-  border-radius: 3px;
-  background: color-mix(in srgb, currentColor 18%, transparent);
-}
-.dk-skills [data-on='true'] {
-  background: currentColor;
-}
-.dk-skills strong {
-  grid-area: 1 / 2;
-  align-self: start;
-  max-width: 5.5em;
-  text-align: right;
+.dk-skills b {
+  text-wrap: balance;
   font-size: calc(16px * var(--t));
-  font-weight: 700;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-/* A time, not the words for too few */
-.dk-skills [data-time='true'] {
-  font-size: calc(21px * var(--t));
-  line-height: 1;
-}
-.dk-skills :is(b, small) {
-  grid-column: 1 / -1;
-  font-size: calc(16px * var(--t));
+  font-weight: 600;
   line-height: 1.2;
 }
-.dk-skills b {
-  font-weight: 600;
+.dk-skills strong {
+  font-size: calc(24px * var(--t));
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 /* The one to practise looks like the selected square in a game */
 .dk-skills [data-top='true'] {

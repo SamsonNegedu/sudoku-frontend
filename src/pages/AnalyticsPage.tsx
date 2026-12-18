@@ -15,19 +15,6 @@ import { usePlaySettings } from '../stores/playSettingsStore';
 
 const RECENT = 10;
 const SQUARES = 81;
-/** What one square of a skill's box stands for. The texts name it too. */
-const SQUARE_MS = 10_000;
-
-/** A sudoku box as a clock: the longer it takes, the more squares are lit. */
-function TimeBox({ ms }: { ms: number }) {
-  return (
-    <i aria-hidden="true">
-      {Array.from({ length: 9 }, (_, n) => (
-        <u key={n} data-on={ms > n * SQUARE_MS} />
-      ))}
-    </i>
-  );
-}
 
 export function AnalyticsPage() {
   const { t, i18n } = useTranslation();
@@ -123,13 +110,7 @@ export function AnalyticsPage() {
                   </Link>
                 </>
               )}
-              {skills.length ? (
-                <p>
-                  {t('stats.skillsHow')} {t('stats.square')}
-                </p>
-              ) : (
-                <p>{t('stats.skillsEmpty')}</p>
-              )}
+              <p>{t(skills.length ? 'stats.skillsHow' : 'stats.skillsEmpty')}</p>
             </div>
             <ul className="dk-skills">
               {LESSONS.map(lesson => {
@@ -142,18 +123,8 @@ export function AnalyticsPage() {
                       data-level={met && lesson.level}
                       data-top={!!met && met === practise}
                     >
-                      <TimeBox ms={met?.usual ?? 0} />
                       <b>{skillName(lesson)}</b>
-                      {met && (
-                        <strong data-time={met.usual !== null}>
-                          {met.usual === null
-                            ? t('stats.tooFew')
-                            : clock(met.usual)}
-                        </strong>
-                      )}
-                      {!!met?.long && (
-                        <small>{t('stats.long', { n: met.long })}</small>
-                      )}
+                      {!!met?.usual && <strong>{clock(met.usual)}</strong>}
                     </Link>
                   </li>
                 );

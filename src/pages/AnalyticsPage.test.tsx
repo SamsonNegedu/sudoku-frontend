@@ -64,7 +64,7 @@ describe('statistics', () => {
       screen.getByRole('link', { name: 'Open lesson' }).getAttribute('href')
     ).toBe('/learn/nakedPair');
     const row = screen.getByRole('link', { name: /^Naked pair/ });
-    expect(row.textContent).toMatch(/1:20.*Long stops: 2/);
+    expect(row.textContent).toBe('Naked pair1:20');
   });
 
   it('coach AC-32: older games without timing say how to fill it', () => {

@@ -162,11 +162,8 @@
     "skills": "Was dich bremst",
     "practise": "Hier hast du am häufigsten lange pausiert: {{skill}}.",
     "toLesson": "Zur Lektion",
-    "skillsHow": "Deine übliche Zeit bis zum nächsten Schritt, je nach leichtester Technik auf dem Brett. Aus deinen letzten 10 gelösten Rätseln.",
+    "skillsHow": "Deine übliche Zeit bis zum nächsten Schritt, aus deinen letzten 10 gelösten Rätseln.",
     "skillsEmpty": "Löse ein Rätsel und sieh, welche Techniken dich am meisten Zeit kosten.",
-    "tooFew": "Noch zu wenige",
-    "long": "Lange Pausen: {{n}}",
-    "square": "Ein helles Feld sind 10 Sekunden.",
     "total": "Gelöst: {{solved}} von {{games}}.",
     "averageTime": "Mittlere Zeit: {{time}}."
   },

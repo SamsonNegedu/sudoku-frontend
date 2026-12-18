@@ -79,7 +79,7 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 
 **Statistics**
 
-- **AC-30**: Given solved games with timing, then Statistics lists every skill the player met in the last 10 of them, easiest first, each with the usual time to the next step (from three stops on) and the number of long stops as defined in AC-11, and each opens its lesson. Skills not met yet are shown as empty squares.
+- **AC-30**: Given solved games with timing, then Statistics lists every skill the player met in the last 10 of them, easiest first, each with only its name and, from three stops on, the usual time to the next step, and each opens its lesson. Skills not met yet are shown as empty squares.
 - **AC-31**: Given a skill with at least two long stops, then Statistics suggests the lesson of the skill at which the largest share of stops was long; otherwise it suggests nothing.
 - **AC-32**: Given only games from before timing was kept, then Statistics says how to fill this part instead of showing it empty.
 
