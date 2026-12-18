@@ -220,24 +220,56 @@ const xyWing: Finder = function* (options) {
   }
 };
 
-const FINDERS: Finder[] = [
-  hiddenSingle,
-  nakedSingle,
-  crossing('pointing'),
-  crossing('boxLine'),
-  nakedPair,
-  hiddenPair,
-  fish('xWing', 2),
-  xyWing,
-  fish('swordfish', 3),
+const FINDERS: [Skill, Finder][] = [
+  ['hiddenSingle', hiddenSingle],
+  ['nakedSingle', nakedSingle],
+  ['pointing', crossing('pointing')],
+  ['boxLine', crossing('boxLine')],
+  ['nakedPair', nakedPair],
+  ['hiddenPair', hiddenPair],
+  ['xWing', fish('xWing', 2)],
+  ['xyWing', xyWing],
+  ['swordfish', fish('swordfish', 3)],
 ];
 
 /** The easiest step that gets anywhere, or null if no skill does. */
-export function nextStep(options: Options): Step | null {
-  for (const find of FINDERS)
+export function nextStep(options: Options, not: Skill[] = []): Step | null {
+  for (const [skill, find] of FINDERS) {
+    if (not.includes(skill)) continue;
     for (const step of find(options))
       if (step.place || step.removes.length) return step;
+  }
   return null;
+}
+
+/**
+ * Every step from the first to the last, or null if the skills are not enough.
+ * Leave skills out to learn whether a puzzle needs them.
+ */
+export function solveBySkill(
+  puzzle: number[],
+  not: Skill[] = []
+): Step[] | null {
+  const b: Board = { values: puzzle, notes: [] };
+  const options = CELLS.map(i => candidates(b, i));
+  let left = puzzle.filter(v => !v).length;
+  const steps: Step[] = [];
+  while (left) {
+    const step = nextStep(options, not);
+    if (!step) return null;
+    steps.push(step);
+    for (const { cell, digit } of step.removes)
+      options[cell] = options[cell].filter(d => d !== digit);
+    if (step.place) {
+      const { cell, digit } = step.place;
+      left--;
+      for (const i of CELLS)
+        if (i === cell) options[i] = [];
+        else if (options[i].includes(digit) && related(i, cell))
+          options[i] = options[i].filter(d => d !== digit);
+    }
+  }
+  return steps;
 }
 
 /**

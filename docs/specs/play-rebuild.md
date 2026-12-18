@@ -65,7 +65,7 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 - Selection, armed digit and note mode are view state, kept out of the saved board.
 - Layout responds to available space, not device names.
 - One set of design tokens drives colour, size and motion. One component library remains; the Radix Themes and Tailwind overlap goes.
-- Puzzle generation runs in a web worker. Analytics and videos load only when opened.
+- Puzzles are stored with the app, graded by the solver (see `coach.md`). Analytics and videos load only when opened.
 - The current storage keys stay; older saves are migrated when read.
 - Visual direction: the Dock look, chosen from three prototypes. One control panel holds a Digit/Notes switch, the actions and the keys. Each key shows its remaining count as a number, and erase is labelled.
 - Colour carries meaning, so digits do not each get their own colour. The left- or right-handed choice lives in settings.

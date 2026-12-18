@@ -9,7 +9,6 @@ import {
   note,
   place,
 } from '../board';
-import { countSolutions, makePuzzle } from '../puzzle';
 import { elapsed, loadGame, readBoard, readSolution } from '../save';
 import oldSave from './save-before-rebuild.json';
 
@@ -66,28 +65,6 @@ describe('rules', () => {
       new Set(completedCells(almost, place(almost, 80, 9), SOLUTION)).size
     ).toBe(21);
     expect(completedCells(almost, place(almost, 80, 1), SOLUTION)).toEqual([]);
-  });
-});
-
-describe('puzzles', () => {
-  it('counts solutions', () => {
-    expect(countSolutions(PUZZLE)).toBe(1);
-    expect(countSolutions(CELLS.map(() => 0))).toBe(2);
-  });
-
-  it.each([
-    'beginner',
-    'intermediate',
-    'advanced',
-    'expert',
-    'master',
-    'grandmaster',
-  ] as const)('%s puzzles have exactly one solution', level => {
-    for (let n = 0; n < 15; n++) {
-      const { puzzle, solution } = makePuzzle(level);
-      expect(countSolutions(puzzle)).toBe(1);
-      expect(puzzle.every((v, i) => !v || v === solution[i])).toBe(true);
-    }
   });
 });
 

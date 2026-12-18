@@ -171,10 +171,6 @@ export default defineConfig({
           // Only split truly independent libraries that don't depend on React
           // Keep React and all React-dependent libraries in the main bundle
           
-          // Sudoku generation (heavy computation) - completely independent
-          if (id.includes('sudoku-gen')) {
-            return 'vendor-sudoku';
-          }
           // Workbox and PWA - independent
           if (id.includes('workbox') || id.includes('vite-plugin-pwa')) {
             return 'vendor-pwa';

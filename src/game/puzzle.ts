@@ -1,26 +1,9 @@
-import { getSudoku } from 'sudoku-gen';
-import type { Difficulty } from '../types';
-import { CELLS, box, col, row } from './board';
+import { CELLS, DIGITS, box, col, row } from './board';
 
 export interface Puzzle {
   puzzle: number[];
   solution: number[];
 }
-
-const SOURCE = {
-  beginner: 'easy',
-  intermediate: 'medium',
-  advanced: 'hard',
-  expert: 'expert',
-  master: 'expert',
-  grandmaster: 'expert',
-} as const;
-
-/** Numbers left to start with. Fewer are kept only while one solution remains. */
-const CLUES: Partial<Record<Difficulty, number>> = {
-  master: 23,
-  grandmaster: 20,
-};
 
 /** Counts solutions, stopping at `limit`. Fills the emptiest choice first. */
 export function countSolutions(puzzle: number[], limit = 2): number {
@@ -77,25 +60,38 @@ export function countSolutions(puzzle: number[], limit = 2): number {
   return found;
 }
 
-const digits = (text: string) =>
-  [...text].map(c => (c === '-' ? 0 : Number(c)));
+/** Stored as 81 characters: digits are given, letters answer the empty squares. */
+export function readPuzzle(stored: string): Puzzle {
+  const solution = [...stored].map(c => Number(c) || c.charCodeAt(0) - 96);
+  return {
+    puzzle: solution.map((v, i) => (Number(stored[i]) ? v : 0)),
+    solution,
+  };
+}
 
-export function makePuzzle(difficulty: Difficulty): Puzzle {
-  const source = getSudoku(SOURCE[difficulty]);
-  const puzzle = digits(source.puzzle);
-  const target = CLUES[difficulty];
-  if (target) {
-    const clues = CELLS.filter(i => puzzle[i])
-      .map(i => ({ i, order: Math.random() }))
-      .sort((a, b) => a.order - b.order);
-    let left = clues.length;
-    for (const { i } of clues) {
-      if (left <= target) break;
-      const value = puzzle[i];
-      puzzle[i] = 0;
-      if (countSolutions(puzzle) === 1) left--;
-      else puzzle[i] = value;
-    }
-  }
-  return { puzzle, solution: digits(source.solution) };
+const mixed = (list: number[]) =>
+  list
+    .map(x => ({ x, order: Math.random() }))
+    .sort((a, b) => a.order - b.order)
+    .map(({ x }) => x);
+
+/** The order of nine lines with bands kept together, as the rules allow. */
+const mixedLines = () =>
+  mixed([0, 1, 2]).flatMap(band => mixed([0, 1, 2]).map(n => band * 3 + n));
+
+/**
+ * The same puzzle in disguise: other digits, rows and columns. It stays just as
+ * hard, and one puzzle has billions of these.
+ */
+export function disguise({ puzzle, solution }: Puzzle): Puzzle {
+  const digit = [0, ...mixed(DIGITS)];
+  const rows = mixedLines();
+  const cols = mixedLines();
+  const turned = Math.random() < 0.5;
+  const from = CELLS.map(i => {
+    const [r, c] = [rows[row(i)], cols[col(i)]];
+    return turned ? c * 9 + r : r * 9 + c;
+  });
+  const change = (grid: number[]) => from.map(i => digit[grid[i]]);
+  return { puzzle: change(puzzle), solution: change(solution) };
 }

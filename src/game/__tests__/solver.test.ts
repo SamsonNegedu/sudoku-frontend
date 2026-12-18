@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Board } from '../board';
 import { CELLS, candidates, isSolved } from '../board';
-import { countSolutions, makePuzzle } from '../puzzle';
+import { countSolutions } from '../puzzle';
+import { requestPuzzle } from '../requestPuzzle';
 import type { Hint } from '../solver';
 import { applyHint, findHint } from '../solver';
 
@@ -101,9 +102,9 @@ describe('solver', () => {
     'expert',
     'master',
     'grandmaster',
-  ] as const)('AC-2: never contradicts a %s puzzle', level => {
+  ] as const)('AC-2: never contradicts a %s puzzle', async level => {
     for (let n = 0; n < 15; n++) {
-      const { puzzle, solution } = makePuzzle(level);
+      const { puzzle, solution } = await requestPuzzle(level);
       follow(puzzle, solution);
     }
   });

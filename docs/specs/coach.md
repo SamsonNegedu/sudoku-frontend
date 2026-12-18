@@ -67,6 +67,12 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 - **AC-25**: Given any of the five languages, then every lesson's text is in that language.
 - **AC-26**: Given practice in a lesson, then the unfinished game and the statistics stay as they were.
 
+**Levels**
+
+- **AC-27**: Given a new game, then its puzzle has exactly one solution and every step to it can be explained by a hint, without guessing.
+- **AC-28**: Given a level, then its puzzles cannot be solved without that level's skills and need nothing harder: Beginner only the last place in a box; Intermediate the last place in a row or column or the last digit for a square; Advanced a pointing pair or box-line; Expert a pair; Master an X-Wing or XY-Wing; Grandmaster a Swordfish, or both wings.
+- **AC-29**: Given a level already played, when a new game starts, then it opens without a wait, also offline, and does not look like an earlier one.
+
 **Everywhere**
 
 - **AC-16**: Given any language, text size, colour or screen size the app supports, then hints, lessons and takeaways are fully readable and cover neither the board nor the pad.
@@ -85,6 +91,7 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 - One pure solver module owns the skills: board in, next step out. Hints and takeaways both read from it. It is written new; the old, unused hint code is removed with it.
 - Lesson boards come from real puzzles the solver has picked out, stored with the app. None of the old example boards are reused. Useful parts of the old text are shortened and translated; the old guides are then removed.
 - Build order: solver, hints, Learn, then the takeaway. Links to a lesson appear once Learn exists.
+- Puzzles are found and graded ahead of time by a script that uses the app's own solver, 100 per level. The app picks one and changes its digits, rows and columns, which keeps it exactly as hard. This replaces the puzzle library and the web worker.
 - The solver works from the digits on the board, not from the player's notes, which may be missing or wrong.
 - Each correct digit stores how long the player thought before it. That is enough to rebuild the board at that moment and needs no extra copies of it.
 - The stuck moment is judged when the game ends, not while playing, so play is never interrupted.

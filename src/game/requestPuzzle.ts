@@ -1,22 +1,20 @@
 import type { Difficulty } from '../types';
 import type { Puzzle } from './puzzle';
+import { disguise, readPuzzle } from './puzzle';
 
-/** Makes a puzzle off the main thread, so the page keeps responding. */
+/** Graded puzzles, made by scripts/build-puzzles.ts. Each level loads on its own. */
+const STORED: Record<Difficulty, () => Promise<{ default: string[] }>> = {
+  beginner: () => import('./puzzles/beginner.json'),
+  intermediate: () => import('./puzzles/intermediate.json'),
+  advanced: () => import('./puzzles/advanced.json'),
+  expert: () => import('./puzzles/expert.json'),
+  master: () => import('./puzzles/master.json'),
+  grandmaster: () => import('./puzzles/grandmaster.json'),
+};
+
 export async function requestPuzzle(difficulty: Difficulty): Promise<Puzzle> {
-  if (typeof Worker === 'undefined')
-    return (await import('./puzzle')).makePuzzle(difficulty);
-  return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL('./puzzle.worker.ts', import.meta.url), {
-      type: 'module',
-    });
-    worker.onmessage = (e: MessageEvent<Puzzle>) => {
-      resolve(e.data);
-      worker.terminate();
-    };
-    worker.onerror = e => {
-      reject(new Error(e.message || 'The puzzle worker failed'));
-      worker.terminate();
-    };
-    worker.postMessage(difficulty);
-  });
+  const { default: puzzles } = await STORED[difficulty]();
+  return disguise(
+    readPuzzle(puzzles[Math.floor(Math.random() * puzzles.length)])
+  );
 }
