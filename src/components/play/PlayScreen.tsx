@@ -189,6 +189,8 @@ export function PlayScreen({ game }: { game: GameState }) {
     setSel(s => (s.length === 1 && s[0] === i ? [] : [i]));
   };
   const drag = (e: ReactPointerEvent) => {
+    // Let go outside the window, where no pointerup arrives
+    if (!e.buttons) dragging.current = false;
     if (!dragging.current) return;
     const el = document
       .elementFromPoint(e.clientX, e.clientY)
