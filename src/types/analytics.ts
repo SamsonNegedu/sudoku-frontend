@@ -1,3 +1,4 @@
+import type { SkillStop } from '../game/takeaway';
 import type { GameMove, Difficulty } from './index';
 
 export interface TechniqueUsage {
@@ -60,6 +61,8 @@ export interface GameAnalytics {
   duration?: number; // Total time in milliseconds
   difficulty: Difficulty;
   completed: boolean;
+  /** Where the player stopped to think. Games from before this was kept have none. */
+  skills?: SkillStop[];
 
   // Enhanced moves tracking
   moves: DetailedGameMove[];

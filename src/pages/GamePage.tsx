@@ -1,64 +1,13 @@
-import { GameBoard, GameLoadingView } from '../components/features/game'
-import { CompletionAnimation } from '../components/features/completion'
-import { MistakesModal } from '../components/features/mistakes'
-import { useGameStore } from '../stores/gameStore'
+import { HomeScreen } from '../components/play/HomeScreen';
+import { PlayScreen } from '../components/play/PlayScreen';
+import { useGameStore } from '../stores/gameStore';
 
 export function GamePage() {
-  const {
-    currentGame,
-    isGeneratingPuzzle,
-    showCompletionAnimation,
-    showMistakesModal,
-    hideCompletionAnimation,
-    continueWithUnlimitedMistakes,
-    restartCurrentGame,
-    startNewGame,
-  } = useGameStore()
-
-  const formatCompletionTime = () => {
-    if (!currentGame?.startTime || !currentGame?.currentTime) return '00:00'
-
-    const totalElapsedMs = new Date(currentGame.currentTime).getTime() -
-      new Date(currentGame.startTime).getTime() -
-      (currentGame.totalPausedTime || 0)
-
-    const totalElapsedSeconds = Math.floor(totalElapsedMs / 1000)
-    const minutes = Math.floor(totalElapsedSeconds / 60)
-    const seconds = totalElapsedSeconds % 60
-
-    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
-  }
-
-  // Show welcome/loading screen if no active game
-  if (!currentGame) {
-    return (
-      <GameLoadingView
-        isGeneratingPuzzle={isGeneratingPuzzle}
-        onNewGame={startNewGame}
-      />
-    )
-  }
-
-  // Show game board if there's an active game
-  return (
-    <>
-      <GameBoard />
-
-      {currentGame && (
-        <CompletionAnimation
-          isVisible={showCompletionAnimation}
-        />
-      )}
-
-      {currentGame && (
-        <MistakesModal
-          isVisible={showMistakesModal}
-          mistakes={currentGame.mistakes}
-          maxMistakes={currentGame.maxMistakes}
-          onRestart={() => restartCurrentGame()}
-          onContinue={() => continueWithUnlimitedMistakes()}
-        />
-      )}
-    </>
-  )
+  const game = useGameStore(s => s.currentGame);
+  const screen = useGameStore(s => s.screen);
+  return screen === 'play' && game ? (
+    <PlayScreen key={game.id} game={game} />
+  ) : (
+    <HomeScreen />
+  );
 }

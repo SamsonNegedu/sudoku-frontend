@@ -1,0 +1,964 @@
+{
+  "state": {
+    "currentGame": {
+      "id": "game_1797613001853",
+      "board": [
+        [
+          {
+            "value": 8,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 0,
+            "col": 0
+          },
+          {
+            "value": 6,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 0,
+            "col": 1
+          },
+          {
+            "value": 5,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 0,
+            "col": 2
+          },
+          {
+            "value": 7,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 0,
+            "col": 3
+          },
+          {
+            "value": 1,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": true,
+            "isIncorrect": false,
+            "row": 0,
+            "col": 4
+          },
+          {
+            "value": 4,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": false,
+            "isIncorrect": true,
+            "row": 0,
+            "col": 5
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 0,
+            "col": 6
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 0,
+            "col": 7
+          },
+          {
+            "value": 4,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 0,
+            "col": 8
+          }
+        ],
+        [
+          {
+            "value": 7,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 1,
+            "col": 0
+          },
+          {
+            "value": 2,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 1,
+            "col": 1
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 1,
+            "col": 2
+          },
+          {
+            "value": 6,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 1,
+            "col": 3
+          },
+          {
+            "value": 4,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 1,
+            "col": 4
+          },
+          {
+            "value": null,
+            "notes": [4, 7],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 1,
+            "col": 5
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 1,
+            "col": 6
+          },
+          {
+            "value": 3,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 1,
+            "col": 7
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 1,
+            "col": 8
+          }
+        ],
+        [
+          {
+            "value": 9,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 2,
+            "col": 0
+          },
+          {
+            "value": 3,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 2,
+            "col": 1
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 2,
+            "col": 2
+          },
+          {
+            "value": 2,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 2,
+            "col": 3
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 2,
+            "col": 4
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 2,
+            "col": 5
+          },
+          {
+            "value": 1,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 2,
+            "col": 6
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 2,
+            "col": 7
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 2,
+            "col": 8
+          }
+        ],
+        [
+          {
+            "value": 5,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 3,
+            "col": 0
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 3,
+            "col": 1
+          },
+          {
+            "value": 2,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 3,
+            "col": 2
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 3,
+            "col": 3
+          },
+          {
+            "value": 3,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 3,
+            "col": 4
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 3,
+            "col": 5
+          },
+          {
+            "value": 6,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 3,
+            "col": 6
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 3,
+            "col": 7
+          },
+          {
+            "value": 1,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 3,
+            "col": 8
+          }
+        ],
+        [
+          {
+            "value": 3,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 4,
+            "col": 0
+          },
+          {
+            "value": 1,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 4,
+            "col": 1
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 4,
+            "col": 2
+          },
+          {
+            "value": 5,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 4,
+            "col": 3
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 4,
+            "col": 4
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 4,
+            "col": 5
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 4,
+            "col": 6
+          },
+          {
+            "value": 9,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 4,
+            "col": 7
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 4,
+            "col": 8
+          }
+        ],
+        [
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 5,
+            "col": 0
+          },
+          {
+            "value": 7,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 5,
+            "col": 1
+          },
+          {
+            "value": 6,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 5,
+            "col": 2
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 5,
+            "col": 3
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 5,
+            "col": 4
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 5,
+            "col": 5
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 5,
+            "col": 6
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 5,
+            "col": 7
+          },
+          {
+            "value": 3,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 5,
+            "col": 8
+          }
+        ],
+        [
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 6,
+            "col": 0
+          },
+          {
+            "value": 5,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 6,
+            "col": 1
+          },
+          {
+            "value": 7,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 6,
+            "col": 2
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 6,
+            "col": 3
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 6,
+            "col": 4
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 6,
+            "col": 5
+          },
+          {
+            "value": 3,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 6,
+            "col": 6
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 6,
+            "col": 7
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 6,
+            "col": 8
+          }
+        ],
+        [
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 7,
+            "col": 0
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 7,
+            "col": 1
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 7,
+            "col": 2
+          },
+          {
+            "value": 9,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 7,
+            "col": 3
+          },
+          {
+            "value": 8,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 7,
+            "col": 4
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 7,
+            "col": 5
+          },
+          {
+            "value": 2,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 7,
+            "col": 6
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 7,
+            "col": 7
+          },
+          {
+            "value": 6,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 7,
+            "col": 8
+          }
+        ],
+        [
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 8,
+            "col": 0
+          },
+          {
+            "value": 8,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 8,
+            "col": 1
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 8,
+            "col": 2
+          },
+          {
+            "value": 3,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 8,
+            "col": 3
+          },
+          {
+            "value": 7,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 8,
+            "col": 4
+          },
+          {
+            "value": 6,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 8,
+            "col": 5
+          },
+          {
+            "value": 4,
+            "notes": [],
+            "isFixed": true,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 8,
+            "col": 6
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 8,
+            "col": 7
+          },
+          {
+            "value": null,
+            "notes": [],
+            "isFixed": false,
+            "isSelected": false,
+            "isHighlighted": false,
+            "isCorrect": null,
+            "isIncorrect": false,
+            "row": 8,
+            "col": 8
+          }
+        ]
+      ],
+      "solution": [
+        [8, 6, 5, 7, 1, 3, 9, 2, 4],
+        [7, 2, 1, 6, 4, 9, 5, 3, 8],
+        [9, 3, 4, 2, 5, 8, 1, 6, 7],
+        [5, 9, 2, 8, 3, 7, 6, 4, 1],
+        [3, 1, 8, 5, 6, 4, 7, 9, 2],
+        [4, 7, 6, 1, 9, 2, 8, 5, 3],
+        [6, 5, 7, 4, 2, 1, 3, 8, 9],
+        [1, 4, 3, 9, 8, 5, 2, 7, 6],
+        [2, 8, 9, 3, 7, 6, 4, 1, 5]
+      ],
+      "difficulty": "beginner",
+      "startTime": "2026-12-18T16:56:41.853Z",
+      "currentTime": "2026-12-18T16:56:41.980Z",
+      "isPaused": false,
+      "isCompleted": false,
+      "hintsUsed": 0,
+      "maxHints": 5,
+      "attempts": 2,
+      "maxAttempts": 10,
+      "moves": [
+        {
+          "row": 0,
+          "col": 4,
+          "value": 1,
+          "isNote": false,
+          "timestamp": "2026-12-18T16:56:41.954Z",
+          "previousValue": null,
+          "previousNotes": []
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "value": 4,
+          "isNote": false,
+          "timestamp": "2026-12-18T16:56:41.967Z",
+          "previousValue": null,
+          "previousNotes": []
+        }
+      ],
+      "totalPausedTime": 0,
+      "mistakes": 1,
+      "maxMistakes": 3,
+      "mistakeLimitDisabled": false
+    },
+    "inputMode": "pen"
+  },
+  "version": 0
+}

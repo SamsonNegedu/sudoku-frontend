@@ -10,15 +10,16 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'masked-icon.svg'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Zdoku - The Ultimate Sudoku Experience',
         short_name: 'Zdoku',
         description: 'Master logical thinking with beautifully crafted number puzzles. Play Sudoku with advanced features, tutorials, and analytics.',
-        theme_color: '#6366f1',
-        background_color: '#0f172a',
+        theme_color: '#2a3fd0',
+        background_color: '#2a3fd0',
         display: 'standalone',
-        orientation: 'portrait-primary',
+        orientation: 'any',
+        id: '/',
         start_url: '/',
         scope: '/',
         categories: ['games', 'education', 'puzzle'],
@@ -46,6 +47,13 @@ export default defineConfig({
             purpose: 'maskable'
           }
         ],
+        shortcuts: [
+          { name: 'Learn', url: '/learn' },
+          { name: 'Statistics', url: '/analytics' }
+        ].map(s => ({
+          ...s,
+          icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }]
+        })),
         screenshots: [
           {
             src: '/screenshot-wide.png',
@@ -63,7 +71,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-        navigateFallback: null, // Disable navigate fallback to reduce SW size
+        // Only used outside the app: by the system, stores and shared links
+        globIgnores: ['splash/**', 'og-image.png', 'screenshot-*.png'],
+        navigateFallback: '/index.html', // Every screen opens offline
         maximumFileSizeToCacheInBytes: 3000000, // 3MB limit for cached files
         runtimeCaching: [
           {
@@ -136,9 +146,8 @@ export default defineConfig({
   server: {
     host: true, // Listen on all addresses including LAN
     port: 5173,
-    allowedHosts: true, // Allow all hosts (including localtunnel domains)
     headers: {
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:;",
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:;",
       'X-Frame-Options': 'SAMEORIGIN',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -147,7 +156,7 @@ export default defineConfig({
   },
   preview: {
     headers: {
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:;",
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:;",
       'X-Frame-Options': 'SAMEORIGIN',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -172,10 +181,6 @@ export default defineConfig({
           // Only split truly independent libraries that don't depend on React
           // Keep React and all React-dependent libraries in the main bundle
           
-          // Sudoku generation (heavy computation) - completely independent
-          if (id.includes('sudoku-gen')) {
-            return 'vendor-sudoku';
-          }
           // Workbox and PWA - independent
           if (id.includes('workbox') || id.includes('vite-plugin-pwa')) {
             return 'vendor-pwa';

@@ -1,1 +1,0 @@
-export { MistakesModal } from './MistakesModal';

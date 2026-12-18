@@ -1,31 +1,206 @@
-import { useTranslation } from 'react-i18next'
-import { useNavigate } from '@tanstack/react-router'
-import { Button } from '@/components/ui/button'
-import { PageLayout, PageHeader } from '../components/layout'
-import { AnalyticsDashboard } from '../components/features/analytics'
+import { useState } from 'react';
+import { Link } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
+import { PageFrame } from '../components/play/PageFrame';
+import { SolvedBoard } from '../components/play/SolvedBoard';
+import { LEVELS, levelTheme } from '../config/difficulty';
+import { finishedDigit } from '../game/board';
+import type { Lesson } from '../game/lessons';
+import { LESSONS } from '../game/lessons';
+import { clock } from '../game/save';
+import { skillTimes, toPractise } from '../game/skillTimes';
+import { useAnalyticsStore } from '../stores/analyticsStore';
+import { useGameStore } from '../stores/gameStore';
+import { usePlaySettings } from '../stores/playSettingsStore';
+
+const RECENT = 10;
+const SQUARES = 81;
 
 export function AnalyticsPage() {
-  const { t } = useTranslation()
-  const navigate = useNavigate()
+  const { t, i18n } = useTranslation();
+  const { userAnalytics, clearAllData } = useAnalyticsStore();
+  const { currentGame, openGame, startNewGame } = useGameStore();
+  const palette = usePlaySettings(s => s.palette);
+  const [asking, setAsking] = useState(false);
+
+  const games = userAnalytics?.gamesPlayed ?? [];
+  const solved = games.filter(g => g.completed);
+  // A full board stays until the next puzzle starts a new one
+  const board = Math.floor(Math.max(solved.length - 1, 0) / SQUARES);
+  const onBoard = solved.slice(board * SQUARES);
+  const saved = !!currentGame && !currentGame.isCompleted;
+  const level = currentGame?.difficulty ?? 'beginner';
+  const average = userAnalytics?.overallStats.averageTimePerGame;
+  const levels = LEVELS.map(level => {
+    const done = solved.filter(g => g.difficulty === level);
+    const times = done.flatMap(g => g.duration || []);
+    return {
+      level,
+      solved: done.length,
+      best: times.length ? Math.min(...times) : null,
+    };
+  });
+  const skills = skillTimes(solved);
+  const practise = toPractise(skills);
+  const skillName = (lesson: Lesson) =>
+    lesson.skills.map(s => t(`play.skill.${s}`)).join(' / ');
+  const when = new Intl.DateTimeFormat(i18n.language, {
+    day: 'numeric',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
 
   return (
-    <PageLayout className="bg-gray-50 dark:bg-gray-900">
-      <PageHeader
-        title={t('analytics.dashboardTitle')}
-        subtitle={t('analytics.trackProgress')}
-      >
-        <Button
-          onClick={() => navigate({ to: '/game' })}
-          variant="default"
-          className="text-sm sm:text-base w-full sm:w-auto font-semibold shadow-md"
+    <PageFrame title={t('play.statistics')} className="dk-home dk-stats">
+      <SolvedBoard
+        levels={onBoard.map(g => g.difficulty)}
+        label={t('stats.filled', { n: onBoard.length })}
+      />
+      <main>
+        <p className="dk-hello">
+          {board > 0 && <span>{t('stats.board', { n: board + 1 })}</span>}{' '}
+          <span>
+            {solved.length
+              ? t('stats.filled', { n: onBoard.length })
+              : t('stats.empty')}
+          </span>{' '}
+          {!solved.length && <span>{t('stats.how')}</span>}
+        </p>
+        <Link
+          className="dk-go"
+          data-theme={palette === 'level' ? levelTheme(level) : undefined}
+          to="/game"
+          onClick={() => (saved ? openGame() : startNewGame(level))}
         >
-          ← {t('navigation.backToGame')}
-        </Button>
-      </PageHeader>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <AnalyticsDashboard />
-      </div>
-    </PageLayout>
-  )
+          <b>{t(saved ? 'play.continue' : 'stats.play')}</b>
+          <span>{t(`difficulty.${level}`)}</span>
+        </Link>
+        <h2>{t('stats.byLevel')}</h2>
+        <ul className="dk-cards">
+          {levels.map((l, i) => (
+            <li key={l.level} data-level={i + 1}>
+              <i>{l.solved}</i>
+              <b>{t(`difficulty.${l.level}`)}</b>
+              <p>
+                {t('stats.best', {
+                  time: l.best === null ? '–' : clock(l.best),
+                })}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </main>
+      {games.length > 0 && (
+        <div className="dk-more">
+          <section>
+            <div className="dk-words">
+              <h2>{t('stats.skills')}</h2>
+              {practise && (
+                <>
+                  <p>
+                    {t('stats.practise', { skill: skillName(practise.lesson) })}
+                  </p>
+                  <Link
+                    className="dk-pill"
+                    to="/learn/$skill"
+                    params={{ skill: practise.lesson.id }}
+                  >
+                    {t('stats.toLesson')}
+                  </Link>
+                </>
+              )}
+              <p>{t(skills.length ? 'stats.skillsHow' : 'stats.skillsEmpty')}</p>
+            </div>
+            <ul className="dk-skills">
+              {LESSONS.map(lesson => {
+                const met = skills.find(s => s.lesson === lesson);
+                return (
+                  <li key={lesson.id}>
+                    <Link
+                      to="/learn/$skill"
+                      params={{ skill: lesson.id }}
+                      data-level={met && lesson.level}
+                      data-top={!!met && met === practise}
+                    >
+                      <b>{skillName(lesson)}</b>
+                      {!!met?.usual && <strong>{clock(met.usual)}</strong>}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <section>
+            <div className="dk-words">
+              <h2>{t('stats.recent')}</h2>
+              <p>
+                {t('stats.total', {
+                  solved: solved.length,
+                  games: games.length,
+                })}{' '}
+                {!!average && t('stats.averageTime', { time: clock(average) })}
+              </p>
+            </div>
+            <ol className="dk-games">
+              {games
+                .slice(-RECENT)
+                .reverse()
+                .map(g => (
+                  <li key={g.gameId}>
+                    {/* The square it filled on the board above */}
+                    <i
+                      aria-hidden="true"
+                      data-level={
+                        g.completed
+                          ? LEVELS.indexOf(g.difficulty) + 1
+                          : undefined
+                      }
+                    >
+                      {g.completed &&
+                        finishedDigit(solved.indexOf(g) % SQUARES)}
+                    </i>
+                    <p>
+                      <b>{t(`difficulty.${g.difficulty}`)}</b>
+                      <span>
+                        {when.format(new Date(g.endTime ?? g.startTime))}
+                      </span>
+                    </p>
+                    <p>
+                      {g.completed ? (
+                        <>
+                          <b>{clock(g.duration ?? 0)}</b>
+                          <span>
+                            {t('stats.correct', {
+                              n: Math.round(g.accuracy || 0),
+                            })}
+                          </span>
+                        </>
+                      ) : (
+                        <span>{t('stats.unfinished')}</span>
+                      )}
+                    </p>
+                  </li>
+                ))}
+            </ol>
+            {asking ? (
+              <div className="dk-ask">
+                <p>{t('stats.sure')}</p>
+                <button className="dk-pill" onClick={clearAllData}>
+                  {t('stats.clear')}
+                </button>
+                <button className="dk-quiet" onClick={() => setAsking(false)}>
+                  {t('stats.keep')}
+                </button>
+              </div>
+            ) : (
+              <button className="dk-quiet" onClick={() => setAsking(true)}>
+                {t('stats.clear')}
+              </button>
+            )}
+          </section>
+        </div>
+      )}
+    </PageFrame>
+  );
 }

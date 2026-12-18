@@ -1,13 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="5.76" fill="#5b9cf6"/>
-  <rect x="8.266666666666667" y="8.266666666666667" width="4.8" height="4.8" rx="0.7999999999999999" fill="#ffffff" opacity="0.9"/>
-    <rect x="13.6" y="8.266666666666667" width="4.8" height="4.8" rx="0.7999999999999999" fill="#ffffff" opacity="0.9"/>
-    <rect x="18.93333333333333" y="8.266666666666667" width="4.8" height="4.8" rx="0.7999999999999999" fill="#ffffff" opacity="0.9"/>
-    <rect x="8.266666666666667" y="13.6" width="4.8" height="4.8" rx="0.7999999999999999" fill="#ffffff" opacity="0.3"/>
-    <rect x="13.6" y="13.6" width="4.8" height="4.8" rx="0.7999999999999999" fill="#ffffff" opacity="0.9"/>
-    <rect x="18.93333333333333" y="13.6" width="4.8" height="4.8" rx="0.7999999999999999" fill="#ffffff" opacity="0.3"/>
-    <rect x="8.266666666666667" y="18.93333333333333" width="4.8" height="4.8" rx="0.7999999999999999" fill="#ffffff" opacity="0.9"/>
-    <rect x="13.6" y="18.93333333333333" width="4.8" height="4.8" rx="0.7999999999999999" fill="#ffffff" opacity="0.9"/>
-    <rect x="18.93333333333333" y="18.93333333333333" width="4.8" height="4.8" rx="0.7999999999999999" fill="#ffffff" opacity="0.9"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96"><rect width="96" height="96" rx="22" fill="#2a3fd0"/><g fill="#fff" transform="translate(14.400000000000006 14.400000000000006) scale(1.1199999999999999)"><rect y="0" width="60" height="18" rx="4"/><rect y="42" width="60" height="18" rx="4"/><path d="M28.5 22.5H58.5L31.5 37.5H1.5Z" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity="1"/></g></svg>

@@ -1,5 +1,3 @@
-import { useRegisterSW } from 'virtual:pwa-register/react';
-
 export interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
   readonly userChoice: Promise<{
@@ -12,7 +10,6 @@ export interface BeforeInstallPromptEvent extends Event {
 class PWAService {
   private deferredPrompt: BeforeInstallPromptEvent | null = null;
   private installCallbacks: ((canInstall: boolean) => void)[] = [];
-  private updateCallbacks: ((needsUpdate: boolean) => void)[] = [];
 
   constructor() {
     this.setupInstallPrompt();
@@ -38,7 +35,7 @@ class PWAService {
     const isIOS = /iphone|ipad|ipod/.test(userAgent);
     const isAndroid = /android/.test(userAgent);
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
-    const isInWebAppiOS = (window.navigator as any).standalone === true;
+    const isInWebAppiOS = (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
     return {
       isIOS,
@@ -97,19 +94,8 @@ class PWAService {
     };
   }
 
-  public onUpdateAvailable(callback: (needsUpdate: boolean) => void) {
-    this.updateCallbacks.push(callback);
-    return () => {
-      this.updateCallbacks = this.updateCallbacks.filter(cb => cb !== callback);
-    };
-  }
-
   private notifyInstallListeners(canInstall: boolean) {
     this.installCallbacks.forEach(callback => callback(canInstall));
-  }
-
-  private notifyUpdateListeners(needsUpdate: boolean) {
-    this.updateCallbacks.forEach(callback => callback(needsUpdate));
   }
 
   public isInstalled(): boolean {
@@ -131,42 +117,3 @@ class PWAService {
 }
 
 export const pwaService = new PWAService();
-
-export function usePWA() {
-  const {
-    needRefresh: [needRefresh, setNeedRefresh],
-    updateServiceWorker,
-  } = useRegisterSW({
-    onRegistered(registration) {
-      console.log('Service Worker registered:', registration);
-    },
-    onRegisterError(error) {
-      console.error('Service Worker registration error:', error);
-    },
-    onNeedRefresh() {
-      console.log('New content available, please refresh.');
-    },
-    onOfflineReady() {
-      console.log('App ready to work offline');
-    },
-  });
-
-  const updateApp = () => {
-    updateServiceWorker(true);
-  };
-
-  const closeUpdatePrompt = () => {
-    setNeedRefresh(false);
-  };
-
-  return {
-    needRefresh,
-    updateApp,
-    closeUpdatePrompt,
-    canInstall: pwaService.canInstall(),
-    isInstalled: pwaService.isInstalled(),
-    platformInfo: pwaService.getPlatformInfo(),
-    promptInstall: () => pwaService.promptInstall(),
-    getInstallInstructions: () => pwaService.getInstallInstructions(),
-  };
-}

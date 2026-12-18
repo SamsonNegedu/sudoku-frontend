@@ -1,66 +1,85 @@
-import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router'
-import Root from './Root'
-import { GamePage } from './pages/GamePage'
-import { AnalyticsPage } from './pages/AnalyticsPage'
-import { VideosPage } from './pages/VideosPage'
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+  lazyRouteComponent,
+  redirect,
+} from '@tanstack/react-router';
+import Root from './Root';
+import { GamePage } from './pages/GamePage';
 
-// Root route
-const rootRoute = createRootRoute({
-  component: Root,
-})
+const rootRoute = createRootRoute({ component: Root });
 
-// Index route - redirect to game
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  beforeLoad: async ({ navigate }) => {
-    throw navigate({ to: '/game' })
+  beforeLoad: () => {
+    throw redirect({ to: '/game' });
   },
-})
+});
 
-// Game route (default)
 const gameRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/game',
   component: GamePage,
-})
+});
 
-// Analytics route
+// Loaded when opened, so they do not slow down the game.
 const analyticsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/analytics',
-  component: AnalyticsPage,
-})
+  component: lazyRouteComponent(
+    () => import('./pages/AnalyticsPage'),
+    'AnalyticsPage'
+  ),
+});
+/** Set when a lesson was opened from a game, so its arrow leads back there. */
+const validateSearch = (search: Record<string, unknown>): { back?: 'game' } =>
+  search.back === 'game' ? { back: 'game' } : {};
 
-// Video Tutorials route
+const learnRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/learn',
+  component: lazyRouteComponent(() => import('./pages/LearnPage'), 'LearnPage'),
+});
+const lessonRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/learn/$skill',
+  validateSearch,
+  component: lazyRouteComponent(
+    () => import('./pages/LearnPage'),
+    'LessonPage'
+  ),
+});
+// Learn replaced the list of videos. Links to a single video still work.
 const videosRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/videos',
-  component: VideosPage,
-})
-
-// Individual Video route
-const videoDetailRoute = createRoute({
+  beforeLoad: () => {
+    throw redirect({ to: '/learn' });
+  },
+});
+const videoRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/videos/$videoId',
-  component: VideosPage,
-})
+  validateSearch,
+  component: lazyRouteComponent(() => import('./pages/VideoPage'), 'VideoPage'),
+});
 
-// Create route tree
-const routeTree = rootRoute.addChildren([
-  indexRoute,
-  gameRoute,
-  analyticsRoute,
-  videosRoute,
-  videoDetailRoute,
-])
+export const router = createRouter({
+  routeTree: rootRoute.addChildren([
+    indexRoute,
+    gameRoute,
+    analyticsRoute,
+    learnRoute,
+    lessonRoute,
+    videosRoute,
+    videoRoute,
+  ]),
+});
 
-// Create and export router
-export const router = createRouter({ routeTree })
-
-// Register router for type safety
 declare module '@tanstack/react-router' {
   interface Register {
-    router: typeof router
+    router: typeof router;
   }
 }

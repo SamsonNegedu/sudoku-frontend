@@ -8,7 +8,7 @@ interface ThemeStore {
   isDarkMode: boolean;
   setTheme: (theme: Theme) => void;
   toggleDarkMode: () => void;
-  initializeTheme: () => void;
+  initializeTheme: () => () => void;
 }
 
 // Function to detect system color scheme preference
@@ -67,20 +67,15 @@ export const useThemeStore = create<ThemeStore>()(
         set({ isDarkMode: isDark });
         applyTheme(isDark);
 
-        // Listen for system preference changes when theme is set to 'system'
-        if (state.theme === 'system') {
-          const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-          const listener = (e: MediaQueryListEvent) => {
-            set({ isDarkMode: e.matches });
-            applyTheme(e.matches);
-          };
-          mediaQuery.addEventListener('change', listener);
-
-          // Cleanup listener when component unmounts (cleanup would be handled by ThemeProvider)
-          return () => {
-            mediaQuery.removeEventListener('change', listener);
-          };
-        }
+        // Follow system changes, but only while the theme is set to 'system'
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const listener = (e: MediaQueryListEvent) => {
+          if (get().theme !== 'system') return;
+          set({ isDarkMode: e.matches });
+          applyTheme(e.matches);
+        };
+        mediaQuery.addEventListener('change', listener);
+        return () => mediaQuery.removeEventListener('change', listener);
       },
     }),
     {
@@ -88,6 +83,15 @@ export const useThemeStore = create<ThemeStore>()(
       partialize: state => ({
         theme: state.theme,
       }),
+      // Dark from the first paint, so a dark screen never flashes light
+      merge: (saved, current) => {
+        const theme = (saved as { theme?: Theme } | undefined)?.theme ?? 'system';
+        return {
+          ...current,
+          theme,
+          isDarkMode: (theme === 'system' ? getSystemTheme() : theme) === 'dark',
+        };
+      },
     }
   )
 );

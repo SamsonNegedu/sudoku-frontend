@@ -15,16 +15,6 @@ export interface DifficultyConfig {
   color: string;
   order: number; // For sorting in UI
 
-  // Puzzle generation constraints
-  puzzleGeneration: {
-    totalClues: [number, number]; // [min, max] range
-    minCluesPerBlock: number;
-    maxEmptyBlocks: number;
-    pattern: 'balanced' | 'mixed' | 'varied' | 'sparse' | 'minimal';
-    conservativeRemovals: number; // Fallback removal count
-    uniquenessCheckFrequency: number; // Check every N removals
-  };
-
   // Game mechanics
   gameSettings: {
     maxHints: number;
@@ -52,14 +42,6 @@ export const DIFFICULTY_CONFIGS: Record<Difficulty, DifficultyConfig> = {
     description: 'Perfect for newcomers',
     color: 'bg-green-500',
     order: 1,
-    puzzleGeneration: {
-      totalClues: [42, 48],
-      minCluesPerBlock: 3,
-      maxEmptyBlocks: 1,
-      pattern: 'balanced',
-      conservativeRemovals: 35,
-      uniquenessCheckFrequency: 3,
-    },
     gameSettings: {
       maxHints: 5,
       maxAttempts: 10,
@@ -79,14 +61,6 @@ export const DIFFICULTY_CONFIGS: Record<Difficulty, DifficultyConfig> = {
     description: 'Building your skills',
     color: 'bg-yellow-500',
     order: 2,
-    puzzleGeneration: {
-      totalClues: [32, 38],
-      minCluesPerBlock: 2,
-      maxEmptyBlocks: 2,
-      pattern: 'mixed',
-      conservativeRemovals: 45,
-      uniquenessCheckFrequency: 5,
-    },
     gameSettings: {
       maxHints: 3,
       maxAttempts: 8,
@@ -106,14 +80,6 @@ export const DIFFICULTY_CONFIGS: Record<Difficulty, DifficultyConfig> = {
     description: 'For skilled players',
     color: 'bg-orange-500',
     order: 3,
-    puzzleGeneration: {
-      totalClues: [25, 31],
-      minCluesPerBlock: 1,
-      maxEmptyBlocks: 3,
-      pattern: 'varied',
-      conservativeRemovals: 50,
-      uniquenessCheckFrequency: 8,
-    },
     gameSettings: {
       maxHints: 3,
       maxAttempts: 5,
@@ -133,14 +99,6 @@ export const DIFFICULTY_CONFIGS: Record<Difficulty, DifficultyConfig> = {
     description: 'Test your mastery',
     color: 'bg-red-500',
     order: 4,
-    puzzleGeneration: {
-      totalClues: [22, 28],
-      minCluesPerBlock: 1,
-      maxEmptyBlocks: 4,
-      pattern: 'sparse',
-      conservativeRemovals: 55,
-      uniquenessCheckFrequency: 12,
-    },
     gameSettings: {
       maxHints: 3,
       maxAttempts: 3,
@@ -160,14 +118,6 @@ export const DIFFICULTY_CONFIGS: Record<Difficulty, DifficultyConfig> = {
     description: 'Elite level challenge',
     color: 'bg-purple-500',
     order: 5,
-    puzzleGeneration: {
-      totalClues: [17, 25],
-      minCluesPerBlock: 0,
-      maxEmptyBlocks: 5,
-      pattern: 'minimal',
-      conservativeRemovals: 60,
-      uniquenessCheckFrequency: 20, // Special logic: check less frequently after 40 removals
-    },
     gameSettings: {
       maxHints: 3,
       maxAttempts: 1,
@@ -187,14 +137,6 @@ export const DIFFICULTY_CONFIGS: Record<Difficulty, DifficultyConfig> = {
     description: 'The ultimate test',
     color: 'bg-black',
     order: 6,
-    puzzleGeneration: {
-      totalClues: [15, 20],
-      minCluesPerBlock: 0,
-      maxEmptyBlocks: 7,
-      pattern: 'minimal',
-      conservativeRemovals: 65,
-      uniquenessCheckFrequency: 25,
-    },
     gameSettings: {
       maxHints: 3,
       maxAttempts: 1,
@@ -269,21 +211,6 @@ export class DifficultyConfigManager {
     const prevIndex = currentIndex - 1;
     return prevIndex >= 0 ? difficulties[prevIndex].level : null;
   }
-
-  /**
-   * Get puzzle generation timeout based on difficulty
-   */
-  static getPuzzleGenerationTimeout(difficulty: Difficulty): number {
-    const timeouts: Record<Difficulty, number> = {
-      beginner: 2000, // 2 seconds
-      intermediate: 3000, // 3 seconds
-      advanced: 5000, // 5 seconds
-      expert: 6000, // 6 seconds
-      master: 8000, // 8 seconds
-      grandmaster: 10000, // 10 seconds
-    };
-    return timeouts[difficulty];
-  }
 }
 
 /**
@@ -296,3 +223,16 @@ export function assertValidDifficulty(
     throw new Error(`Invalid difficulty level: ${difficulty}`);
   }
 }
+
+/** Every level, easiest first. */
+export const LEVELS = (Object.keys(DIFFICULTY_CONFIGS) as Difficulty[]).sort(
+  (a, b) => DIFFICULTY_CONFIGS[a].order - DIFFICULTY_CONFIGS[b].order
+);
+
+/** On easier levels, filled-in notes would all but solve the puzzle. */
+export const canFillNotes = (level: Difficulty) =>
+  LEVELS.indexOf(level) >= LEVELS.indexOf('advanced');
+
+/** The table a level is played on. */
+export const levelTheme = (level: Difficulty) =>
+  `level${LEVELS.indexOf(level) + 1}`;

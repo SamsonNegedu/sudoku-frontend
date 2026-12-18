@@ -1,24 +1,24 @@
 # Sudoku App Frontend
 
-A modern, accessible Sudoku application built with React, TypeScript, Radix UI, and Tailwind CSS.
+A modern, accessible Sudoku application built with React and TypeScript.
 
 ## Features
 
-- **5 Difficulty Levels**: Easy, Medium, Hard, Difficult, Extreme
-- **Note-Taking System**: Pencil mode for taking notes
-- **Time Tracking**: Game timer with pause/resume functionality
-- **Hint System**: Intelligent hints with 3-hint limit
-- **Attempt Management**: Track failed attempts with configurable limits
-- **Undo/Redo**: Full action history and undo functionality
-- **Mobile-First Design**: Responsive design optimized for mobile devices
-- **Accessibility**: WCAG 2.1 AA compliant with screen reader support
-- **PWA Ready**: Offline functionality and app-like experience
+- **Six levels**, from Beginner to Grandmaster, each puzzle with exactly one solution
+- **Two ways to enter**: square first or digit first, by touch, pen, mouse or keyboard
+- **Notes** for several squares at once, or all of them in one tap
+- **Hints** that show where, then why, and only then the digit
+- **Undo and redo** for everything, also after a reload
+- **Three colour themes**, light and dark, and three text sizes
+- **Learn**: one lesson per skill, with boards to try and a video
+- **Statistics**
+- **Works offline** and installs as an app
+- **Five languages**: English, German, Spanish, French, Italian
 
 ## Technology Stack
 
 - **Framework**: React 18 + TypeScript
-- **UI Components**: Radix UI (accessible, unstyled components)
-- **Styling**: Tailwind CSS (utility-first CSS framework)
+- **Styling**: plain CSS with design tokens (`src/styles`)
 - **State Management**: Zustand (lightweight state management)
 - **Build Tool**: Vite (fast development and building)
 - **Code Quality**: ESLint + Prettier + TypeScript
@@ -65,16 +65,12 @@ A modern, accessible Sudoku application built with React, TypeScript, Radix UI, 
 
 ```
 src/
-├── components/          # React components
-│   ├── ui/             # Reusable UI components
-│   ├── game/           # Game-specific components
-│   └── layout/         # Layout components
-├── hooks/              # Custom React hooks
-├── stores/             # Zustand state stores
-├── services/           # API and external services
-├── types/              # TypeScript type definitions
-├── utils/              # Utility functions
-└── styles/             # Global styles and CSS
+├── game/           # Rules, puzzles and saved games (no UI)
+├── components/play/ # Screens and settings
+├── pages/          # One file per route
+├── stores/         # Zustand stores, kept in the browser
+├── styles/         # Tokens, layout and font
+└── i18n/           # Texts in five languages
 ```
 
 ## Development Guidelines
@@ -104,7 +100,7 @@ src/
 
 ### Accessibility
 
-- Use Radix UI components for accessibility
+- Use native buttons, links and labels for accessibility
 - Implement proper ARIA labels
 - Ensure keyboard navigation works
 - Test with screen readers
