@@ -257,8 +257,8 @@
 }
 .dk-more {
   grid-column: 1 / -1;
-  gap: 28px;
-  margin-top: 20px;
+  gap: 36px;
+  margin-top: 16px;
 }
 .dk-more h2 {
   font-size: calc(20px * var(--t));
@@ -270,7 +270,23 @@
 @media (min-width: 700px) and (orientation: landscape) {
   .dk-more {
     grid-template-columns: subgrid;
-    gap: inherit;
+    column-gap: inherit;
+    margin-top: 28px;
+  }
+}
+/* With more below, the board makes room, so the next part shows on the first screen */
+.dk-stats:has(.dk-more) {
+  --m: round(down, min(var(--w) - 32px, 20dvh), 9px);
+  align-content: start;
+}
+@media (min-width: 700px) and (orientation: portrait) {
+  .dk-stats:has(.dk-more) {
+    --m: round(down, 30dvh, 9px);
+  }
+}
+@media (min-width: 700px) and (orientation: landscape) {
+  .dk-stats:has(.dk-more) {
+    --m: round(down, min(60dvh, 40vw, 600px), 9px);
   }
 }
 

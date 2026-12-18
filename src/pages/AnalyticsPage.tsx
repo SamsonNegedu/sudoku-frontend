@@ -103,7 +103,11 @@ export function AnalyticsPage() {
                 </Link>
               </div>
             )}
-            <p>{t(skills.length ? 'stats.skillsHow' : 'stats.skillsEmpty')}</p>
+            {skills.length ? (
+              <p>{t('stats.skillsHow')}</p>
+            ) : (
+              <p className="dk-paper">{t('stats.skillsEmpty')}</p>
+            )}
             {skills.length > 0 && (
               <ul className="dk-skills">
                 {skills.map(s => (
