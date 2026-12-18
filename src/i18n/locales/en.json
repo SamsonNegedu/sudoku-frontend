@@ -52,7 +52,7 @@
     "drag": "Drag to note several squares.",
     "fillAll": "Fill all notes",
     "tapStart": "Tap a square, then a number. Or the other way round.",
-    "dismiss": "Dismiss",
+    "dismiss": "Close",
     "toGo": "{{n}} to go",
     "board": "Puzzle",
     "controls": "Controls",
@@ -97,21 +97,25 @@
     "byLevel": "By level"
   },
   "stats": {
-    "empty": "Solve puzzles to fill these boxes. Every one you finish adds a number.",
+    "empty": "Fill this board.",
     "play": "Play",
     "started": "Games",
     "solved": "Solved",
     "share": "Finished",
     "average": "Average time",
     "best": "Best time {{time}}",
-    "solvedN": "{{n}} solved",
     "recent": "Latest games",
     "solvedIn": "Solved in {{time}}",
     "unfinished": "Not finished",
     "correct": "{{n}}% correct",
     "sure": "This deletes your statistics for good.",
     "clear": "Clear statistics",
-    "keep": "Keep them"
+    "keep": "Keep them",
+    "filled": "{{n}} of 81 squares filled.",
+    "board": "Board {{n}}.",
+    "byLevel": "Solved by level",
+    "all": "All games",
+    "how": "Each solved puzzle colours a square."
   },
   "videoTutorials": {
     "embeddedNotice": "Embedded from YouTube with proper attribution",

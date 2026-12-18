@@ -286,12 +286,11 @@ export function PlayScreen({ game }: { game: GameState }) {
       </button>
     );
   else if (hint)
-    strip = say(
-      hintText(),
-      <button onClick={askHint}>
-        {t(hint.step === 1 ? 'play.whyAction' : 'play.placeIt')}
-      </button>,
-      () => setHint(null)
+    strip = (
+      <>
+        <Lightbulb size={24} aria-hidden="true" />
+        <p>{hintText()}</p>
+      </>
     );
   else if (fixFirst)
     strip = say(t('play.fixFirst'), undefined, () => setFixFirst(false));
@@ -412,46 +411,56 @@ export function PlayScreen({ game }: { game: GameState }) {
       </div>
 
       <section className="dk-dock" aria-label={t('play.controls')}>
-        <div className="dk-tools">
-          <div
-            className="dk-mode"
-            role="group"
-            aria-label={t('play.entryMode')}
-          >
-            <button
-              disabled={locked}
-              aria-pressed={!notes}
-              onClick={() => setNotes(false)}
+        {hint ? (
+          <div className="dk-tools dk-hinting">
+            {/* Takes the focus of the Hint button it replaces */}
+            <button autoFocus onClick={askHint}>
+              {t(hint.step === 1 ? 'play.whyAction' : 'play.placeIt')}
+            </button>
+            <button onClick={() => setHint(null)}>{t('play.dismiss')}</button>
+          </div>
+        ) : (
+          <div className="dk-tools">
+            <div
+              className="dk-mode"
+              role="group"
+              aria-label={t('play.entryMode')}
             >
-              {t('play.digit')}
+              <button
+                disabled={locked}
+                aria-pressed={!notes}
+                onClick={() => setNotes(false)}
+              >
+                {t('play.digit')}
+              </button>
+              <button
+                disabled={locked}
+                aria-pressed={notes}
+                onClick={() => setNotes(true)}
+              >
+                <Pencil size={15} /> {t('play.notes')}
+              </button>
+            </div>
+            <button
+              onClick={() => step(true)}
+              disabled={locked || !game.past?.length}
+            >
+              <Undo2 size={20} />
+              {t('play.undo')}
             </button>
             <button
-              disabled={locked}
-              aria-pressed={notes}
-              onClick={() => setNotes(true)}
+              onClick={() => step(false)}
+              disabled={locked || !game.future?.length}
             >
-              <Pencil size={15} /> {t('play.notes')}
+              <Redo2 size={20} />
+              {t('play.redo')}
+            </button>
+            <button onClick={askHint} disabled={locked}>
+              <Lightbulb size={20} />
+              {t('play.hint')}
             </button>
           </div>
-          <button
-            onClick={() => step(true)}
-            disabled={locked || !game.past?.length}
-          >
-            <Undo2 size={20} />
-            {t('play.undo')}
-          </button>
-          <button
-            onClick={() => step(false)}
-            disabled={locked || !game.future?.length}
-          >
-            <Redo2 size={20} />
-            {t('play.redo')}
-          </button>
-          <button onClick={askHint} disabled={locked}>
-            <Lightbulb size={20} />
-            {t('play.hint')}
-          </button>
-        </div>
+        )}
         <div className="dk-pad">
           {DIGITS.map(d => (
             <button

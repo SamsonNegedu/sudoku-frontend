@@ -97,21 +97,25 @@
     "byLevel": "In base al livello"
   },
   "stats": {
-    "empty": "Risolvi sudoku per riempire questi blocchi. Ognuno aggiunge un numero.",
+    "empty": "Riempi questa griglia.",
     "play": "Gioca",
     "started": "Partite",
     "solved": "Risolte",
     "share": "Completate",
     "average": "Tempo medio",
     "best": "Miglior tempo {{time}}",
-    "solvedN": "risolte: {{n}}",
     "recent": "Ultime partite",
     "solvedIn": "Risolta in {{time}}",
     "unfinished": "Non finita",
     "correct": "{{n}}% corretto",
     "sure": "Le statistiche verranno eliminate per sempre.",
     "clear": "Cancella statistiche",
-    "keep": "Tienile"
+    "keep": "Tienile",
+    "filled": "{{n}} caselle su 81 riempite.",
+    "board": "Griglia {{n}}.",
+    "byLevel": "Risolti per livello",
+    "all": "Tutte le partite",
+    "how": "Ogni sudoku risolto colora una casella."
   },
   "videoTutorials": {
     "embeddedNotice": "Incorporato da YouTube con corretta attribuzione",

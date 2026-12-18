@@ -97,21 +97,25 @@
     "byLevel": "Según el nivel"
   },
   "stats": {
-    "empty": "Resuelve sudokus para llenar estos bloques. Cada uno suma un número.",
+    "empty": "Llena este tablero.",
     "play": "Jugar",
     "started": "Partidas",
     "solved": "Resueltas",
     "share": "Terminadas",
     "average": "Tiempo medio",
     "best": "Mejor tiempo {{time}}",
-    "solvedN": "resueltas: {{n}}",
     "recent": "Últimas partidas",
     "solvedIn": "Resuelta en {{time}}",
     "unfinished": "Sin terminar",
     "correct": "{{n}} % correcto",
     "sure": "Esto borra tus estadísticas para siempre.",
     "clear": "Borrar estadísticas",
-    "keep": "Conservarlas"
+    "keep": "Conservarlas",
+    "filled": "{{n}} de 81 casillas llenas.",
+    "board": "Tablero {{n}}.",
+    "byLevel": "Resueltos por nivel",
+    "all": "Todas las partidas",
+    "how": "Cada sudoku resuelto colorea una casilla."
   },
   "videoTutorials": {
     "embeddedNotice": "Incrustado desde YouTube con atribución correcta",

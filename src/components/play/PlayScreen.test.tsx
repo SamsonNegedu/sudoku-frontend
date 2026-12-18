@@ -51,10 +51,14 @@ describe('play screen', () => {
     fireEvent.click(button('Erase it'));
     const before = empty();
     fireEvent.click(button('Hint'));
+    expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull();
     fireEvent.click(button('Why?'));
     expect(empty()).toBe(before);
     fireEvent.click(button('Place it'));
     expect(empty()).toBe(before - 1);
+    fireEvent.click(button('Hint'));
+    fireEvent.click(button('Close'));
+    expect(button('Undo')).toBeTruthy();
   });
 
   it('AC-4: each key press acts once', () => {

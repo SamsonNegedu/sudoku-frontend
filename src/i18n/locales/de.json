@@ -97,21 +97,25 @@
     "byLevel": "Je nach Stufe"
   },
   "stats": {
-    "empty": "Löse Rätsel und fülle diese Blöcke. Jedes gelöste bringt eine Zahl.",
+    "empty": "Fülle dieses Brett.",
     "play": "Spielen",
     "started": "Spiele",
     "solved": "Gelöst",
     "share": "Beendet",
     "average": "Mittlere Zeit",
     "best": "Bestzeit {{time}}",
-    "solvedN": "{{n}} gelöst",
     "recent": "Letzte Spiele",
     "solvedIn": "Gelöst in {{time}}",
     "unfinished": "Nicht beendet",
     "correct": "{{n}} % richtig",
     "sure": "Das löscht deine Statistik endgültig.",
     "clear": "Statistik löschen",
-    "keep": "Behalten"
+    "keep": "Behalten",
+    "filled": "{{n}} von 81 Feldern gefüllt.",
+    "board": "Brett {{n}}.",
+    "byLevel": "Gelöst je Stufe",
+    "all": "Alle Spiele",
+    "how": "Jedes gelöste Rätsel färbt ein Feld."
   },
   "videoTutorials": {
     "embeddedNotice": "Eingebettet von YouTube mit korrekter Zuordnung",

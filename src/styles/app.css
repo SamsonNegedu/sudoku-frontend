@@ -827,6 +827,25 @@ iframe {
   font-size: var(--label);
   border-radius: 14px;
 }
+.dk-strip > svg {
+  flex: none;
+}
+/* While a hint is open it is the only thing to act on */
+.dk-hinting {
+  gap: 8px;
+}
+.dk-tools.dk-hinting > button {
+  flex: 1;
+  border-radius: 28px;
+  background: var(--well);
+  font-size: calc(var(--body) * var(--t));
+  font-weight: 600;
+}
+.dk-tools.dk-hinting > button:first-child {
+  flex: 2;
+  background: var(--lit);
+  color: var(--lit-ink);
+}
 .dk-mode {
   flex: 1;
   display: grid;

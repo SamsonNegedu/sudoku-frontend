@@ -97,21 +97,25 @@
     "byLevel": "Selon le niveau"
   },
   "stats": {
-    "empty": "Résolvez des grilles pour remplir ces blocs. Chacune ajoute un chiffre.",
+    "empty": "Remplissez cette grille.",
     "play": "Jouer",
     "started": "Parties",
     "solved": "Résolues",
     "share": "Terminées",
     "average": "Temps moyen",
     "best": "Meilleur temps {{time}}",
-    "solvedN": "résolues : {{n}}",
     "recent": "Dernières parties",
     "solvedIn": "Résolue en {{time}}",
     "unfinished": "Non terminée",
     "correct": "{{n}} % correct",
     "sure": "Vos statistiques seront supprimées définitivement.",
     "clear": "Effacer les statistiques",
-    "keep": "Les garder"
+    "keep": "Les garder",
+    "filled": "{{n}} cases remplies sur 81.",
+    "board": "Grille {{n}}.",
+    "byLevel": "Résolus par niveau",
+    "all": "Toutes les parties",
+    "how": "Chaque sudoku résolu colore une case."
   },
   "videoTutorials": {
     "embeddedNotice": "Intégré depuis YouTube avec attribution correcte",
