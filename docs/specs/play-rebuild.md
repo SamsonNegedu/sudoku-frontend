@@ -37,7 +37,7 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 - **AC-15**: Given an unfinished saved game, when the app opens, then one tap continues it. Given none, then one tap on Play starts the puzzle shown on the board, at the last level played, or Beginner on a first visit.
 - **AC-16**: Given a game in progress, when the player asks for a hint, then the first step shows where to look, the second says why, and only the third places the digit; the player can stop after any step. While a hint is open, its two buttons replace the other actions.
 - **AC-17**: Given any theme, then amber is used only for notes mode (on the controls and the selected cells), red only for mistakes, and green only for a brief mark when a row, column or box is completed; the player's digits look different from the given ones.
-- **AC-18**: Given a game in progress, when the player chooses to fill in notes, then every empty cell gets all its possible digits as one undoable action; placing a digit removes it from the notes in its row, column and box.
+- **AC-18**: Given a game on Advanced or harder, when the player chooses to fill in notes, then every empty cell gets all its possible digits as one undoable action (easier levels do not offer it, since it would all but solve them); on any level, placing a digit removes it from the notes in its row, column and box.
 - **AC-19**: Given the settings, when the player picks colours by level (the default) or one of at least three fixed colour themes, in light or dark, then it applies at once and survives a reload.
 - **AC-20**: Given a control the player has not used, when a tip is useful, then one short tip appears outside the board and pad; once used or dismissed, it does not return.
 

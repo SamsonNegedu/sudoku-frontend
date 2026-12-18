@@ -18,14 +18,14 @@ import {
   X,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { Board, Hint } from '../../game/board';
+import { canFillNotes } from '../../config/difficulty';
+import type { Board } from '../../game/board';
 import {
   DIGITS,
   col,
   completedCells,
   erase,
   fillNotes,
-  findHint,
   isWrong,
   note,
   place,
@@ -39,6 +39,8 @@ import {
   readGiven,
   readSolution,
 } from '../../game/save';
+import type { Hint } from '../../game/solver';
+import { applyHint, findHint } from '../../game/solver';
 import { useGameStore } from '../../stores/gameStore';
 import { usePlaySettings } from '../../stores/playSettingsStore';
 import type { GameState } from '../../types';
@@ -196,8 +198,8 @@ export function PlayScreen({ game }: { game: GameState }) {
       return;
     }
     if (hint) {
-      setSel([hint.data.cell]);
-      commit(place(board, hint.data.cell, hint.data.digit), true);
+      if (hint.data.place) setSel([hint.data.place.cell]);
+      commit(applyHint(board, hint.data), true);
       return;
     }
     setArmed(null);
@@ -216,15 +218,32 @@ export function PlayScreen({ game }: { game: GameState }) {
     setHint({ data, step: 1, byKey });
   };
   const hintText = () => {
-    const { reason, digit: d } = hint!.data;
-    if (hint!.step === 1)
-      return t(
-        `play.where_${reason.kind === 'onlySpot' ? reason.unit : 'near'}`
-      );
-    if (reason.kind === 'onlySpot')
-      return t(`play.why_${reason.unit}`, { digit: d });
-    if (reason.kind === 'onlyDigit') return t('play.why_digit', { digit: d });
-    return t('play.why_fewest', { options: reason.options.join(', ') });
+    const { skill, unit, digits } = hint!.data;
+    const values = {
+      digit: digits[0],
+      digits: digits.join(', '),
+      b: digits[1],
+    };
+    const isFish = skill === 'xWing' || skill === 'swordfish';
+    if (hint!.step === 1) {
+      if (isFish) return t(`play.where_${unit}s`, values);
+      if (skill === 'xyWing') return t('play.where_three');
+      if (skill === 'pointing') return t('play.where_box');
+      return t(`play.where_${unit ?? 'near'}`);
+    }
+    if (!skill) return t('play.why_beyond');
+    if (skill === 'nakedSingle') return t('play.why_digit', values);
+    if (skill === 'hiddenSingle') return t(`play.why_${unit}`, values);
+    const why = skill === 'xyWing' ? 'xyWing' : `${skill}_${unit}`;
+    return (
+      <>
+        <b>{t(`play.skill.${skill}`)}</b> {t(`play.why_${why}`, values)}
+      </>
+    );
+  };
+  const hintAction = () => {
+    if (hint!.step === 1) return 'play.whyAction';
+    return hint!.data.place ? 'play.placeIt' : 'play.crossOut';
   };
 
   useEffect(() => {
@@ -274,9 +293,21 @@ export function PlayScreen({ game }: { game: GameState }) {
     armed ?? (sel.length === 1 ? board.values[sel[0]] || null : null);
   const shownHint = (i: number) => {
     if (!hint) return undefined;
-    if (hint.step === 2 && hint.data.cell === i) return 'cell';
-    return hint.data.area.includes(i) ? 'area' : 'dim';
+    const { area, cells, removes } = hint.data;
+    if (hint.step === 2 && cells.includes(i)) return 'cell';
+    if (hint.step === 2 && removes.some(r => r.cell === i)) return 'out';
+    return area.includes(i) ? 'area' : 'dim';
   };
+  /** The notes in a square. A hint shows the true ones where it needs them. */
+  const shownNotes = (i: number) =>
+    (hint?.step === 2 && hint.data.options.get(i)) || board.notes[i];
+  const isOut = (cell: number, d: number) =>
+    hint?.step === 2 &&
+    hint.data.removes.some(r => r.cell === cell && r.digit === d);
+  const isKey = (cell: number, d: number) =>
+    hint?.step === 2
+      ? hint.data.cells.includes(cell) && hint.data.digits.includes(d)
+      : d === focusDigit;
 
   const say = (text: string, action?: ReactNode, close?: () => void) => (
     <>
@@ -329,9 +360,11 @@ export function PlayScreen({ game }: { game: GameState }) {
   else if (notes)
     strip = say(
       t(tipsDone.includes('drag') ? 'play.notesOn' : 'play.drag'),
-      <button onClick={() => commit(fillNotes(board))}>
-        {t('play.fillAll')}
-      </button>
+      canFillNotes(game.difficulty) && (
+        <button onClick={() => commit(fillNotes(board))}>
+          {t('play.fillAll')}
+        </button>
+      )
     );
   else if (!tipsDone.includes('start'))
     strip = say(t('play.tapStart'), undefined, () => finishTip('start'));
@@ -411,8 +444,8 @@ export function PlayScreen({ game }: { game: GameState }) {
             ) : (
               <span className="dk-notes">
                 {DIGITS.map(d => (
-                  <em key={d} data-same={d === focusDigit}>
-                    {board.notes[i].includes(d) ? d : ''}
+                  <em key={d} data-same={isKey(i, d)} data-out={isOut(i, d)}>
+                    {shownNotes(i).includes(d) ? d : ''}
                   </em>
                 ))}
               </span>
@@ -435,7 +468,7 @@ export function PlayScreen({ game }: { game: GameState }) {
           <div className="dk-tools dk-hinting">
             {/* For keyboard players: takes the focus of the Hint button */}
             <button autoFocus={hint.byKey} onClick={() => askHint()}>
-              {t(hint.step === 1 ? 'play.whyAction' : 'play.placeIt')}
+              {t(hintAction())}
             </button>
             <button onClick={() => setHint(null)}>{t('play.dismiss')}</button>
           </div>

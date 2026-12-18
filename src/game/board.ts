@@ -18,7 +18,7 @@ export const related = (a: number, b: number) =>
 export type UnitName = 'box' | 'row' | 'column';
 const units = (name: UnitName, of: (i: number) => number) =>
   DIGITS.map(n => ({ name, cells: CELLS.filter(i => of(i) === n - 1) }));
-const UNITS = [
+export const UNITS = [
   ...units('box', box),
   ...units('row', row),
   ...units('column', col),
@@ -91,46 +91,3 @@ export const completedCells = (
     const done = (b: Board) => cells.every(i => b.values[i] === solution[i]);
     return done(after) && !done(before);
   }).flatMap(u => u.cells);
-
-export interface Hint {
-  cell: number;
-  digit: number;
-  /** Where to look. */
-  area: number[];
-  reason:
-    | { kind: 'onlySpot'; unit: UnitName }
-    | { kind: 'onlyDigit' }
-    /** No simple step: the square with the fewest possibilities. */
-    | { kind: 'fewest'; options: number[] };
-}
-
-/** The easiest next step. Expects a board with no mistakes on it. */
-export function findHint(b: Board, solution: number[]): Hint | null {
-  const options = CELLS.map(i => candidates(b, i));
-  for (const { name, cells } of UNITS) {
-    for (const digit of DIGITS) {
-      const spots = cells.filter(i => options[i].includes(digit));
-      if (spots.length === 1 && solution[spots[0]] === digit)
-        return {
-          cell: spots[0],
-          digit,
-          area: cells,
-          reason: { kind: 'onlySpot', unit: name },
-        };
-    }
-  }
-  const open = CELLS.filter(i => !b.values[i]);
-  if (!open.length) return null;
-  const cell = open.reduce((a, i) =>
-    options[i].length < options[a].length ? i : a
-  );
-  return {
-    cell,
-    digit: solution[cell],
-    area: CELLS.filter(i => related(i, cell)),
-    reason:
-      options[cell].length === 1
-        ? { kind: 'onlyDigit' }
-        : { kind: 'fewest', options: options[cell] },
-  };
-}

@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { Difficulty, GameState } from '../types';
-import type { Board, Hint } from '../game/board';
+import type { Board } from '../game/board';
+import type { Hint, Skill } from '../game/solver';
 import { isSolved, isWrong } from '../game/board';
 import {
   applyChange,
@@ -42,6 +43,19 @@ interface GameStore {
   redo: () => void;
   recordHint: (hint: Hint) => void;
 }
+
+/** The names used in saved statistics and by the video lessons. */
+const TECHNIQUE: Record<Skill, string> = {
+  hiddenSingle: 'hidden_single',
+  nakedSingle: 'naked_single',
+  pointing: 'pointing-pairs',
+  boxLine: 'pointing-pairs',
+  nakedPair: 'naked_pair',
+  hiddenPair: 'hidden_pair',
+  xWing: 'x_wing',
+  xyWing: 'xy_wing',
+  swordfish: 'swordfish',
+};
 
 /** A game joins the statistics at its first move, so one opened by mistake never does. */
 const recordGame = (game: GameState) =>
@@ -203,14 +217,14 @@ export const useGameStore = create<GameStore>()(
         recordHint: hint => {
           const game = get().currentGame;
           if (!game) return;
-          const technique = {
-            onlySpot: 'hidden_single',
-            onlyDigit: 'naked_single',
-            fewest: 'fewest_candidates',
-          }[hint.reason.kind];
           set({ currentGame: { ...game, hintsUsed: game.hintsUsed + 1 } });
           recordGame(game);
-          useAnalyticsStore.getState().recordHint('technique', technique);
+          useAnalyticsStore
+            .getState()
+            .recordHint(
+              'technique',
+              hint.skill ? TECHNIQUE[hint.skill] : 'none'
+            );
         },
       };
     },

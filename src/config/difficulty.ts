@@ -302,6 +302,10 @@ export const LEVELS = (Object.keys(DIFFICULTY_CONFIGS) as Difficulty[]).sort(
   (a, b) => DIFFICULTY_CONFIGS[a].order - DIFFICULTY_CONFIGS[b].order
 );
 
+/** On easier levels, filled-in notes would all but solve the puzzle. */
+export const canFillNotes = (level: Difficulty) =>
+  LEVELS.indexOf(level) >= LEVELS.indexOf('advanced');
+
 /** The table a level is played on. */
 export const levelTheme = (level: Difficulty) =>
   `level${LEVELS.indexOf(level) + 1}`;

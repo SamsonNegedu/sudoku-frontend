@@ -692,6 +692,9 @@ iframe {
 .dk-board > div[data-hint='dim'] {
   opacity: 0.35;
 }
+.dk-board > div[data-hint='out'] {
+  background-color: var(--peer);
+}
 .dk-board > div[data-hint='cell'] {
   background-color: var(--sel);
   box-shadow: inset 0 0 0 4px var(--mine);
@@ -713,6 +716,14 @@ iframe {
   line-height: 1;
   color: var(--dim);
   font-weight: 500;
+}
+.dk-notes em[data-out='true'] {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: line-through 2px;
+}
+.dk-board > div[data-hint='cell'] .dk-notes em {
+  color: inherit;
 }
 .dk-notes em[data-same='true'] {
   color: var(--mine);

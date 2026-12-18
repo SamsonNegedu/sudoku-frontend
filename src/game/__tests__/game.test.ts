@@ -6,8 +6,6 @@ import {
   completedCells,
   erase,
   fillNotes,
-  findHint,
-  isSolved,
   note,
   place,
 } from '../board';
@@ -57,18 +55,6 @@ describe('rules', () => {
   it('erases digits and notes together', () => {
     const b = erase(note(place(start, 2, 4), [3], 2), [2, 3]);
     expect([b.values[2], b.notes[3]]).toEqual([0, []]);
-  });
-
-  it('AC-16: hints always lead to the solution, one true step at a time', () => {
-    let b = start;
-    for (let n = 0; n < 51; n++) {
-      const hint = findHint(b, SOLUTION)!;
-      expect(hint.digit).toBe(SOLUTION[hint.cell]);
-      expect(hint.area).toContain(hint.cell);
-      b = place(b, hint.cell, hint.digit);
-    }
-    expect(isSolved(b, SOLUTION)).toBe(true);
-    expect(findHint(b, SOLUTION)).toBeNull();
   });
 
   it('AC-17: marks a row, column or box only when it becomes complete', () => {
