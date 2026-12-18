@@ -298,8 +298,9 @@ export function PlayScreen({ game }: { game: GameState }) {
     marks?.step === 2
       ? marks.data.cells.includes(cell) && marks.data.digits.includes(d)
       : d === focusDigit;
-  const newGame = (
+  const newGame = (main = false) => (
     <button
+      className={main ? 'dk-main' : undefined}
       disabled={isGeneratingPuzzle}
       onClick={() => startNewGame(game.difficulty)}
     >
@@ -341,7 +342,10 @@ export function PlayScreen({ game }: { game: GameState }) {
   let strip: ReactNode = null;
   if (paused) strip = say(t('play.paused'));
   else if (solved && !review)
-    strip = say(t('play.solved', { time: clock(elapsed(game)) }), newGame);
+    strip = say(
+      t('play.solved', { time: clock(elapsed(game)) }),
+      newGame(true)
+    );
   else if (marks)
     strip = (
       <>
@@ -465,7 +469,7 @@ export function PlayScreen({ game }: { game: GameState }) {
           {review ? (
             <div className="dk-tools dk-hinting">
               {lessonLink(review.hint.skill, true)}
-              {newGame}
+              {newGame()}
               {closeButton(() => setLooking(false))}
             </div>
           ) : (

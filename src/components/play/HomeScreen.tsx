@@ -9,6 +9,7 @@ import { emptyLeft } from '../../game/save';
 import { useGameStore } from '../../stores/gameStore';
 import { usePlaySettings } from '../../stores/playSettingsStore';
 import { LevelBox } from './LevelBox';
+import { Logo } from './Logo';
 
 /** One sudoku box per level. It empties as the level gets harder. */
 const BOXES = [
@@ -61,7 +62,9 @@ export function HomeScreen() {
   return (
     <div className="dk-home">
       <header className="dk-top">
-        <h1>Zdoku</h1>
+        <h1>
+          <Logo /> Zdoku
+        </h1>
         <nav>
           <Link
             to="/analytics"

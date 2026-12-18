@@ -545,6 +545,8 @@ iframe {
   grid-template: repeat(9, minmax(0, 1fr)) / repeat(9, minmax(0, 1fr));
   background: var(--frame, transparent);
   border-radius: calc(var(--r) + var(--gap));
+  /* The gaps and the edge are one frame */
+  box-shadow: 0 0 0 var(--gap) var(--frame, transparent);
 }
 .dk-mini {
   --s: var(--m);
@@ -569,9 +571,12 @@ iframe {
   --hx: -1px;
   --hy: -1px;
   border: 0 solid transparent;
+  /* Squares overlap by half a pixel, so nothing shines through between them
+     on screens where they do not end on a whole one */
+  margin: 0 calc(var(--hx) / 2) calc(var(--hy) / 2) 0;
   box-shadow:
-    inset var(--hx) 0 var(--line),
-    inset 0 var(--hy) var(--line);
+    inset calc(var(--hx) * 1.5) 0 var(--line),
+    inset 0 calc(var(--hy) * 1.5) var(--line);
   font-size: calc(var(--s) / 15 * var(--t));
   font-weight: 500;
   line-height: 1;
@@ -831,9 +836,13 @@ iframe {
   height: 44px;
   padding: 0 16px;
   border-radius: 22px;
+  background: var(--key);
+  color: var(--fg);
+  font-weight: 600;
+}
+.dk-strip .dk-main {
   background: var(--lit);
   color: var(--lit-ink);
-  font-weight: 600;
 }
 .dk-strip .dk-x {
   padding: 0;
@@ -1029,6 +1038,15 @@ iframe {
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
+}
+.dk-home h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.dk-logo {
+  width: 0.95em;
+  height: 0.95em;
 }
 .dk-mini {
   grid-area: mini;
@@ -1579,11 +1597,12 @@ iframe {
   }
 }
 @media (max-width: 699px) and (orientation: portrait) {
-  .dk-game {
-    align-content: space-between;
+  /* The board in the middle; what it says sits on the controls it is about */
+  .dk-game:not(.dk-lesson) {
+    grid-template-rows: var(--head) 1fr var(--strip) auto;
   }
-  .dk-game.dk-lesson {
-    align-content: safe center;
+  .dk-game:not(.dk-lesson) .dk-board {
+    align-self: center;
   }
 }
 @media (max-width: 699px) and (orientation: portrait) and (min-height: 900px) {

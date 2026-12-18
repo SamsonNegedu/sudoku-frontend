@@ -10,7 +10,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'masked-icon.svg'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Zdoku - The Ultimate Sudoku Experience',
         short_name: 'Zdoku',
@@ -19,6 +19,7 @@ export default defineConfig({
         background_color: '#2a3fd0',
         display: 'standalone',
         orientation: 'any',
+        id: '/',
         start_url: '/',
         scope: '/',
         categories: ['games', 'education', 'puzzle'],
@@ -46,6 +47,13 @@ export default defineConfig({
             purpose: 'maskable'
           }
         ],
+        shortcuts: [
+          { name: 'Learn', url: '/learn' },
+          { name: 'Statistics', url: '/analytics' }
+        ].map(s => ({
+          ...s,
+          icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }]
+        })),
         screenshots: [
           {
             src: '/screenshot-wide.png',
@@ -63,6 +71,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+        // Only used outside the app: by the system, stores and shared links
+        globIgnores: ['splash/**', 'og-image.png', 'screenshot-*.png'],
         navigateFallback: '/index.html', // Every screen opens offline
         maximumFileSizeToCacheInBytes: 3000000, // 3MB limit for cached files
         runtimeCaching: [
