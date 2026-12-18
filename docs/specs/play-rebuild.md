@@ -1,0 +1,72 @@
+# Play rebuild
+
+Status: approved · Tracker: see the GitHub issue `Spec: play-rebuild` · Updated: 2026-12-18
+
+## Problem
+
+Playing Zdoku fights the player on every device. Observed in the running app at `2a6601b`:
+
+- The number pad starts below the fold on desktop (1440x900) and tablet landscape (1180x820). Phone landscape (844x390) shows barely two rows of the board.
+- Digit keys are 36px wide on phones, and keys 1 and 9 are cut off at 360px. The install prompt covers the space under the pad.
+- Space does nothing after clicking a cell: the cell and the page both handle the key, so note mode toggles twice.
+- Notes cannot be undone, redo is an empty stub, and selecting a cell copies all 81 cells.
+- The first load is 206 KB of JS and 95 KB of CSS, gzipped.
+
+## Solution
+
+The board and everything needed to play fit on one screen on phone, tablet and desktop. Each device gets the controls its players expect, and all of them follow the same rules. The puzzle engine, saved games, analytics data and the five languages stay.
+
+## Acceptance criteria
+
+Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never renumber.
+
+- **AC-1**: Given a game in progress, when the viewport is 360x640, 390x844, 844x390, 820x1180, 1180x820 or 1440x900, then the board, digits and actions are all fully visible without scrolling.
+- **AC-2**: Given a phone in portrait, when a game is open, then the board is above a 5x2 pad (1 to 9 and erase), and every pad and action target is at least 44x44px.
+- **AC-3**: Given a tablet, or a phone in landscape, when a game is open, then the pad sits beside the board; choosing left- or right-handed moves it to that side, and the choice survives a reload.
+- **AC-4**: Given a desktop, when a game is open, then the board has a side panel, a whole game can be completed with the keyboard alone, and each key press acts exactly once wherever focus is on the play screen.
+- **AC-5**: Given a selected cell, when a digit is tapped, then it is placed there. Given no selected cell, when a digit is tapped, then it is armed, and each empty cell tapped next receives it until it is disarmed.
+- **AC-6**: Given a game in progress, when the player drags across cells (touch, pen or mouse) or uses Shift+arrows, then those cells are selected together, and a digit adds that note to every empty one.
+- **AC-7**: Given any device, when a game is open, then a notes toggle is visible and shows its state; on a keyboard, Space toggles it and Shift+digit enters one note without changing it.
+- **AC-8**: Given any digit, note, erase or multi-cell note action, when the player undoes it, then the board returns to exactly its state before that action in one step; redo reapplies it in one step.
+- **AC-9**: Given a game in progress, when the pad is shown, then each digit shows how many are left to place, and a digit with none left is disabled.
+- **AC-10**: Given a game in progress, when a hint, error or install prompt appears, then it covers neither the board nor the pad. When the game is paused, then the board's digits are hidden.
+- **AC-11**: Given the light or dark theme, then text and controls meet WCAG AA contrast and a wrong digit is marked by more than colour; given reduced motion is requested, then nothing animates movement.
+- **AC-12**: Given 4x CPU slowdown, when a cell or digit is tapped or keyed, then the result is painted within 50 ms; while a puzzle is generated, the page keeps responding to input.
+- **AC-13**: Given an empty cache, when `/game` first loads, then it transfers at most 130 KB of JS and 20 KB of CSS, gzipped. Given one earlier visit, when the device is offline, then `/game` opens and a new game can be played.
+- **AC-14**: Given a game in progress, analytics history and a theme saved by the previous version, when the new version first opens, then all three are kept and the game can be continued.
+
+## User stories
+
+1. As a phone player, I want every control in thumb reach, so that I can play one-handed.
+2. As a tablet player, I want the pad beside my dominant hand, so that my arm does not cover the board.
+3. As a desktop player, I want to play without leaving the keyboard, so that I can play fast.
+4. As a careful solver, I want to note several cells at once and undo anything, so that I can explore safely.
+5. As a returning player, I want my game and history kept, so that the update costs me nothing.
+
+## Decisions
+
+- One pure game module owns the rules: it takes a game and a command (place, note, erase, undo, redo) and returns the new game. Touch, pen, mouse and keyboard are adapters that send the same commands.
+- Selection, armed digit and note mode are view state, kept out of the saved board.
+- Layout responds to available space, not device names.
+- One set of design tokens drives colour, size and motion. One component library remains; the Radix Themes and Tailwind overlap goes.
+- Puzzle generation runs in a web worker. Analytics and videos load only when opened.
+- The current storage keys stay; older saves are migrated when read.
+- Visual direction is chosen by the user from a clickable prototype before production UI work.
+
+## Testing
+
+- Game module (Vitest): commands in, game out. Covers the rules in AC-5 to AC-9 and the migration in AC-14, using saves captured from the previous version.
+- Running app (Playwright, a new dev dependency): layout, input, offline, size and speed, at the six viewports in AC-1.
+- By hand: feel on a real iPhone, iPad and Android device.
+- Prior art: one store test, `analyticsStore.test.ts`, which does not pass today.
+
+## Out of scope
+
+Accounts, sync, leaderboards, daily puzzles, native apps, new puzzle types, handwriting input.
+
+## Coverage
+
+Filled in by `implement-loop` when the project's tickets are done.
+
+| AC | Delivered by | Proven by |
+| --- | --- | --- |

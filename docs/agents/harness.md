@@ -14,12 +14,12 @@ Read by the harness SDLC skills (`implement`, `verify`, `review-gate`, `commit`,
 - Kind: GitHub Issues
 - Team or project: `SamsonNegedu/sudoku-frontend` (the `origin` URL still uses the old name, `grid-logic-frontend`)
 - States: open and closed only, no In Progress or In Review; closing is human
-- Triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` (only `wontfix` exists; ask before creating the others)
+- Triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` (only `ready-for-agent` and `wontfix` exist; ask before creating the others)
 - Implement loop methodology: default
 
 ## Specs and domain docs
 
-None exist yet; create them at these paths when first needed.
+The glossary and ADRs do not exist yet; create them at these paths when first needed.
 
 - Specs: `docs/specs/<feature>.md` (criteria `AC-n`, tickets cite them)
 - Glossary: `GLOSSARY.md` at the root; ADRs: `docs/adr/`
