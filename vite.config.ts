@@ -15,10 +15,10 @@ export default defineConfig({
         name: 'Zdoku - The Ultimate Sudoku Experience',
         short_name: 'Zdoku',
         description: 'Master logical thinking with beautifully crafted number puzzles. Play Sudoku with advanced features, tutorials, and analytics.',
-        theme_color: '#6366f1',
-        background_color: '#0f172a',
+        theme_color: '#2a3fd0',
+        background_color: '#2a3fd0',
         display: 'standalone',
-        orientation: 'portrait-primary',
+        orientation: 'any',
         start_url: '/',
         scope: '/',
         categories: ['games', 'education', 'puzzle'],
@@ -63,7 +63,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-        navigateFallback: null, // Disable navigate fallback to reduce SW size
+        navigateFallback: '/index.html', // Every screen opens offline
         maximumFileSizeToCacheInBytes: 3000000, // 3MB limit for cached files
         runtimeCaching: [
           {
@@ -137,7 +137,7 @@ export default defineConfig({
     host: true, // Listen on all addresses including LAN
     port: 5173,
     headers: {
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:;",
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:;",
       'X-Frame-Options': 'SAMEORIGIN',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -146,7 +146,7 @@ export default defineConfig({
   },
   preview: {
     headers: {
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:;",
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:;",
       'X-Frame-Options': 'SAMEORIGIN',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',

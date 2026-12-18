@@ -1,5 +1,3 @@
-import { useRegisterSW } from 'virtual:pwa-register/react';
-
 export interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
   readonly userChoice: Promise<{
@@ -119,42 +117,3 @@ class PWAService {
 }
 
 export const pwaService = new PWAService();
-
-export function usePWA() {
-  const {
-    needRefresh: [needRefresh, setNeedRefresh],
-    updateServiceWorker,
-  } = useRegisterSW({
-    onRegistered(registration) {
-      console.log('Service Worker registered:', registration);
-    },
-    onRegisterError(error) {
-      console.error('Service Worker registration error:', error);
-    },
-    onNeedRefresh() {
-      console.log('New content available, please refresh.');
-    },
-    onOfflineReady() {
-      console.log('App ready to work offline');
-    },
-  });
-
-  const updateApp = () => {
-    updateServiceWorker(true);
-  };
-
-  const closeUpdatePrompt = () => {
-    setNeedRefresh(false);
-  };
-
-  return {
-    needRefresh,
-    updateApp,
-    closeUpdatePrompt,
-    canInstall: pwaService.canInstall(),
-    isInstalled: pwaService.isInstalled(),
-    platformInfo: pwaService.getPlatformInfo(),
-    promptInstall: () => pwaService.promptInstall(),
-    getInstallInstructions: () => pwaService.getInstallInstructions(),
-  };
-}

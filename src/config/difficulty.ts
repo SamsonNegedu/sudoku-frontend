@@ -296,3 +296,8 @@ export function assertValidDifficulty(
     throw new Error(`Invalid difficulty level: ${difficulty}`);
   }
 }
+
+/** Every level, easiest first. */
+export const LEVELS = (
+  Object.keys(DIFFICULTY_CONFIGS) as Difficulty[]
+).sort((a, b) => DIFFICULTY_CONFIGS[a].order - DIFFICULTY_CONFIGS[b].order);

@@ -140,7 +140,7 @@ interface AnalyticsStore {
     successful: boolean,
     wasHintBased: boolean
   ) => void;
-  recordGameCompletion: (completed: boolean) => void;
+  recordGameCompletion: (completed: boolean, playingTime?: number) => void;
   stopGameRecording: () => void;
   recalculateOverallStats: () => void;
 
@@ -337,9 +337,9 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
         // If we already have a different game recording, mark it as abandoned
         if (
           state.currentGameAnalytics &&
-          state.currentGameAnalytics.gameId !== gameId &&
-          state.isRecording
+          state.currentGameAnalytics.gameId !== gameId
         ) {
+          set({ isRecording: true }); // Off after a reload; the old game still counts
           console.log(
             '🔄 Abandoning previous game:',
             state.currentGameAnalytics.gameId
@@ -734,7 +734,7 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
         });
       },
 
-      recordGameCompletion: (completed: boolean) => {
+      recordGameCompletion: (completed: boolean, playingTime?: number) => {
         const state = get();
 
         if (!state.isRecording || !state.currentGameAnalytics) {
@@ -748,8 +748,9 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
 
         const endTime = new Date();
         const duration =
+          playingTime ??
           endTime.getTime() -
-          new Date(state.currentGameAnalytics.startTime).getTime();
+            new Date(state.currentGameAnalytics.startTime).getTime();
 
         // Calculate final stats
         const moves = state.currentGameAnalytics.moves;

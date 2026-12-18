@@ -1,3 +1,5 @@
+import type { Change } from '../game/save';
+
 // Game difficulty levels
 export type Difficulty =
   | 'beginner'
@@ -44,6 +46,8 @@ export interface GameState {
   mistakes: number; // Track number of mistakes made
   maxMistakes: number; // Maximum allowed mistakes
   mistakeLimitDisabled: boolean; // Whether mistake limit has been disabled
+  past?: Change[]; // Steps that undo can take back, oldest first
+  future?: Change[]; // Steps that redo can bring back, next one last
 }
 
 // Game move
