@@ -743,6 +743,7 @@ iframe {
   border-radius: 50%;
 }
 .dk-head p {
+  container-type: inline-size;
   flex: 1;
   min-width: 0;
   display: flex;
@@ -753,28 +754,46 @@ iframe {
   line-height: 1.2;
   white-space: nowrap;
 }
+.dk-head {
+  --title: calc(19px * var(--t));
+}
+/* A long level name shrinks before it reaches the clock */
 .dk-head strong {
-  font-size: calc(19px * var(--t));
+  font-size: min(var(--title), 100cqi / (var(--len) * 0.55));
   font-weight: 700;
 }
 .dk-head span {
   font-size: calc(var(--body) * var(--t));
   color: var(--fg-dim);
 }
-.dk-time {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
+/* The time and its pause button are one control */
+.dk-clock {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding-right: 12px;
+  border-radius: 22px;
+  background: var(--key);
+}
+.dk-head .dk-clock button {
+  width: 38px;
+}
+.dk-clock button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+}
+.dk-head .dk-time {
+  color: var(--fg);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.dk-time svg {
-  width: 1em;
-  height: 1em;
-  align-self: center;
-}
-/* The largest text needs the icon's room to stay on two lines */
-.dk[data-size='extraLarge'] .dk-time svg {
-  display: none;
+.dk-head .dk-time[data-hours='true'] {
+  font-size: calc(var(--title) * 0.85);
 }
 .dk-strip {
   grid-area: strip;
@@ -1528,8 +1547,8 @@ iframe {
     --side: 400px;
     --gap: 4px;
   }
-  .dk-head strong {
-    font-size: calc(22px * var(--t));
+  .dk-head {
+    --title: calc(22px * var(--t));
   }
   .dk-tools > button {
     min-width: 66px;

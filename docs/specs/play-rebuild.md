@@ -47,7 +47,7 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 - **AC-24**: Given any level, when a puzzle is made, then it has exactly one solution.
 - **AC-25**: Given the statistics or video screens, then they use the same header, colours, text sizes and settings as the game; statistics show a sudoku board on which every solved puzzle fills one square in its level's colour, also before the first game.
 - **AC-26**: Given colours by level, when a level is opened, then its table has the colour of the tile that was tapped, and Play or Continue already shows that colour.
-- **AC-27**: Given a game in progress, then its playing time is visible and counts up each second; while the game is paused or the app is in the background, it stands still.
+- **AC-27**: Given a game in progress, then its playing time stands beside the pause button, as prominent as the level's name, and counts up each second; while the game is paused or the app is in the background, it stands still.
 
 ## User stories
 

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Timer } from 'lucide-react';
 import { clock, elapsed } from '../../game/save';
 import type { GameState } from '../../types';
 
@@ -15,10 +14,10 @@ export function PlayTime({ game }: { game: GameState }) {
     return () => clearInterval(timer);
   }, [game, running]);
 
+  const time = clock(elapsed(game));
   return (
-    <span className="dk-time" role="timer">
-      <Timer aria-hidden="true" />
-      {clock(elapsed(game))}
+    <span className="dk-time" role="timer" data-hours={time.length > 5}>
+      {time}
     </span>
   );
 }

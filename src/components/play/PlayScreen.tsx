@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import type {
+  CSSProperties,
+  PointerEvent as ReactPointerEvent,
+  ReactNode,
+} from 'react';
 import {
   Eraser,
   House,
@@ -332,18 +336,22 @@ export function PlayScreen({ game }: { game: GameState }) {
           <House size={22} />
         </button>
         <p>
-          <strong>{level}</strong>
+          <strong style={{ '--len': level.length } as CSSProperties}>
+            {level}
+          </strong>
           <span>{t('play.toGo', { n: toGo })}</span>
-          <PlayTime game={game} />
         </p>
-        <button
-          onClick={paused ? resumeGame : pauseGame}
-          disabled={solved}
-          aria-label={t(paused ? 'play.resume' : 'play.pause')}
-          title={t(paused ? 'play.resume' : 'play.pause')}
-        >
-          {paused ? <Play size={22} /> : <Pause size={22} />}
-        </button>
+        <div className="dk-clock">
+          <button
+            onClick={paused ? resumeGame : pauseGame}
+            disabled={solved}
+            aria-label={t(paused ? 'play.resume' : 'play.pause')}
+            title={t(paused ? 'play.resume' : 'play.pause')}
+          >
+            {paused ? <Play size={22} /> : <Pause size={22} />}
+          </button>
+          <PlayTime game={game} />
+        </div>
         <button
           onClick={() => showPanel(true)}
           aria-label={t('play.settings')}
