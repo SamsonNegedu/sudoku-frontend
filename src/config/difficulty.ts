@@ -298,6 +298,10 @@ export function assertValidDifficulty(
 }
 
 /** Every level, easiest first. */
-export const LEVELS = (
-  Object.keys(DIFFICULTY_CONFIGS) as Difficulty[]
-).sort((a, b) => DIFFICULTY_CONFIGS[a].order - DIFFICULTY_CONFIGS[b].order);
+export const LEVELS = (Object.keys(DIFFICULTY_CONFIGS) as Difficulty[]).sort(
+  (a, b) => DIFFICULTY_CONFIGS[a].order - DIFFICULTY_CONFIGS[b].order
+);
+
+/** The table a level is played on. */
+export const levelTheme = (level: Difficulty) =>
+  `level${LEVELS.indexOf(level) + 1}`;

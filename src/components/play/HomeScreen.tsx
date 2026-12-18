@@ -1,12 +1,24 @@
+import { useEffect } from 'react';
 import type { CSSProperties } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ChartColumn, CirclePlay, Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { LEVELS } from '../../config/difficulty';
-import { col, row } from '../../game/board';
+import { LEVELS, levelTheme } from '../../config/difficulty';
+import { CELLS, col, row } from '../../game/board';
 import { emptyLeft } from '../../game/save';
 import { useGameStore } from '../../stores/gameStore';
 import { usePlaySettings } from '../../stores/playSettingsStore';
+import { LevelBox } from './LevelBox';
+
+/** One sudoku box per level. It empties as the level gets harder. */
+const BOXES = [
+  '534672198',
+  '53467 19 ',
+  '5 467 1 8',
+  ' 3 6 2 9 ',
+  '5   7   8',
+  '    7    ',
+];
 
 const partOfDay = () => {
   const hour = new Date().getHours();
@@ -16,22 +28,38 @@ const partOfDay = () => {
 
 export function HomeScreen() {
   const { t } = useTranslation();
-  const showPanel = usePlaySettings(s => s.showPanel);
+  const { showPanel, palette } = usePlaySettings();
   const {
     currentGame,
     isGeneratingPuzzle,
     generationFailed,
+    nextPuzzle,
+    prepareNext,
     startNewGame,
     openGame,
   } = useGameStore();
   const saved = currentGame && !currentGame.isCompleted ? currentGame : null;
+
+  const level = currentGame?.difficulty ?? 'beginner';
+  const shown = saved
+    ? saved.board.flat().map(c => ({ value: c.value, given: c.isFixed }))
+    : CELLS.map(i => ({
+        value: (nextPuzzle?.level === level && nextPuzzle.puzzle[i]) || null,
+        given: true,
+      }));
+  const theme = palette === 'level' ? levelTheme(level) : undefined;
+  const play = () => (saved ? openGame() : startNewGame(level));
+
+  useEffect(() => {
+    if (!saved) prepareNext(level);
+  }, [saved, level, prepareNext]);
 
   let status = t(saved ? 'play.waiting' : 'play.ready');
   if (isGeneratingPuzzle) status = t('play.making');
   else if (generationFailed) status = t('play.failed');
 
   return (
-    <div className="dk-home" data-unfinished={saved !== null}>
+    <div className="dk-home">
       <header className="dk-top">
         <h1>Zdoku</h1>
         <nav>
@@ -61,56 +89,58 @@ export function HomeScreen() {
           </button>
         </nav>
       </header>
-      {saved && (
-        <button
-          className="dk-mini"
-          onClick={openGame}
-          tabIndex={-1}
-          aria-hidden="true"
-        >
-          {saved.board.flat().map((cell, i) => (
-            <span
-              key={i}
-              data-given={cell.isFixed}
-              data-r={col(i) % 3 === 2 && col(i) < 8}
-              data-b={row(i) % 3 === 2 && row(i) < 8}
-              style={{ '--i': row(i) + col(i) } as CSSProperties}
-            >
-              <em>{cell.value}</em>
-            </span>
-          ))}
-        </button>
-      )}
+      <button
+        className="dk-mini"
+        data-theme={theme}
+        onClick={play}
+        disabled={isGeneratingPuzzle}
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        {shown.map(({ value, given }, i) => (
+          <span
+            key={i}
+            data-given={given}
+            data-r={col(i) % 3 === 2 && col(i) < 8}
+            data-b={row(i) % 3 === 2 && row(i) < 8}
+            style={{ '--i': row(i) + col(i) } as CSSProperties}
+          >
+            {value && <em>{value}</em>}
+          </span>
+        ))}
+      </button>
       <main>
         <p className="dk-hello" aria-live="polite">
           {t(`play.${partOfDay()}`)} {status}
         </p>
-        {saved && (
-          <button className="dk-go" onClick={openGame}>
-            <b>{t('play.continue')}</b>
-            <span>
-              {t('play.toGoLong', {
-                level: t(`difficulty.${saved.difficulty}`),
-                n: emptyLeft(saved),
-              })}
-            </span>
-          </button>
-        )}
+        <button
+          className="dk-go"
+          data-theme={theme}
+          onClick={play}
+          disabled={isGeneratingPuzzle}
+        >
+          <b>{t(saved ? 'play.continue' : 'stats.play')}</b>
+          <span>
+            {saved
+              ? t('play.toGoLong', {
+                  level: t(`difficulty.${level}`),
+                  n: emptyLeft(saved),
+                })
+              : t(`difficulty.${level}`)}
+          </span>
+        </button>
         <h2>{t(saved ? 'play.startNew' : 'play.pick')}</h2>
         <div className="dk-cards">
-          {LEVELS.map((level, i) => (
+          {LEVELS.map((name, i) => (
             <button
-              key={level}
+              key={name}
+              data-level={i + 1}
               disabled={isGeneratingPuzzle}
-              onClick={() => startNewGame(level)}
+              onClick={() => startNewGame(name)}
             >
-              <b>{t(`difficulty.${level}`)}</b>
-              <span>{t(`play.feel.${level}`)}</span>
-              <i aria-hidden="true">
-                {LEVELS.map((l, n) => (
-                  <u key={l} data-on={n <= i} />
-                ))}
-              </i>
+              <LevelBox digits={BOXES[i]} />
+              <b>{t(`difficulty.${name}`)}</b>
+              <span>{t(`play.feel.${name}`)}</span>
             </button>
           ))}
         </div>

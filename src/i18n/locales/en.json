@@ -16,7 +16,7 @@
     "continue": "Continue",
     "toGoLong": "{{level}}, {{n}} squares to go",
     "startNew": "Or start a new game",
-    "pick": "Pick a level to start",
+    "pick": "Or pick a level",
     "making": "Making your puzzle…",
     "failed": "The puzzle could not be made. Pick a level to try again.",
     "home": "Home",
@@ -93,16 +93,17 @@
       "expert": "A proper challenge.",
       "master": "Tough. Take your time.",
       "grandmaster": "The hardest we have."
-    }
+    },
+    "byLevel": "By level"
   },
   "stats": {
-    "empty": "No finished games yet. Solve one and it shows up here.",
+    "empty": "Solve puzzles to fill these boxes. Every one you finish adds a number.",
     "play": "Play",
     "started": "Games",
     "solved": "Solved",
     "share": "Finished",
     "average": "Average time",
-    "best": "Best times",
+    "best": "Best time {{time}}",
     "solvedN": "{{n}} solved",
     "recent": "Latest games",
     "solvedIn": "Solved in {{time}}",

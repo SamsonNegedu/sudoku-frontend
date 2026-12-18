@@ -2,6 +2,7 @@ import { Suspense, useCallback, useEffect, useRef } from 'react';
 import { Outlet, useRouterState } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { SettingsPanel } from './components/play/SettingsPanel';
+import { levelTheme } from './config/difficulty';
 import { useGameStore } from './stores/gameStore';
 import { usePlaySettings } from './stores/playSettingsStore';
 import { useThemeStore } from './stores/themeStore';
@@ -13,9 +14,13 @@ export default function Root() {
   const { isDarkMode, initializeTheme } = useThemeStore();
   const { palette, textSize, leftHanded, panelOpen, showPanel } =
     usePlaySettings();
-  const playing = useGameStore(
-    s => s.screen === 'play' && s.currentGame !== null
+  const playing = useGameStore(s =>
+    path === '/game' && s.screen === 'play'
+      ? s.currentGame?.difficulty
+      : undefined
   );
+  const lobby = palette === 'level' ? 'ocean' : palette;
+  const theme = palette === 'level' && playing ? levelTheme(playing) : lobby;
   const tableRef = useRef<HTMLDivElement>(null);
   const closePanel = useCallback(() => showPanel(false), [showPanel]);
 
@@ -34,7 +39,7 @@ export default function Root() {
     document
       .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
       .forEach(meta => (meta.content = colour));
-  }, [palette, isDarkMode]);
+  }, [theme, isDarkMode]);
 
   useEffect(() => {
     tableRef.current!.scrollTop = 0;
@@ -63,8 +68,8 @@ export default function Root() {
     <div
       ref={tableRef}
       className="dk"
-      data-screen={path === '/game' && playing ? 'play' : 'page'}
-      data-theme={palette}
+      data-screen={path !== '/game' ? 'page' : playing ? 'play' : 'home'}
+      data-theme={theme}
       data-dark={isDarkMode}
       data-left={leftHanded}
       data-size={textSize}

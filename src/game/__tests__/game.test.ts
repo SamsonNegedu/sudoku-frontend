@@ -191,6 +191,15 @@ describe('store', () => {
     ]);
   });
 
+  it('AC-15: Play starts exactly the puzzle shown on the start screen', async () => {
+    const s = await load();
+    await s.game().prepareNext('beginner');
+    const shown = s.game().nextPuzzle!;
+    await s.game().startNewGame('beginner');
+    expect(s.board().values).toEqual(shown.puzzle);
+    expect(s.game().nextPuzzle).toBeNull();
+  });
+
   it('a replaced game can still be taken back after a reload', async () => {
     const before = await load();
     await before.game().startNewGame('beginner');

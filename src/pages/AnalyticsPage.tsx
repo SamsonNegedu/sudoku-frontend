@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import { LevelBox } from '../components/play/LevelBox';
 import { PageFrame } from '../components/play/PageFrame';
 import { LEVELS } from '../config/difficulty';
 import { clock } from '../game/save';
@@ -16,29 +17,17 @@ export function AnalyticsPage() {
   const [asking, setAsking] = useState(false);
 
   const games = userAnalytics?.gamesPlayed ?? [];
-  if (!games.length)
-    return (
-      <PageFrame title={t('play.statistics')}>
-        <p className="dk-lead">{t('stats.empty')}</p>
-        <Link className="dk-pill" to="/game" onClick={openHome}>
-          {t('stats.play')}
-        </Link>
-      </PageFrame>
-    );
-
   const solved = games.filter(g => g.completed);
-  const average = userAnalytics!.overallStats.averageTimePerGame;
+  const average = userAnalytics?.overallStats.averageTimePerGame;
   const levels = LEVELS.map(level => {
-    const times = solved
-      .filter(g => g.difficulty === level)
-      .map(g => g.duration ?? 0);
-    const timed = times.filter(Boolean);
+    const done = solved.filter(g => g.difficulty === level);
+    const times = done.flatMap(g => g.duration || []);
     return {
       level,
-      solved: times.length,
-      best: timed.length ? Math.min(...timed) : null,
+      solved: done.length,
+      best: times.length ? Math.min(...times) : null,
     };
-  }).filter(l => l.solved);
+  });
   const when = new Intl.DateTimeFormat(i18n.language, {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -46,66 +35,83 @@ export function AnalyticsPage() {
 
   return (
     <PageFrame title={t('play.statistics')}>
-      <dl className="dk-tiles">
-        <div>
-          <dt>{t('stats.started')}</dt>
-          <dd>{games.length}</dd>
-        </div>
-        <div>
-          <dt>{t('stats.solved')}</dt>
-          <dd>{solved.length}</dd>
-        </div>
-        <div>
-          <dt>{t('stats.share')}</dt>
-          <dd>{Math.round((solved.length / games.length) * 100)}%</dd>
-        </div>
-        <div>
-          <dt>{t('stats.average')}</dt>
-          <dd>{average ? clock(average) : '–'}</dd>
-        </div>
-      </dl>
+      {!solved.length && (
+        <>
+          <p className="dk-lead">{t('stats.empty')}</p>
+          <Link className="dk-pill" to="/game" onClick={openHome}>
+            {t('stats.play')}
+          </Link>
+        </>
+      )}
+      {games.length > 0 && (
+        <dl className="dk-tiles">
+          <div>
+            <dt>{t('stats.started')}</dt>
+            <dd>{games.length}</dd>
+          </div>
+          <div>
+            <dt>{t('stats.solved')}</dt>
+            <dd>{solved.length}</dd>
+          </div>
+          <div>
+            <dt>{t('stats.share')}</dt>
+            <dd>{Math.round((solved.length / games.length) * 100)}%</dd>
+          </div>
+          <div>
+            <dt>{t('stats.average')}</dt>
+            <dd>{average ? clock(average) : '–'}</dd>
+          </div>
+        </dl>
+      )}
 
-      {levels.length > 0 && (
+      <ul className="dk-cards dk-progress">
+        {levels.map((l, i) => (
+          <li key={l.level} data-level={i + 1}>
+            <LevelBox digits={'123456789'.slice(0, l.solved)} />
+            <b>{t(`difficulty.${l.level}`)}</b>
+            <p>
+              {t('stats.solvedN', { n: l.solved })}
+              {l.best !== null && (
+                <>
+                  <br />
+                  {t('stats.best', { time: clock(l.best) })}
+                </>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      {games.length > 0 && (
         <section>
-          <h2>{t('stats.best')}</h2>
-          <ul className="dk-tiles dk-levels">
-            {levels.map(l => (
-              <li key={l.level}>
-                <b>{t(`difficulty.${l.level}`)}</b>
-                {l.best !== null && <>{clock(l.best)} </>}
-                <span>{t('stats.solvedN', { n: l.solved })}</span>
-              </li>
-            ))}
-          </ul>
+          <h2>{t('stats.recent')}</h2>
+          <ol className="dk-games">
+            {games
+              .slice(-RECENT)
+              .reverse()
+              .map(g => (
+                <li key={g.gameId}>
+                  <p>
+                    <b>{t(`difficulty.${g.difficulty}`)}</b>
+                    <span>
+                      {when.format(new Date(g.endTime ?? g.startTime))}
+                    </span>
+                  </p>
+                  <p>
+                    {g.completed
+                      ? t('stats.solvedIn', { time: clock(g.duration ?? 0) })
+                      : t('stats.unfinished')}{' '}
+                    <span>
+                      {t('stats.correct', { n: Math.round(g.accuracy || 0) })}
+                    </span>
+                  </p>
+                </li>
+              ))}
+          </ol>
         </section>
       )}
 
-      <section>
-        <h2>{t('stats.recent')}</h2>
-        <ol className="dk-games">
-          {games
-            .slice(-RECENT)
-            .reverse()
-            .map(g => (
-              <li key={g.gameId}>
-                <p>
-                  <b>{t(`difficulty.${g.difficulty}`)}</b>
-                  <span>{when.format(new Date(g.endTime ?? g.startTime))}</span>
-                </p>
-                <p>
-                  {g.completed
-                    ? t('stats.solvedIn', { time: clock(g.duration ?? 0) })
-                    : t('stats.unfinished')}{' '}
-                  <span>
-                    {t('stats.correct', { n: Math.round(g.accuracy || 0) })}
-                  </span>
-                </p>
-              </li>
-            ))}
-        </ol>
-      </section>
-
-      {asking ? (
+      {games.length === 0 ? null : asking ? (
         <div className="dk-ask">
           <p>{t('stats.sure')}</p>
           <button className="dk-pill" onClick={clearAllData}>

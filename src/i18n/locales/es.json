@@ -16,7 +16,7 @@
     "continue": "Continuar",
     "toGoLong": "{{level}}, faltan {{n}} casillas",
     "startNew": "O empieza otra partida",
-    "pick": "Elige un nivel para empezar",
+    "pick": "O elige un nivel",
     "making": "Creando tu sudoku…",
     "failed": "No se pudo crear el sudoku. Elige un nivel para intentarlo de nuevo.",
     "home": "Inicio",
@@ -93,16 +93,17 @@
       "expert": "Todo un reto.",
       "master": "Difícil. Tómate tu tiempo.",
       "grandmaster": "Lo más difícil que tenemos."
-    }
+    },
+    "byLevel": "Según el nivel"
   },
   "stats": {
-    "empty": "Aún no hay partidas terminadas. Resuelve una y aparecerá aquí.",
+    "empty": "Resuelve sudokus para llenar estos bloques. Cada uno suma un número.",
     "play": "Jugar",
     "started": "Partidas",
     "solved": "Resueltas",
     "share": "Terminadas",
     "average": "Tiempo medio",
-    "best": "Mejores tiempos",
+    "best": "Mejor tiempo {{time}}",
     "solvedN": "resueltas: {{n}}",
     "recent": "Últimas partidas",
     "solvedIn": "Resuelta en {{time}}",

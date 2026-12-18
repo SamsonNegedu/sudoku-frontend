@@ -16,7 +16,7 @@
     "continue": "Continuer",
     "toGoLong": "{{level}}, encore {{n}} cases",
     "startNew": "Ou commencer une partie",
-    "pick": "Choisissez un niveau",
+    "pick": "Ou choisissez un niveau",
     "making": "Création de votre grille…",
     "failed": "La grille n'a pas pu être créée. Choisissez un niveau pour réessayer.",
     "home": "Accueil",
@@ -93,16 +93,17 @@
       "expert": "Un vrai défi.",
       "master": "Corsé. Prenez votre temps.",
       "grandmaster": "Le plus difficile."
-    }
+    },
+    "byLevel": "Selon le niveau"
   },
   "stats": {
-    "empty": "Aucune partie terminée. Résolvez-en une et elle apparaîtra ici.",
+    "empty": "Résolvez des grilles pour remplir ces blocs. Chacune ajoute un chiffre.",
     "play": "Jouer",
     "started": "Parties",
     "solved": "Résolues",
     "share": "Terminées",
     "average": "Temps moyen",
-    "best": "Meilleurs temps",
+    "best": "Meilleur temps {{time}}",
     "solvedN": "résolues : {{n}}",
     "recent": "Dernières parties",
     "solvedIn": "Résolue en {{time}}",

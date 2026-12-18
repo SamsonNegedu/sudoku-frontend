@@ -3,14 +3,17 @@ import { Link, useParams } from '@tanstack/react-router';
 import { Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PageFrame } from '../components/play/PageFrame';
+import { LEVELS } from '../config/difficulty';
 import { videoTutorials } from '../data/videoTutorials';
 
-const GROUPS = [
-  { level: 'basic', name: 'beginner' },
-  { level: 'intermediate', name: 'intermediate' },
-  { level: 'advanced', name: 'advanced' },
-  { level: 'expert', name: 'expert' },
-].map(g => ({ ...g, videos: videoTutorials.filter(v => v.level === g.level) }));
+const GROUPS = (
+  [
+    { level: 'basic', name: 'beginner' },
+    { level: 'intermediate', name: 'intermediate' },
+    { level: 'advanced', name: 'advanced' },
+    { level: 'expert', name: 'expert' },
+  ] as const
+).map(g => ({ ...g, videos: videoTutorials.filter(v => v.level === g.level) }));
 
 function useOffline() {
   const [offline, setOffline] = useState(!navigator.onLine);
@@ -37,7 +40,12 @@ export function VideosPage() {
           <h2>{t(`difficulty.${name}`)}</h2>
           <div className="dk-videos">
             {videos.map(v => (
-              <Link key={v.id} to="/videos/$videoId" params={{ videoId: v.id }}>
+              <Link
+                key={v.id}
+                to="/videos/$videoId"
+                params={{ videoId: v.id }}
+                data-level={LEVELS.indexOf(name) + 1}
+              >
                 <i aria-hidden="true">
                   <Play size={22} />
                 </i>

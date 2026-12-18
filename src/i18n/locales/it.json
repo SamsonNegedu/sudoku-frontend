@@ -16,7 +16,7 @@
     "continue": "Continua",
     "toGoLong": "{{level}}, mancano {{n}} caselle",
     "startNew": "O inizia una nuova partita",
-    "pick": "Scegli un livello",
+    "pick": "O scegli un livello",
     "making": "Sto creando il tuo sudoku…",
     "failed": "Non è stato possibile creare il sudoku. Scegli un livello per riprovare.",
     "home": "Inizio",
@@ -93,16 +93,17 @@
       "expert": "Una vera sfida.",
       "master": "Tosto. Prenditi il tuo tempo.",
       "grandmaster": "Il più difficile che abbiamo."
-    }
+    },
+    "byLevel": "In base al livello"
   },
   "stats": {
-    "empty": "Ancora nessuna partita finita. Risolvine una e apparirà qui.",
+    "empty": "Risolvi sudoku per riempire questi blocchi. Ognuno aggiunge un numero.",
     "play": "Gioca",
     "started": "Partite",
     "solved": "Risolte",
     "share": "Completate",
     "average": "Tempo medio",
-    "best": "Tempi migliori",
+    "best": "Miglior tempo {{time}}",
     "solvedN": "risolte: {{n}}",
     "recent": "Ultime partite",
     "solvedIn": "Risolta in {{time}}",

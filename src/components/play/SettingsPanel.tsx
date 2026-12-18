@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { LEVELS } from '../../config/difficulty';
 import { pwaService } from '../../services/pwaService';
 import {
   PALETTES,
@@ -77,6 +78,18 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         <section className="dk-set">
           <h3>{t('play.colour')}</h3>
           <div className="dk-swatches">
+            <button
+              className="dk-bylevel"
+              aria-pressed={palette === 'level'}
+              onClick={() => change({ palette: 'level' })}
+            >
+              {t('play.byLevel')}
+              <i aria-hidden="true">
+                {LEVELS.map((level, n) => (
+                  <u key={level} data-level={n + 1} />
+                ))}
+              </i>
+            </button>
             {PALETTES.map(p => (
               <button
                 key={p}

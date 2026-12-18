@@ -34,18 +34,19 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 - **AC-12**: Given 4x CPU slowdown, when a cell or digit is tapped or keyed, then the result is painted within 50 ms; while a puzzle is generated, the page keeps responding to input.
 - **AC-13**: Given an empty cache, when `/game` first loads, then it transfers at most 130 KB of JS and 20 KB of CSS, gzipped. Given one earlier visit, when the device is offline, then `/game` opens and a new game can be played.
 - **AC-14**: Given a game in progress, analytics history and a theme saved by the previous version, when the new version first opens, then all three are kept and the game can be continued.
-- **AC-15**: Given an unfinished saved game, when the app opens, then one tap continues it. Given none, then one tap on a level starts a new game.
+- **AC-15**: Given an unfinished saved game, when the app opens, then one tap continues it. Given none, then one tap on Play starts the puzzle shown on the board, at the last level played, or Beginner on a first visit.
 - **AC-16**: Given a game in progress, when the player asks for a hint, then the first step shows where to look, the second says why, and only the third places the digit; the player can stop after any step.
 - **AC-17**: Given any theme, then amber is used only for notes mode (on the controls and the selected cells), red only for mistakes, and green only for a brief mark when a row, column or box is completed; the player's digits look different from the given ones.
 - **AC-18**: Given a game in progress, when the player chooses to fill in notes, then every empty cell gets all its possible digits as one undoable action; placing a digit removes it from the notes in its row, column and box.
-- **AC-19**: Given the settings, when the player picks one of at least three colour themes, in light or dark, then it applies at once and survives a reload.
+- **AC-19**: Given the settings, when the player picks colours by level (the default) or one of at least three fixed colour themes, in light or dark, then it applies at once and survives a reload.
 - **AC-20**: Given a control the player has not used, when a tip is useful, then one short tip appears outside the board and pad; once used or dismissed, it does not return.
 
-- **AC-21**: Given no game on screen, when the app opens, then the start screen shows the unfinished game (if any) and all six levels, each one tap away.
+- **AC-21**: Given no game on screen, when the app opens, then the start screen always shows a board (the unfinished game, or a fresh puzzle) and all six levels, each one tap away.
 - **AC-22**: Given the settings, when the player picks Normal, Large or Extra large text, then every screen grows at once, nothing is cut off in any language, and the choice survives a reload.
 - **AC-23**: Given an unfinished game, when the player starts another by mistake, then Go back restores the first one until the first move in the new one, also after a reload, and statistics are unaffected.
 - **AC-24**: Given any level, when a puzzle is made, then it has exactly one solution.
-- **AC-25**: Given the statistics or video screens, then they use the same header, colours, text sizes and settings as the game.
+- **AC-25**: Given the statistics or video screens, then they use the same header, colours, text sizes and settings as the game; with no games yet, statistics still show all six levels with boxes to fill.
+- **AC-26**: Given colours by level, when a level is opened, then its table has the colour of the tile that was tapped, and Play or Continue already shows that colour.
 
 ## User stories
 

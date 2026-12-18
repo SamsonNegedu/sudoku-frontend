@@ -16,7 +16,7 @@
     "continue": "Weiter",
     "toGoLong": "{{level}}, noch {{n}} Felder",
     "startNew": "Oder neu beginnen",
-    "pick": "Wähle eine Stufe",
+    "pick": "Oder wähle eine Stufe",
     "making": "Dein Rätsel entsteht…",
     "failed": "Das Rätsel konnte nicht erstellt werden. Wähle eine Stufe, um es erneut zu versuchen.",
     "home": "Start",
@@ -93,16 +93,17 @@
       "expert": "Eine echte Herausforderung.",
       "master": "Knifflig. Lass dir Zeit.",
       "grandmaster": "Das Schwerste, was wir haben."
-    }
+    },
+    "byLevel": "Je nach Stufe"
   },
   "stats": {
-    "empty": "Noch keine beendeten Spiele. Löse eins, dann steht es hier.",
+    "empty": "Löse Rätsel und fülle diese Blöcke. Jedes gelöste bringt eine Zahl.",
     "play": "Spielen",
     "started": "Spiele",
     "solved": "Gelöst",
     "share": "Beendet",
     "average": "Mittlere Zeit",
-    "best": "Bestzeiten",
+    "best": "Bestzeit {{time}}",
     "solvedN": "{{n}} gelöst",
     "recent": "Letzte Spiele",
     "solvedIn": "Gelöst in {{time}}",
