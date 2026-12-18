@@ -148,13 +148,8 @@
   "stats": {
     "empty": "Llena este tablero.",
     "play": "Jugar",
-    "started": "Partidas",
-    "solved": "Resueltas",
-    "share": "Terminadas",
-    "average": "Tiempo medio",
     "best": "Mejor tiempo {{time}}",
     "recent": "Últimas partidas",
-    "solvedIn": "Resuelta en {{time}}",
     "unfinished": "Sin terminar",
     "correct": "{{n}} % correcto",
     "sure": "Esto borra tus estadísticas para siempre.",
@@ -163,7 +158,6 @@
     "filled": "{{n}} de 81 casillas llenas.",
     "board": "Tablero {{n}}.",
     "byLevel": "Resueltos por nivel",
-    "all": "Todas las partidas",
     "how": "Cada sudoku resuelto colorea una casilla.",
     "skills": "Lo que te frena",
     "practise": "Aquí hiciste pausas largas más a menudo: {{skill}}.",
@@ -171,7 +165,10 @@
     "skillsHow": "Tu tiempo habitual hasta el siguiente paso, según la técnica más fácil del tablero. De tus últimos 10 sudokus resueltos.",
     "skillsEmpty": "Resuelve un sudoku para ver qué técnicas te llevan más tiempo.",
     "tooFew": "Aún muy pocas",
-    "long": "Pausas largas: {{n}}"
+    "long": "Pausas largas: {{n}}",
+    "square": "Cada casilla encendida son 10 segundos.",
+    "total": "Resueltas: {{solved}} de {{games}}.",
+    "averageTime": "Tiempo medio: {{time}}."
   },
   "videoTutorials": {
     "embeddedNotice": "Incrustado desde YouTube con atribución correcta",

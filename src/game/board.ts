@@ -12,6 +12,9 @@ export const row = (i: number) => Math.floor(i / 9);
 export const col = (i: number) => i % 9;
 export const box = (i: number) =>
   Math.floor(row(i) / 3) * 3 + Math.floor(col(i) / 3);
+/** The digits of one finished sudoku, for the board of solved puzzles. */
+export const finishedDigit = (i: number) =>
+  ((row(i) * 3 + Math.floor(row(i) / 3) + col(i)) % 9) + 1;
 export const related = (a: number, b: number) =>
   row(a) === row(b) || col(a) === col(b) || box(a) === box(b);
 

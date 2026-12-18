@@ -148,13 +148,8 @@
   "stats": {
     "empty": "Fill this board.",
     "play": "Play",
-    "started": "Games",
-    "solved": "Solved",
-    "share": "Finished",
-    "average": "Average time",
     "best": "Best time {{time}}",
     "recent": "Latest games",
-    "solvedIn": "Solved in {{time}}",
     "unfinished": "Not finished",
     "correct": "{{n}}% correct",
     "sure": "This deletes your statistics for good.",
@@ -163,7 +158,6 @@
     "filled": "{{n}} of 81 squares filled.",
     "board": "Board {{n}}.",
     "byLevel": "Solved by level",
-    "all": "All games",
     "how": "Each solved puzzle colours a square.",
     "skills": "What slows you down",
     "practise": "Your long stops were most often here: {{skill}}.",
@@ -171,7 +165,10 @@
     "skillsHow": "Your usual time to find the next step, by the easiest skill on the board. From your last 10 solved puzzles.",
     "skillsEmpty": "Solve a puzzle to see which skills take you longest.",
     "tooFew": "Too few yet",
-    "long": "Long stops: {{n}}"
+    "long": "Long stops: {{n}}",
+    "square": "One lit square is 10 seconds.",
+    "total": "Solved: {{solved}} of {{games}}.",
+    "averageTime": "Average time: {{time}}."
   },
   "videoTutorials": {
     "embeddedNotice": "Embedded from YouTube with proper attribution",

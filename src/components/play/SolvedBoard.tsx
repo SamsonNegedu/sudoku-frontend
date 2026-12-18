@@ -1,11 +1,7 @@
 import type { CSSProperties } from 'react';
 import { LEVELS } from '../../config/difficulty';
-import { CELLS, col, row } from '../../game/board';
+import { CELLS, col, finishedDigit, row } from '../../game/board';
 import type { Difficulty } from '../../types';
-
-/** A finished sudoku, so a full board is a correct one. */
-const digitAt = (i: number) =>
-  ((row(i) * 3 + Math.floor(row(i) / 3) + col(i)) % 9) + 1;
 
 /** One square per solved puzzle, in the colour of its level. */
 export function SolvedBoard({
@@ -28,7 +24,7 @@ export function SolvedBoard({
           data-b={row(i) % 3 === 2 && row(i) < 8}
           style={{ '--i': row(i) + col(i) } as CSSProperties}
         >
-          <em>{digitAt(i)}</em>
+          <em>{finishedDigit(i)}</em>
         </span>
       ))}
     </div>

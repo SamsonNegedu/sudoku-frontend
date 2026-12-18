@@ -148,13 +148,8 @@
   "stats": {
     "empty": "Remplissez cette grille.",
     "play": "Jouer",
-    "started": "Parties",
-    "solved": "Résolues",
-    "share": "Terminées",
-    "average": "Temps moyen",
     "best": "Meilleur temps {{time}}",
     "recent": "Dernières parties",
-    "solvedIn": "Résolue en {{time}}",
     "unfinished": "Non terminée",
     "correct": "{{n}} % correct",
     "sure": "Vos statistiques seront supprimées définitivement.",
@@ -163,7 +158,6 @@
     "filled": "{{n}} cases remplies sur 81.",
     "board": "Grille {{n}}.",
     "byLevel": "Résolus par niveau",
-    "all": "Toutes les parties",
     "how": "Chaque sudoku résolu colore une case.",
     "skills": "Ce qui vous ralentit",
     "practise": "C'est ici que vos longues pauses sont les plus fréquentes : {{skill}}.",
@@ -171,7 +165,10 @@
     "skillsHow": "Votre temps habituel jusqu'à l'étape suivante, selon la technique la plus simple sur la grille. Sur vos 10 derniers sudokus résolus.",
     "skillsEmpty": "Résolvez un sudoku pour voir quelles techniques vous prennent le plus de temps.",
     "tooFew": "Pas encore assez",
-    "long": "Longues pauses : {{n}}"
+    "long": "Longues pauses : {{n}}",
+    "square": "Une case allumée vaut 10 secondes.",
+    "total": "Résolues : {{solved}} sur {{games}}.",
+    "averageTime": "Temps moyen : {{time}}."
   },
   "videoTutorials": {
     "embeddedNotice": "Intégré depuis YouTube avec attribution correcte",

@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { PageFrame } from '../components/play/PageFrame';
 import { SolvedBoard } from '../components/play/SolvedBoard';
 import { LEVELS, levelTheme } from '../config/difficulty';
+import { finishedDigit } from '../game/board';
+import type { Lesson } from '../game/lessons';
+import { LESSONS } from '../game/lessons';
 import { clock } from '../game/save';
 import { skillTimes, toPractise } from '../game/skillTimes';
 import { useAnalyticsStore } from '../stores/analyticsStore';
@@ -12,6 +15,19 @@ import { usePlaySettings } from '../stores/playSettingsStore';
 
 const RECENT = 10;
 const SQUARES = 81;
+/** What one square of a skill's box stands for. The texts name it too. */
+const SQUARE_MS = 10_000;
+
+/** A sudoku box as a clock: the longer it takes, the more squares are lit. */
+function TimeBox({ ms }: { ms: number }) {
+  return (
+    <i aria-hidden="true">
+      {Array.from({ length: 9 }, (_, n) => (
+        <u key={n} data-on={ms > n * SQUARE_MS} />
+      ))}
+    </i>
+  );
+}
 
 export function AnalyticsPage() {
   const { t, i18n } = useTranslation();
@@ -38,13 +54,14 @@ export function AnalyticsPage() {
     };
   });
   const skills = skillTimes(solved);
-  const slowest = Math.max(...skills.map(s => s.usual ?? 0));
   const practise = toPractise(skills);
-  const skillName = ({ lesson }: (typeof skills)[number]) =>
+  const skillName = (lesson: Lesson) =>
     lesson.skills.map(s => t(`play.skill.${s}`)).join(' / ');
   const when = new Intl.DateTimeFormat(i18n.language, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
+    day: 'numeric',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
   });
 
   return (
@@ -89,70 +106,112 @@ export function AnalyticsPage() {
       </main>
       {games.length > 0 && (
         <div className="dk-more">
-          <section className="dk-wide">
-            <h2>{t('stats.skills')}</h2>
-            {practise && (
-              <div className="dk-ask">
-                <p>{t('stats.practise', { skill: skillName(practise) })}</p>
-                <Link
-                  className="dk-pill"
-                  to="/learn/$skill"
-                  params={{ skill: practise.lesson.id }}
-                >
-                  {t('stats.toLesson')}
-                </Link>
-              </div>
-            )}
-            {skills.length ? (
-              <p>{t('stats.skillsHow')}</p>
-            ) : (
-              <p className="dk-paper">{t('stats.skillsEmpty')}</p>
-            )}
-            {skills.length > 0 && (
-              <ul className="dk-skills">
-                {skills.map(s => (
-                  <li key={s.lesson.id} data-top={s === practise}>
-                    <Link to="/learn/$skill" params={{ skill: s.lesson.id }}>
-                      <b>{skillName(s)}</b>
-                      <i aria-hidden="true">
-                        {s.usual !== null && (
-                          <u
-                            style={{ width: `${(s.usual / slowest) * 100}%` }}
-                          />
-                        )}
-                      </i>
-                      <span>
-                        {s.usual === null ? t('stats.tooFew') : clock(s.usual)}
-                      </span>
-                      <small>
-                        {s.long > 0 && t('stats.long', { n: s.long })}
-                      </small>
+          <section>
+            <div className="dk-words">
+              <h2>{t('stats.skills')}</h2>
+              {practise && (
+                <>
+                  <p>
+                    {t('stats.practise', { skill: skillName(practise.lesson) })}
+                  </p>
+                  <Link
+                    className="dk-pill"
+                    to="/learn/$skill"
+                    params={{ skill: practise.lesson.id }}
+                  >
+                    {t('stats.toLesson')}
+                  </Link>
+                </>
+              )}
+              {skills.length ? (
+                <p>
+                  {t('stats.skillsHow')} {t('stats.square')}
+                </p>
+              ) : (
+                <p>{t('stats.skillsEmpty')}</p>
+              )}
+            </div>
+            <ul className="dk-skills">
+              {LESSONS.map(lesson => {
+                const met = skills.find(s => s.lesson === lesson);
+                return (
+                  <li key={lesson.id}>
+                    <Link
+                      to="/learn/$skill"
+                      params={{ skill: lesson.id }}
+                      data-level={met && lesson.level}
+                      data-top={!!met && met === practise}
+                    >
+                      <TimeBox ms={met?.usual ?? 0} />
+                      <b>{skillName(lesson)}</b>
+                      {met && (
+                        <strong data-time={met.usual !== null}>
+                          {met.usual === null
+                            ? t('stats.tooFew')
+                            : clock(met.usual)}
+                        </strong>
+                      )}
+                      {!!met?.long && (
+                        <small>{t('stats.long', { n: met.long })}</small>
+                      )}
                     </Link>
                   </li>
-                ))}
-              </ul>
-            )}
+                );
+              })}
+            </ul>
           </section>
           <section>
-            <h2>{t('stats.all')}</h2>
-            <dl className="dk-tiles">
-              <div>
-                <dt>{t('stats.started')}</dt>
-                <dd>{games.length}</dd>
-              </div>
-              <div>
-                <dt>{t('stats.solved')}</dt>
-                <dd>{solved.length}</dd>
-              </div>
-              <div>
-                <dt>{t('stats.share')}</dt>
-                <dd>{Math.round((solved.length / games.length) * 100)}%</dd>
-              </div>
-              <div>
-                <dt>{t('stats.average')}</dt>
-                <dd>{average ? clock(average) : '–'}</dd>
-              </div>
-            </dl>
+            <div className="dk-words">
+              <h2>{t('stats.recent')}</h2>
+              <p>
+                {t('stats.total', {
+                  solved: solved.length,
+                  games: games.length,
+                })}{' '}
+                {!!average && t('stats.averageTime', { time: clock(average) })}
+              </p>
+            </div>
+            <ol className="dk-games">
+              {games
+                .slice(-RECENT)
+                .reverse()
+                .map(g => (
+                  <li key={g.gameId}>
+                    {/* The square it filled on the board above */}
+                    <i
+                      aria-hidden="true"
+                      data-level={
+                        g.completed
+                          ? LEVELS.indexOf(g.difficulty) + 1
+                          : undefined
+                      }
+                    >
+                      {g.completed &&
+                        finishedDigit(solved.indexOf(g) % SQUARES)}
+                    </i>
+                    <p>
+                      <b>{t(`difficulty.${g.difficulty}`)}</b>
+                      <span>
+                        {when.format(new Date(g.endTime ?? g.startTime))}
+                      </span>
+                    </p>
+                    <p>
+                      {g.completed ? (
+                        <>
+                          <b>{clock(g.duration ?? 0)}</b>
+                          <span>
+                            {t('stats.correct', {
+                              n: Math.round(g.accuracy || 0),
+                            })}
+                          </span>
+                        </>
+                      ) : (
+                        <span>{t('stats.unfinished')}</span>
+                      )}
+                    </p>
+                  </li>
+                ))}
+            </ol>
             {asking ? (
               <div className="dk-ask">
                 <p>{t('stats.sure')}</p>
@@ -168,32 +227,6 @@ export function AnalyticsPage() {
                 {t('stats.clear')}
               </button>
             )}
-          </section>
-          <section>
-            <h2>{t('stats.recent')}</h2>
-            <ol className="dk-games">
-              {games
-                .slice(-RECENT)
-                .reverse()
-                .map(g => (
-                  <li key={g.gameId}>
-                    <p>
-                      <b>{t(`difficulty.${g.difficulty}`)}</b>
-                      <span>
-                        {when.format(new Date(g.endTime ?? g.startTime))}
-                      </span>
-                    </p>
-                    <p>
-                      {g.completed
-                        ? t('stats.solvedIn', { time: clock(g.duration ?? 0) })
-                        : t('stats.unfinished')}{' '}
-                      <span>
-                        {t('stats.correct', { n: Math.round(g.accuracy || 0) })}
-                      </span>
-                    </p>
-                  </li>
-                ))}
-            </ol>
           </section>
         </div>
       )}

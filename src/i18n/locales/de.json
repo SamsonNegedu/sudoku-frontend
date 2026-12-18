@@ -148,13 +148,8 @@
   "stats": {
     "empty": "Fülle dieses Brett.",
     "play": "Spielen",
-    "started": "Spiele",
-    "solved": "Gelöst",
-    "share": "Beendet",
-    "average": "Mittlere Zeit",
     "best": "Bestzeit {{time}}",
     "recent": "Letzte Spiele",
-    "solvedIn": "Gelöst in {{time}}",
     "unfinished": "Nicht beendet",
     "correct": "{{n}} % richtig",
     "sure": "Das löscht deine Statistik endgültig.",
@@ -163,7 +158,6 @@
     "filled": "{{n}} von 81 Feldern gefüllt.",
     "board": "Brett {{n}}.",
     "byLevel": "Gelöst je Stufe",
-    "all": "Alle Spiele",
     "how": "Jedes gelöste Rätsel färbt ein Feld.",
     "skills": "Was dich bremst",
     "practise": "Hier hast du am häufigsten lange pausiert: {{skill}}.",
@@ -171,7 +165,10 @@
     "skillsHow": "Deine übliche Zeit bis zum nächsten Schritt, je nach leichtester Technik auf dem Brett. Aus deinen letzten 10 gelösten Rätseln.",
     "skillsEmpty": "Löse ein Rätsel und sieh, welche Techniken dich am meisten Zeit kosten.",
     "tooFew": "Noch zu wenige",
-    "long": "Lange Pausen: {{n}}"
+    "long": "Lange Pausen: {{n}}",
+    "square": "Ein helles Feld sind 10 Sekunden.",
+    "total": "Gelöst: {{solved}} von {{games}}.",
+    "averageTime": "Mittlere Zeit: {{time}}."
   },
   "videoTutorials": {
     "embeddedNotice": "Eingebettet von YouTube mit korrekter Zuordnung",
