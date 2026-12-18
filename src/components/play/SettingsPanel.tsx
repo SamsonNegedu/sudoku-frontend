@@ -142,11 +142,11 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
                 onClick={() => change({ textSize: z })}
               >
                 <span
-                  className="dk-seven"
+                  className="dk-sample"
                   aria-hidden="true"
                   style={{ '--z': `${20 + n * 7}px` } as CSSProperties}
                 >
-                  7
+                  Aa
                 </span>
                 {t(`play.${z}`)}
               </button>
