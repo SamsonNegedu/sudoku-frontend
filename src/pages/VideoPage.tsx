@@ -1,19 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from '@tanstack/react-router';
-import { Play } from 'lucide-react';
+import { Link, useParams, useSearch } from '@tanstack/react-router';
+import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PageFrame } from '../components/play/PageFrame';
-import { LEVELS } from '../config/difficulty';
 import { videoTutorials } from '../data/videoTutorials';
-
-const GROUPS = (
-  [
-    { level: 'basic', name: 'beginner' },
-    { level: 'intermediate', name: 'intermediate' },
-    { level: 'advanced', name: 'advanced' },
-    { level: 'expert', name: 'expert' },
-  ] as const
-).map(g => ({ ...g, videos: videoTutorials.filter(v => v.level === g.level) }));
+import { LESSONS } from '../game/lessons';
+import { LearnPage } from './LearnPage';
 
 function useOffline() {
   const [offline, setOffline] = useState(!navigator.onLine);
@@ -29,50 +21,31 @@ function useOffline() {
   return offline;
 }
 
-export function VideosPage() {
-  const { t } = useTranslation();
-  const offline = useOffline();
-  return (
-    <PageFrame title={t('play.videos')}>
-      {offline && <p role="status">{t('videoTutorials.offline')}</p>}
-      {GROUPS.filter(g => g.videos.length).map(({ name, videos }) => (
-        <section key={name}>
-          <h2>{t(`difficulty.${name}`)}</h2>
-          <div className="dk-videos">
-            {videos.map(v => (
-              <Link
-                key={v.id}
-                to="/videos/$videoId"
-                params={{ videoId: v.id }}
-                data-level={LEVELS.indexOf(name) + 1}
-              >
-                <i aria-hidden="true">
-                  <Play size={22} />
-                </i>
-                <b>{t(`videoTutorials.videos.${v.id}.title`)}</b>
-                <span>{t(`videoTutorials.videos.${v.id}.description`)}</span>
-                <small>
-                  {v.creator}, {v.duration} {t('videoTutorials.min')}
-                </small>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ))}
-      <p>{t('videoTutorials.legalNotice')}</p>
-    </PageFrame>
-  );
-}
-
+/** The video of a lesson. */
 export function VideoPage() {
   const { t } = useTranslation();
   const offline = useOffline();
   const { videoId } = useParams({ strict: false });
+  const { back } = useSearch({ strict: false });
   const video = videoTutorials.find(v => v.id === videoId);
-  if (!video) return <VideosPage />;
+  const lesson = LESSONS.find(l => l.video === videoId);
+  if (!video || !lesson) return <LearnPage />;
   const title = t(`videoTutorials.videos.${video.id}.title`);
   return (
-    <PageFrame title={title} toVideos>
+    <PageFrame
+      title={title}
+      back={
+        <Link
+          to="/learn/$skill"
+          params={{ skill: lesson.id }}
+          search={back ? { back } : {}}
+          aria-label={t('learn.toLesson')}
+          title={t('learn.toLesson')}
+        >
+          <ArrowLeft size={24} />
+        </Link>
+      }
+    >
       {offline ? (
         <p role="status">{t('videoTutorials.offline')}</p>
       ) : (
@@ -85,8 +58,6 @@ export function VideoPage() {
         />
       )}
       <section className="dk-paper">
-        <h2>{t('videoTutorials.techniqueInsight')}</h2>
-        <p>{t(`videoTutorials.techniqueNotes.${video.techniqueId}`)}</p>
         <p>
           {t('videoTutorials.videoBy')}{' '}
           <a
@@ -100,6 +71,7 @@ export function VideoPage() {
           {t('videoTutorials.license')}: {video.licenseType}.{' '}
           {t('videoTutorials.embeddedNotice')}.
         </p>
+        <p>{t('videoTutorials.legalNotice')}</p>
       </section>
     </PageFrame>
   );

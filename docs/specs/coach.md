@@ -114,3 +114,11 @@ Filled in by `implement-loop` when the project's tickets are done.
 
 | AC | Delivered by | Proven by |
 | --- | --- | --- |
+| 1-3 | `src/game/solver.ts` | `solver.test.ts` |
+| 4 | `src/game/solver.ts` | measured in the browser |
+| 5-8 | `PlayScreen.tsx`, `StepText.tsx` | `solver.test.ts`, `PlayScreen.test.tsx` |
+| 9 | `PlayScreen.tsx`, `gameStore.ts` | `PlayScreen.test.tsx`, browser |
+| 10-15, 18 | `src/game/takeaway.ts`, `PlayScreen.tsx` | `takeaway.test.ts`, `PlayScreen.test.tsx` |
+| 16, 17 | all of the above | browser, at every size and language |
+| 19-26 | `LearnPage.tsx`, `scripts/build-lessons.ts` | `LearnPage.test.tsx` |
+| 27-29 | `src/game/grade.ts`, `scripts/build-puzzles.ts` | `puzzle.test.ts`, browser |

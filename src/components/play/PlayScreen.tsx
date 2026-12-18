@@ -17,6 +17,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { canFillNotes } from '../../config/difficulty';
 import type { Board } from '../../game/board';
@@ -39,12 +40,16 @@ import {
   readGiven,
   readSolution,
 } from '../../game/save';
-import type { Hint } from '../../game/solver';
+import { lessonFor } from '../../game/lessons';
+import type { Skill } from '../../game/solver';
 import { applyHint, findHint } from '../../game/solver';
+import { findTakeaway } from '../../game/takeaway';
 import { useGameStore } from '../../stores/gameStore';
 import { usePlaySettings } from '../../stores/playSettingsStore';
 import type { GameState } from '../../types';
 import { PlayTime } from './PlayTime';
+import { Square } from './Square';
+import { StepText } from './StepText';
 
 const FLASH_MS = 900;
 
@@ -75,16 +80,15 @@ export function PlayScreen({ game }: { game: GameState }) {
     undo,
     redo,
     recordHint,
+    openHint: hint,
+    showHint: setHint,
   } = useGameStore();
   const { tipsDone, finishTip, panelOpen, showPanel } = usePlaySettings();
   const [sel, setSel] = useState<number[]>([]);
   const [armed, setArmed] = useState<number | null>(null);
   const [notes, setNotes] = useState(false);
-  const [hint, setHint] = useState<{
-    data: Hint;
-    step: 1 | 2;
-    byKey: boolean;
-  } | null>(null);
+  /** On a solved board: shows the moment of the takeaway again. */
+  const [looking, setLooking] = useState(false);
   const [fixFirst, setFixFirst] = useState(false);
   const [flash, setFlash] = useState<number[]>([]);
   const dragging = useRef(false);
@@ -96,6 +100,16 @@ export function PlayScreen({ game }: { game: GameState }) {
   const solved = game.isCompleted;
   const active = !paused && !panelOpen && !solved;
   const level = t(`difficulty.${game.difficulty}`);
+  const takeaway = useMemo(() => findTakeaway(game), [game]);
+  const review = looking ? takeaway : null;
+  const shown = review?.board ?? board;
+  /** What is marked on the board: an open hint, or the takeaway. */
+  const marks = review ? { data: review.hint, step: 2 } : hint;
+
+  // Back from the lesson of an open hint: play goes on where it stopped
+  useEffect(() => {
+    if (useGameStore.getState().openHint) resumeGame();
+  }, [resumeGame]);
 
   const commit = useCallback(
     (next: Board, hinted = false) => {
@@ -105,7 +119,7 @@ export function PlayScreen({ game }: { game: GameState }) {
       const done = completedCells(board, next, solution);
       if (done.length) setFlash(done);
     },
-    [board, save, solution]
+    [board, save, setHint, solution]
   );
   useEffect(() => {
     if (!flash.length) return;
@@ -120,7 +134,7 @@ export function PlayScreen({ game }: { game: GameState }) {
       if (back) undo();
       else redo();
     },
-    [redo, undo]
+    [redo, setHint, undo]
   );
 
   const enter = useCallback(
@@ -217,30 +231,6 @@ export function PlayScreen({ game }: { game: GameState }) {
     setSel([]);
     setHint({ data, step: 1, byKey });
   };
-  const hintText = () => {
-    const { skill, unit, digits } = hint!.data;
-    const values = {
-      digit: digits[0],
-      digits: digits.join(', '),
-      b: digits[1],
-    };
-    const isFish = skill === 'xWing' || skill === 'swordfish';
-    if (hint!.step === 1) {
-      if (isFish) return t(`play.where_${unit}s`, values);
-      if (skill === 'xyWing') return t('play.where_three');
-      if (skill === 'pointing') return t('play.where_box');
-      return t(`play.where_${unit ?? 'near'}`);
-    }
-    if (!skill) return t('play.why_beyond');
-    if (skill === 'nakedSingle') return t('play.why_digit', values);
-    if (skill === 'hiddenSingle') return t(`play.why_${unit}`, values);
-    const why = skill === 'xyWing' ? 'xyWing' : `${skill}_${unit}`;
-    return (
-      <>
-        <b>{t(`play.skill.${skill}`)}</b> {t(`play.why_${why}`, values)}
-      </>
-    );
-  };
   const hintAction = () => {
     if (hint!.step === 1) return 'play.whyAction';
     return hint!.data.place ? 'play.placeIt' : 'play.crossOut';
@@ -279,7 +269,7 @@ export function PlayScreen({ game }: { game: GameState }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [active, clear, digit, step]);
+  }, [active, clear, digit, setHint, step]);
 
   const left = useMemo(
     () =>
@@ -292,22 +282,50 @@ export function PlayScreen({ game }: { game: GameState }) {
   const focusDigit =
     armed ?? (sel.length === 1 ? board.values[sel[0]] || null : null);
   const shownHint = (i: number) => {
-    if (!hint) return undefined;
-    const { area, cells, removes } = hint.data;
-    if (hint.step === 2 && cells.includes(i)) return 'cell';
-    if (hint.step === 2 && removes.some(r => r.cell === i)) return 'out';
+    if (!marks) return undefined;
+    const { area, cells, removes } = marks.data;
+    if (marks.step === 2 && cells.includes(i)) return 'cell';
+    if (marks.step === 2 && removes.some(r => r.cell === i)) return 'out';
     return area.includes(i) ? 'area' : 'dim';
   };
   /** The notes in a square. A hint shows the true ones where it needs them. */
   const shownNotes = (i: number) =>
-    (hint?.step === 2 && hint.data.options.get(i)) || board.notes[i];
+    (marks?.step === 2 && marks.data.options.get(i)) || shown.notes[i];
   const isOut = (cell: number, d: number) =>
-    hint?.step === 2 &&
-    hint.data.removes.some(r => r.cell === cell && r.digit === d);
+    marks?.step === 2 &&
+    marks.data.removes.some(r => r.cell === cell && r.digit === d);
   const isKey = (cell: number, d: number) =>
-    hint?.step === 2
-      ? hint.data.cells.includes(cell) && hint.data.digits.includes(d)
+    marks?.step === 2
+      ? marks.data.cells.includes(cell) && marks.data.digits.includes(d)
       : d === focusDigit;
+  const newGame = (
+    <button
+      disabled={isGeneratingPuzzle}
+      onClick={() => startNewGame(game.difficulty)}
+    >
+      {t('play.newGame')}
+    </button>
+  );
+  const lessonLink = (skill: Skill, main = false) => (
+    <Link
+      className={main ? 'dk-main' : undefined}
+      to="/learn/$skill"
+      params={{ skill: lessonFor(skill) }}
+      search={{ back: 'game' }}
+    >
+      {t('learn.lesson')}
+    </Link>
+  );
+  const closeButton = (close: () => void) => (
+    <button
+      className="dk-shut"
+      onClick={close}
+      aria-label={t('play.dismiss')}
+      title={t('play.dismiss')}
+    >
+      <X size={22} />
+    </button>
+  );
 
   const say = (text: string, action?: ReactNode, close?: () => void) => (
     <>
@@ -322,21 +340,15 @@ export function PlayScreen({ game }: { game: GameState }) {
   );
   let strip: ReactNode = null;
   if (paused) strip = say(t('play.paused'));
-  else if (solved)
-    strip = say(
-      t('play.solved', { time: clock(elapsed(game)) }),
-      <button
-        disabled={isGeneratingPuzzle}
-        onClick={() => startNewGame(game.difficulty)}
-      >
-        {t('play.newGame')}
-      </button>
-    );
-  else if (hint)
+  else if (solved && !review)
+    strip = say(t('play.solved', { time: clock(elapsed(game)) }), newGame);
+  else if (marks)
     strip = (
       <>
         <Lightbulb size={24} aria-hidden="true" />
-        <p>{hintText()}</p>
+        <p>
+          <StepText {...marks.data} where={marks.step === 1} />
+        </p>
       </>
     );
   else if (fixFirst)
@@ -412,45 +424,30 @@ export function PlayScreen({ game }: { game: GameState }) {
         aria-label={t('play.board')}
         onPointerMove={drag}
       >
-        {board.values.map((v, i) => (
-          <div
+        {shown.values.map((v, i) => (
+          <Square
             key={i}
-            role="gridcell"
-            data-cell={i}
-            data-given={given[i]}
-            data-sel={sel.includes(i)}
-            data-peer={sel.length === 1 && related(sel[0], i)}
-            data-same={focusDigit !== null && v === focusDigit}
+            i={i}
+            value={v}
+            given={given[i]}
+            notes={shownNotes(i)}
+            hidden={paused}
+            isKey={d => isKey(i, d)}
+            isOut={d => isOut(i, d)}
+            data-sel={!review && sel.includes(i)}
+            data-peer={!review && sel.length === 1 && related(sel[0], i)}
+            data-same={!review && focusDigit !== null && v === focusDigit}
             data-hint={shownHint(i)}
             data-flash={flash.includes(i)}
-            data-wrong={!paused && isWrong(board, solution, i)}
-            data-r={col(i) % 3 === 2 && col(i) < 8}
-            data-b={row(i) % 3 === 2 && row(i) < 8}
+            data-wrong={!paused && isWrong(shown, solution, i)}
             aria-selected={sel.includes(i)}
-            aria-label={t('play.cell', {
-              row: row(i) + 1,
-              column: col(i) + 1,
-              value: paused ? t('play.paused') : v || t('play.empty'),
-            })}
             onPointerDown={e => {
               if (e.button > 0) return;
               if (e.currentTarget.hasPointerCapture(e.pointerId))
                 e.currentTarget.releasePointerCapture(e.pointerId);
               if (active) tapCell(i);
             }}
-          >
-            {paused ? null : v ? (
-              v
-            ) : (
-              <span className="dk-notes">
-                {DIGITS.map(d => (
-                  <em key={d} data-same={isKey(i, d)} data-out={isOut(i, d)}>
-                    {shownNotes(i).includes(d) ? d : ''}
-                  </em>
-                ))}
-              </span>
-            )}
-          </div>
+          />
         ))}
         {paused && (
           <button className="dk-resume" onClick={resumeGame}>
@@ -463,76 +460,110 @@ export function PlayScreen({ game }: { game: GameState }) {
         {strip}
       </div>
 
-      <section className="dk-dock" aria-label={t('play.controls')}>
-        {hint ? (
-          <div className="dk-tools dk-hinting">
-            {/* For keyboard players: takes the focus of the Hint button */}
-            <button autoFocus={hint.byKey} onClick={() => askHint()}>
-              {t(hintAction())}
-            </button>
-            <button onClick={() => setHint(null)}>{t('play.dismiss')}</button>
-          </div>
-        ) : (
-          <div className="dk-tools">
-            <div
-              className="dk-mode"
-              role="group"
-              aria-label={t('play.entryMode')}
-            >
+      {takeaway && (
+        <section className="dk-dock dk-after">
+          {review ? (
+            <div className="dk-tools dk-hinting">
+              {lessonLink(review.hint.skill, true)}
+              {newGame}
+              {closeButton(() => setLooking(false))}
+            </div>
+          ) : (
+            <>
+              <p className="dk-say">
+                {t(takeaway.hinted ? 'play.tookHint' : 'play.longestStop', {
+                  time: clock(takeaway.ms),
+                  skill: t(`play.skill.${takeaway.hint.skill}`),
+                })}
+              </p>
+              <div className="dk-tools dk-hinting">
+                <button onClick={() => setLooking(true)}>
+                  {t('learn.showMe')}
+                </button>
+              </div>
+            </>
+          )}
+        </section>
+      )}
+      {!takeaway && (
+        <section className="dk-dock" aria-label={t('play.controls')}>
+          {hint && !locked ? (
+            <div className="dk-tools dk-hinting">
+              {/* For keyboard players: takes the focus of the Hint button */}
               <button
-                disabled={locked}
-                aria-pressed={!notes}
-                onClick={() => setNotes(false)}
+                className="dk-main"
+                autoFocus={hint.byKey}
+                onClick={() => askHint()}
               >
-                {t('play.digit')}
+                {t(hintAction())}
+              </button>
+              {hint.step === 2 &&
+                hint.data.skill &&
+                lessonLink(hint.data.skill)}
+              {closeButton(() => setHint(null))}
+            </div>
+          ) : (
+            <div className="dk-tools">
+              <div
+                className="dk-mode"
+                role="group"
+                aria-label={t('play.entryMode')}
+              >
+                <button
+                  disabled={locked}
+                  aria-pressed={!notes}
+                  onClick={() => setNotes(false)}
+                >
+                  {t('play.digit')}
+                </button>
+                <button
+                  disabled={locked}
+                  aria-pressed={notes}
+                  onClick={() => setNotes(true)}
+                >
+                  <Pencil size={15} /> {t('play.notes')}
+                </button>
+              </div>
+              <button
+                onClick={() => step(true)}
+                disabled={locked || !game.past?.length}
+              >
+                <Undo2 size={20} />
+                {t('play.undo')}
               </button>
               <button
-                disabled={locked}
-                aria-pressed={notes}
-                onClick={() => setNotes(true)}
+                onClick={() => step(false)}
+                disabled={locked || !game.future?.length}
               >
-                <Pencil size={15} /> {t('play.notes')}
+                <Redo2 size={20} />
+                {t('play.redo')}
+              </button>
+              <button onClick={e => askHint(e.detail === 0)} disabled={locked}>
+                <Lightbulb size={20} />
+                {t('play.hint')}
               </button>
             </div>
-            <button
-              onClick={() => step(true)}
-              disabled={locked || !game.past?.length}
-            >
-              <Undo2 size={20} />
-              {t('play.undo')}
-            </button>
-            <button
-              onClick={() => step(false)}
-              disabled={locked || !game.future?.length}
-            >
-              <Redo2 size={20} />
-              {t('play.redo')}
-            </button>
-            <button onClick={e => askHint(e.detail === 0)} disabled={locked}>
-              <Lightbulb size={20} />
-              {t('play.hint')}
+          )}
+          <div className="dk-pad">
+            {DIGITS.map(d => (
+              <button
+                key={d}
+                disabled={locked || left[d - 1] === 0}
+                aria-pressed={armed === d}
+                aria-label={`${d}, ${t('play.left', { n: left[d - 1] })}`}
+                onClick={() => digit(d)}
+              >
+                <b>{d}</b>
+                <small>{t('play.left', { n: left[d - 1] })}</small>
+              </button>
+            ))}
+            <button onClick={clear} disabled={locked || !sel.length}>
+              <Eraser size={24} />
+              <small>{t('play.erase')}</small>
             </button>
           </div>
-        )}
-        <div className="dk-pad">
-          {DIGITS.map(d => (
-            <button
-              key={d}
-              disabled={locked || left[d - 1] === 0}
-              aria-pressed={armed === d}
-              aria-label={`${d}, ${t('play.left', { n: left[d - 1] })}`}
-              onClick={() => digit(d)}
-            >
-              <b>{d}</b>
-              <small>{t('play.left', { n: left[d - 1] })}</small>
-            </button>
-          ))}
-          <button onClick={clear} disabled={locked || !sel.length}>
-            <Eraser size={24} />
-            <small>{t('play.erase')}</small>
-          </button>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

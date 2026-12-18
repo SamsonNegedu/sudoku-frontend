@@ -198,8 +198,8 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           <Link to="/analytics" onClick={onClose}>
             {t('play.statistics')}
           </Link>
-          <Link to="/videos" onClick={onClose}>
-            {t('play.videos')}
+          <Link to="/learn" onClick={onClose}>
+            {t('learn.title')}
           </Link>
           {canInstall &&
             (pwaService.isIOSSafari() ? (

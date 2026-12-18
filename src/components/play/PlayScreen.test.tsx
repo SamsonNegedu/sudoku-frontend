@@ -1,9 +1,9 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import '../../i18n';
 import save from '../../game/__tests__/save-before-rebuild.json';
 import { place } from '../../game/board';
-import { loadGame, readBoard } from '../../game/save';
+import { loadGame, readBoard, readSolution } from '../../game/save';
 import { GamePage } from '../../pages/GamePage';
 import { useGameStore } from '../../stores/gameStore';
 
@@ -16,6 +16,18 @@ vi.mock('../../game/requestPuzzle', () => ({
       ...'718932654342567189596148237673814592951326478284759361139485726467293815825671943',
     ].map(Number),
   }),
+}));
+
+vi.mock('@tanstack/react-router', () => ({
+  Link: ({
+    to,
+    params,
+    children,
+  }: {
+    to: string;
+    params: { skill: string };
+    children: string;
+  }) => <a href={to.replace('$skill', params.skill)}>{children}</a>,
 }));
 
 const button = (name: string) => screen.getByRole('button', { name });
@@ -92,6 +104,51 @@ describe('play screen', () => {
     expect(notes()).not.toBe(before);
     fireEvent.click(button('Undo'));
     expect(notes()).toBe(before);
+  });
+
+  it('coach AC-9: a hint links to its lesson and is still open after it', async () => {
+    await act(() => useGameStore.getState().startNewGame('advanced'));
+    fireEvent.click(button('Hint'));
+    expect(screen.queryByRole('link', { name: 'Lesson' })).toBeNull();
+    fireEvent.click(button('Why?'));
+    const href = screen.getByRole('link', { name: 'Lesson' }).getAttribute('href');
+    expect(href).toBe('/learn/hiddenSingle');
+    const { id } = useGameStore.getState().currentGame!;
+    cleanup();
+    act(() => useGameStore.getState().pauseGame());
+    render(<GamePage />);
+    expect(useGameStore.getState().currentGame).toMatchObject({
+      id,
+      isPaused: false,
+    });
+    expect(button('Place it')).toBeTruthy();
+  });
+
+  it('coach AC-10, AC-12, AC-13, AC-15: a solved game shows its longest stop, if there was one', async () => {
+    for (const stop of [0, 70_000]) {
+      vi.useFakeTimers({ now: Date.now() });
+      await act(() => useGameStore.getState().startNewGame('beginner'));
+      const game = () => useGameStore.getState().currentGame!;
+      const solution = readSolution(game());
+      const open = readBoard(game()).values.flatMap((v, i) => (v ? [] : [i]));
+      for (const i of open) {
+        act(() => vi.advanceTimersByTime(2_000 + (i === open[9] ? stop : 0)));
+        act(() =>
+          useGameStore
+            .getState()
+            .commit(place(readBoard(game()), i, solution[i]))
+        );
+      }
+      expect(button('New game')).toBeTruthy();
+      expect(!!screen.queryByText(/Your longest stop: 1:12/)).toBe(stop > 0);
+      if (!stop) continue;
+      fireEvent.click(button('Show me'));
+      expect(empty()).toBe(open.length - 9);
+      expect(screen.getByRole('link', { name: 'Lesson' })).toBeTruthy();
+      expect(button('New game')).toBeTruthy();
+      fireEvent.click(button('Close'));
+      expect(empty()).toBe(0);
+    }
   });
 
   it('AC-18: filling all notes is offered from Advanced up', async () => {

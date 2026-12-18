@@ -10,7 +10,8 @@ A modern, accessible Sudoku application built with React and TypeScript.
 - **Hints** that show where, then why, and only then the digit
 - **Undo and redo** for everything, also after a reload
 - **Three colour themes**, light and dark, and three text sizes
-- **Statistics and video lessons**
+- **Learn**: one lesson per skill, with boards to try and a video
+- **Statistics**
 - **Works offline** and installs as an app
 - **Five languages**: English, German, Spanish, French, Italian
 

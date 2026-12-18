@@ -18,7 +18,15 @@ import {
 } from '../game/save';
 import type { Puzzle } from '../game/puzzle';
 import { requestPuzzle } from '../game/requestPuzzle';
+import type { Thought } from '../game/takeaway';
 import { useAnalyticsStore } from './analyticsStore';
+
+export interface OpenHint {
+  data: Hint;
+  /** First where to look, then why. */
+  step: 1 | 2;
+  byKey: boolean;
+}
 
 interface GameStore {
   currentGame: GameState | null;
@@ -29,6 +37,8 @@ interface GameStore {
   nextPuzzle: (Puzzle & { level: Difficulty }) | null;
   isGeneratingPuzzle: boolean;
   generationFailed: boolean;
+  /** Kept here, not in the screen, so a visit to its lesson leaves it open. */
+  openHint: OpenHint | null;
 
   prepareNext: (level: Difficulty) => Promise<void>;
   startNewGame: (difficulty: Difficulty) => Promise<void>;
@@ -42,9 +52,10 @@ interface GameStore {
   undo: () => void;
   redo: () => void;
   recordHint: (hint: Hint) => void;
+  showHint: (hint: OpenHint | null) => void;
 }
 
-/** The names used in saved statistics and by the video lessons. */
+/** The names used in saved statistics. */
 const TECHNIQUE: Record<Skill, string> = {
   hiddenSingle: 'hidden_single',
   nakedSingle: 'naked_single',
@@ -56,6 +67,19 @@ const TECHNIQUE: Record<Skill, string> = {
   xyWing: 'xy_wing',
   swordfish: 'swordfish',
 };
+
+/** Notes how long the player thought. Games from before this was kept have no start to count from. */
+const think = (game: GameState, hinted?: true): Thought[] | undefined =>
+  game.actedAt === undefined
+    ? game.thoughts
+    : [
+        ...(game.thoughts ?? []),
+        {
+          at: game.past?.length ?? 0,
+          ms: elapsed(game) - game.actedAt,
+          ...(hinted && { hinted }),
+        },
+      ];
 
 /** A game joins the statistics at its first move, so one opened by mistake never does. */
 const recordGame = (game: GameState) =>
@@ -76,6 +100,11 @@ export const useGameStore = create<GameStore>()(
             ...writeBoard(game, after),
             [from]: game[from]!.slice(0, -1),
             [to]: [...(game[to] ?? []), difference(before, after)],
+            // Stops from before a step that was taken back no longer lead anywhere
+            thoughts: game.thoughts?.filter(
+              s => from === 'future' || s.at < game.past!.length
+            ),
+            actedAt: elapsed(game),
           },
         });
       };
@@ -87,6 +116,7 @@ export const useGameStore = create<GameStore>()(
         nextPuzzle: null,
         isGeneratingPuzzle: false,
         generationFailed: false,
+        openHint: null,
 
         prepareNext: async level => {
           if (get().nextPuzzle?.level === level) return;
@@ -118,6 +148,7 @@ export const useGameStore = create<GameStore>()(
                   : null,
               screen: 'play',
               nextPuzzle: made === ready ? null : ready,
+              openHint: null,
               isGeneratingPuzzle: false,
             });
           } catch (error) {
@@ -129,7 +160,11 @@ export const useGameStore = create<GameStore>()(
         goBackToReplacedGame: () => {
           const { replacedGame } = get();
           if (!replacedGame) return;
-          set({ currentGame: replacedGame, replacedGame: null });
+          set({
+            currentGame: replacedGame,
+            replacedGame: null,
+            openHint: null,
+          });
           get().resumeGame();
         },
 
@@ -140,7 +175,7 @@ export const useGameStore = create<GameStore>()(
 
         openHome: () => {
           get().pauseGame();
-          set({ screen: 'home' });
+          set({ screen: 'home', openHint: null });
         },
 
         pauseGame: () => {
@@ -196,6 +231,9 @@ export const useGameStore = create<GameStore>()(
             attempts: game.attempts + (placed ? 1 : 0),
             past: [...(game.past ?? []), change],
             future: [],
+            thoughts:
+              placed && !wrong && !hinted ? think(game) : game.thoughts,
+            actedAt: elapsed(game),
           };
           set({ currentGame: updated, replacedGame: null });
 
@@ -214,10 +252,18 @@ export const useGameStore = create<GameStore>()(
         undo: () => step('past'),
         redo: () => step('future'),
 
+        showHint: openHint => set({ openHint }),
+
         recordHint: hint => {
           const game = get().currentGame;
           if (!game) return;
-          set({ currentGame: { ...game, hintsUsed: game.hintsUsed + 1 } });
+          set({
+            currentGame: {
+              ...game,
+              hintsUsed: game.hintsUsed + 1,
+              thoughts: think(game, true),
+            },
+          });
           recordGame(game);
           useAnalyticsStore
             .getState()

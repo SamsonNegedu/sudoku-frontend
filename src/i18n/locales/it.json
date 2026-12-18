@@ -22,7 +22,6 @@
     "home": "Inizio",
     "settings": "Impostazioni",
     "statistics": "Statistiche",
-    "videos": "Lezioni video",
     "pause": "Pausa",
     "resume": "Riprendi",
     "paused": "In pausa.",
@@ -100,13 +99,15 @@
     "where_three": "Guarda queste tre caselle.",
     "why_beyond": "Questo passo va oltre i nostri aiuti. Possiamo inserire un numero.",
     "skill": {
-      "pointing": "Coppia puntante.",
-      "boxLine": "Blocco-linea.",
-      "nakedPair": "Coppia nuda.",
-      "hiddenPair": "Coppia nascosta.",
-      "xWing": "X-Wing.",
-      "xyWing": "XY-Wing.",
-      "swordfish": "Pesce spada."
+      "hiddenSingle": "Ultimo posto",
+      "nakedSingle": "Ultimo numero",
+      "pointing": "Coppia puntante",
+      "boxLine": "Blocco-linea",
+      "nakedPair": "Coppia nuda",
+      "hiddenPair": "Coppia nascosta",
+      "xWing": "X-Wing",
+      "xyWing": "XY-Wing",
+      "swordfish": "Pesce spada"
     },
     "why_pointing_row": "Il {{digit}} del blocco è in questa riga. Cancellalo nel resto della riga.",
     "why_pointing_column": "Il {{digit}} del blocco è in questa colonna. Cancellalo nel resto.",
@@ -122,7 +123,9 @@
     "why_nakedPair_row": "Queste due caselle sono {{digit}} e {{b}}. Cancellali nel resto della riga.",
     "why_hiddenPair_row": "{{digit}} e {{b}} vanno solo in queste due caselle della riga. Cancella le altre note.",
     "why_nakedPair_column": "Queste due caselle sono {{digit}} e {{b}}. Cancellali nel resto della colonna.",
-    "why_hiddenPair_column": "{{digit}} e {{b}} vanno solo in queste due caselle della colonna. Cancella le altre note."
+    "why_hiddenPair_column": "{{digit}} e {{b}} vanno solo in queste due caselle della colonna. Cancella le altre note.",
+    "longestStop": "La tua pausa più lunga: {{time}}. Sulla griglia c'era: {{skill}}.",
+    "tookHint": "Hai chiesto un aiuto dopo {{time}}. Sulla griglia c'era: {{skill}}."
   },
   "stats": {
     "empty": "Riempi questa griglia.",
@@ -150,52 +153,75 @@
     "legalNotice": "Tutti i video sono curati da creatori educativi e incorporati con corretta attribuzione. Ogni video mantiene i diritti del suo creatore originale. Ti incoraggiamo a supportare questi creatori visitando i loro canali.",
     "license": "Licenza",
     "min": "min",
-    "techniqueInsight": "Intuizione della Tecnica",
-    "techniqueNotes": {
-      "naked_single": "I Singoli Nudi sono la base della risoluzione del Sudoku. Quando una cella ha solo un candidato possibile rimanente dopo aver eliminato i numeri che appaiono nella sua riga, colonna e box, quel candidato deve essere la risposta. Questa tecnica allena il tuo occhio a individuare celle con possibilità limitate—un'abilità che diventa automatica con la pratica.",
-      "hidden_single": "I Singoli Nascosti si rivelano attraverso l'esclusione piuttosto che l'eliminazione. Quando una cifra può apparire solo in una cella all'interno di una riga, colonna o box—anche se quella cella ha più candidati—deve andare lì. Questa tecnica cambia la tua prospettiva da \"cosa può essere questa cella?\" a \"dove deve andare questa cifra?\" ed è cruciale per progredire oltre i puzzle per principianti.",
-      "hidden_pair": "Le Coppie Nascoste sono sottili ma potenti. Quando due cifre possono apparire solo nelle stesse due celle all'interno di un'unità, quelle celle formano una coppia bloccata—anche se contengono altri candidati. L'intuizione chiave: una volta identificata la coppia, puoi eliminare tutti gli altri candidati da quelle due celle. Questa tecnica richiede pazienza per scansionare sistematicamente, ma sblocca molti puzzle intermedi.",
-      "naked_pair": "Le Coppie Nude sono più facili da individuare rispetto alle loro controparti nascoste. Quando due celle nella stessa unità contengono esattamente gli stessi due candidati, quelle cifre sono bloccate in quelle celle. Questo crea una potente opportunità di eliminazione: rimuovi questi due candidati da tutte le altre celle nell'unità. La bellezza di questa tecnica risiede nella sua semplicità—una volta vista la coppia, le eliminazioni sono immediate e certe.",
-      "pointing_pair": "Le Coppie Puntanti sfruttano l'intersezione tra box e linee. Quando un candidato in un box è confinato a una singola riga o colonna, \"punta\" verso l'esterno, permettendoti di eliminare quel candidato dal resto di quella linea fuori dal box. Questa tecnica collega la logica locale del box con i vincoli globali di riga/colonna, rendendola essenziale per la risoluzione intermedia.",
-      "x_wing": "L'X-Wing è il tuo primo incontro con i pattern \"pesce\"—una classe di tecniche avanzate basate su vincoli geometrici. Quando un candidato appare in esattamente due posizioni in ciascuna di due righe (o colonne), formando un rettangolo, crea un pattern bloccato. Questo forza eliminazioni nelle linee perpendicolari. Padroneggiare l'X-Wing apre la porta alla comprensione di pattern di pesce più complessi come Swordfish e Jellyfish.",
-      "swordfish": "Swordfish estende la logica dell'X-Wing a tre dimensioni. Quando un candidato appare in esattamente due o tre posizioni attraverso tre righe (o colonne), formando un pattern 3×3, crea una struttura bloccata complessa. Il pattern può sembrare intimidatorio, ma segue lo stesso principio dell'X-Wing: i vincoli geometrici forzano le eliminazioni. Individuare un Swordfish richiede una scansione sistematica, ma trovarne uno sembra scoprire un'architettura nascosta nel puzzle.",
-      "xy_wing": "XY-Wing è una tecnica basata su catene che usa la deduzione logica attraverso tre celle bi-valore. Il pattern forma una cella \"pivot\" collegata a due celle \"ala\", creando una catena forzata: se il pivot è X, un'ala elimina un candidato; se il pivot è Y, l'altra ala elimina lo stesso candidato. In entrambi i casi, l'eliminazione è certa. Questa tecnica segna la tua transizione dal riconoscimento di pattern al ragionamento a catena logica."
-    },
     "videoBy": "di",
     "videos": {
       "video_naked_single_1": {
-        "title": "Basi del Sudoku - Singoli Nudi",
-        "description": "Impara la tecnica fondamentale dei Singoli Nudi con esempi chiari passo dopo passo."
+        "title": "Basi del Sudoku - Singoli Nudi"
       },
       "video_hidden_single_1": {
-        "title": "Trovare i Singoli Nascosti nel Sudoku",
-        "description": "Padroneggia la tecnica dei Singoli Nascosti - una delle strategie più importanti del Sudoku."
+        "title": "Trovare i Singoli Nascosti nel Sudoku"
       },
       "video_hidden_pair_1": {
-        "title": "Coppie Nascoste nel Sudoku - Tecnica Intermedia",
-        "description": "Impara a trovare e usare le Coppie Nascoste per eliminare candidati e risolvere puzzle di Sudoku più difficili."
+        "title": "Coppie Nascoste nel Sudoku - Tecnica Intermedia"
       },
       "video_naked_pair_1": {
-        "title": "Sudoku Intermedio: Strategia delle Coppie Nude",
-        "description": "Impara a usare le Coppie Nude per eliminare candidati e risolvere puzzle più difficili."
+        "title": "Sudoku Intermedio: Strategia delle Coppie Nude"
       },
       "video_pointing_pair_1": {
-        "title": "Coppie Puntanti / Riduzione Linea-Box",
-        "description": "Comprendi come i candidati si allineano tra box e righe/colonne."
+        "title": "Coppie Puntanti / Riduzione Linea-Box"
       },
       "video_x_wing_1": {
-        "title": "Consiglio per Risolvere il Sudoku - Tecnica X-Wing",
-        "description": "Padroneggia il potente pattern X-Wing per risolvere Sudoku avanzati."
+        "title": "Consiglio per Risolvere il Sudoku - Tecnica X-Wing"
       },
       "video_swordfish_1": {
-        "title": "Sudoku Esperto: Pattern Swordfish",
-        "description": "Impara il Swordfish - un'estensione dell'X-Wing per tre righe e colonne."
+        "title": "Sudoku Esperto: Pattern Swordfish"
       },
       "video_xy_wing_1": {
-        "title": "Swordfish, XY Wing, Test di Unicità in UN Puzzle",
-        "description": "Padroneggia la complessa tecnica XY-Wing con spiegazioni chiare."
+        "title": "Swordfish, XY Wing, Test di Unicità in UN Puzzle"
       }
     },
     "offline": "Sei offline. I video hanno bisogno di una connessione."
+  },
+  "learn": {
+    "title": "Impara",
+    "lesson": "Lezione",
+    "back": "Torna alla partita",
+    "toLesson": "Torna alla lezione",
+    "try": "Prova",
+    "next": "Altra griglia",
+    "showMe": "Mostrami",
+    "video": "Video",
+    "right": "Esatto!",
+    "about": {
+      "hiddenSingle": "Se un numero va in una sola casella di un blocco, riga o colonna, il suo posto è lì.",
+      "nakedSingle": "Se per una casella resta un solo numero, va lì.",
+      "pointing": "Se un numero deve stare dove si incrociano un blocco e una linea, cancellalo nel resto di entrambi.",
+      "nakedPair": "Due caselle condividono gli stessi due numeri, quindi le vicine non possono averli.",
+      "hiddenPair": "Due numeri vanno solo in due caselle, quindi lì non può andare altro.",
+      "xWing": "Un numero in due righe e nelle stesse due colonne si cancella nel resto di quelle colonne.",
+      "xyWing": "Tre caselle con due numeri ciascuna escludono un numero dove due di loro si incontrano.",
+      "swordfish": "Un X-Wing con tre righe e tre colonne."
+    },
+    "ask": {
+      "place_box": "Dove va il {{digit}} in questo blocco?",
+      "place_row": "Dove va il {{digit}} in questa riga?",
+      "place_column": "Dove va il {{digit}} in questa colonna?",
+      "nakedSingle": "Quale numero resta per questa casella?",
+      "pointing": "Un blocco ha il {{digit}} in una sola linea. Tocca una casella che perde il {{digit}}.",
+      "boxLine": "Una linea ha il {{digit}} in un solo blocco. Tocca una casella che perde il {{digit}}.",
+      "nakedPair": "Trova due caselle con gli stessi due numeri. Tocca una casella che ne perde uno.",
+      "hiddenPair": "Due numeri vanno solo in due di queste caselle. Tocca una delle due.",
+      "lines": "{{skill}} con {{digit}} in queste linee. Tocca una casella che perde il {{digit}}.",
+      "xyWing": "Queste tre caselle escludono il {{digit}}. Tocca una casella che lo perde."
+    },
+    "wrong": {
+      "outside": "Guarda dentro le caselle segnate.",
+      "filled": "Questa casella è già piena.",
+      "blocked": "Il {{digit}} è già nella sua riga, colonna o blocco.",
+      "neither": "I due numeri non vanno qui.",
+      "pattern": "Questa casella fa parte dello schema e tiene i suoi numeri.",
+      "far": "Lo schema non arriva a questa casella.",
+      "nothing": "Qui non c'è nulla da cancellare."
+    }
   }
 }

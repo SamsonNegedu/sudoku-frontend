@@ -33,21 +33,37 @@ const analyticsRoute = createRoute({
     'AnalyticsPage'
   ),
 });
+/** Set when a lesson was opened from a game, so its arrow leads back there. */
+const validateSearch = (search: Record<string, unknown>): { back?: 'game' } =>
+  search.back === 'game' ? { back: 'game' } : {};
+
+const learnRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/learn',
+  component: lazyRouteComponent(() => import('./pages/LearnPage'), 'LearnPage'),
+});
+const lessonRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/learn/$skill',
+  validateSearch,
+  component: lazyRouteComponent(
+    () => import('./pages/LearnPage'),
+    'LessonPage'
+  ),
+});
+// Learn replaced the list of videos. Links to a single video still work.
 const videosRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/videos',
-  component: lazyRouteComponent(
-    () => import('./pages/VideosPage'),
-    'VideosPage'
-  ),
+  beforeLoad: () => {
+    throw redirect({ to: '/learn' });
+  },
 });
 const videoRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/videos/$videoId',
-  component: lazyRouteComponent(
-    () => import('./pages/VideosPage'),
-    'VideoPage'
-  ),
+  validateSearch,
+  component: lazyRouteComponent(() => import('./pages/VideoPage'), 'VideoPage'),
 });
 
 export const router = createRouter({
@@ -55,6 +71,8 @@ export const router = createRouter({
     indexRoute,
     gameRoute,
     analyticsRoute,
+    learnRoute,
+    lessonRoute,
     videosRoute,
     videoRoute,
   ]),

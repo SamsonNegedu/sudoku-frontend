@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
-import { ArrowLeft, House, Settings } from 'lucide-react';
+import { House, Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../../stores/gameStore';
 import { usePlaySettings } from '../../stores/playSettingsStore';
@@ -8,8 +8,8 @@ import '../../styles/pages.css';
 
 interface Props {
   title: string;
-  /** Go back to the list of videos instead of the start screen. */
-  toVideos?: boolean;
+  /** A link to show instead of the one to the start screen. */
+  back?: ReactNode;
   /** Replaces the single column with another layout. */
   className?: string;
   children: ReactNode;
@@ -18,7 +18,7 @@ interface Props {
 /** The header and layout shared by every screen other than the game. */
 export function PageFrame({
   title,
-  toVideos,
+  back,
   className = 'dk-page',
   children,
 }: Props) {
@@ -28,15 +28,7 @@ export function PageFrame({
   return (
     <div className={className}>
       <header className="dk-top">
-        {toVideos ? (
-          <Link
-            to="/videos"
-            aria-label={t('play.videos')}
-            title={t('play.videos')}
-          >
-            <ArrowLeft size={24} />
-          </Link>
-        ) : (
+        {back ?? (
           <Link
             to="/game"
             onClick={openHome}

@@ -74,6 +74,8 @@ export function newGame(difficulty: Difficulty, made: Puzzle): GameState {
     mistakeLimitDisabled: false,
     past: [],
     future: [],
+    thoughts: [],
+    actedAt: 0,
   };
 }
 

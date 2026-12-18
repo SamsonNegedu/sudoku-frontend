@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { CSSProperties } from 'react';
 import { Link } from '@tanstack/react-router';
-import { ChartColumn, CirclePlay, Settings } from 'lucide-react';
+import { ChartColumn, GraduationCap, Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LEVELS, levelTheme } from '../../config/difficulty';
 import { CELLS, col, row } from '../../game/board';
@@ -72,12 +72,12 @@ export function HomeScreen() {
             <span>{t('play.statistics')}</span>
           </Link>
           <Link
-            to="/videos"
-            aria-label={t('play.videos')}
-            title={t('play.videos')}
+            to="/learn"
+            aria-label={t('learn.title')}
+            title={t('learn.title')}
           >
-            <CirclePlay size={24} />
-            <span>{t('play.videos')}</span>
+            <GraduationCap size={24} />
+            <span>{t('learn.title')}</span>
           </Link>
           <button
             onClick={() => showPanel(true)}

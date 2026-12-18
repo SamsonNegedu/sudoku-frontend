@@ -1,4 +1,5 @@
 import type { Change } from '../game/save';
+import type { Thought } from '../game/takeaway';
 
 // Game difficulty levels
 export type Difficulty =
@@ -48,6 +49,8 @@ export interface GameState {
   mistakeLimitDisabled: boolean; // Whether mistake limit has been disabled
   past?: Change[]; // Steps that undo can take back, oldest first
   future?: Change[]; // Steps that redo can bring back, next one last
+  thoughts?: Thought[]; // Where the player stopped to think, for the takeaway
+  actedAt?: number; // Playing time in ms at the last action
 }
 
 // Game move
