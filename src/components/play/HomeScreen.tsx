@@ -4,7 +4,7 @@ import { Link } from '@tanstack/react-router';
 import { ChartColumn, GraduationCap, Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LEVELS, levelTheme } from '../../config/difficulty';
-import { CELLS, col, row } from '../../game/board';
+import { CELLS, box, col, row } from '../../game/board';
 import { emptyLeft } from '../../game/save';
 import { useGameStore } from '../../stores/gameStore';
 import { usePlaySettings } from '../../stores/playSettingsStore';
@@ -106,6 +106,7 @@ export function HomeScreen() {
             data-given={given}
             data-r={col(i) % 3 === 2 && col(i) < 8}
             data-b={row(i) % 3 === 2 && row(i) < 8}
+            data-deep={box(i) % 2 === 1}
             style={{ '--i': row(i) + col(i) } as CSSProperties}
           >
             {value && <em>{value}</em>}

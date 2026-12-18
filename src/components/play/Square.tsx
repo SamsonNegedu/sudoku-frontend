@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DIGITS, col, row } from '../../game/board';
+import { DIGITS, box, col, row } from '../../game/board';
 
 interface Props extends HTMLAttributes<HTMLDivElement> {
   i: number;
@@ -32,6 +32,7 @@ export function Square({
       data-given={given}
       data-r={col(i) % 3 === 2 && col(i) < 8}
       data-b={row(i) % 3 === 2 && row(i) < 8}
+      data-deep={box(i) % 2 === 1}
       aria-label={t('play.cell', {
         row: row(i) + 1,
         column: col(i) + 1,

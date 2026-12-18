@@ -548,6 +548,9 @@ iframe {
   /* The gaps and the edge are one frame */
   box-shadow: 0 0 0 var(--gap) var(--frame, transparent);
 }
+.dk[data-dark='true'] :is(.dk-board, .dk-mini) {
+  --frame: var(--shade, color-mix(in srgb, var(--bg) 62%, #05060f));
+}
 .dk-mini {
   --s: var(--m);
 }
@@ -667,6 +670,14 @@ iframe {
 .dk-mini > span:nth-child(27n + 24),
 .dk-mini > span:nth-child(27n + 27) {
   border-bottom-right-radius: var(--rx) var(--ry);
+}
+/* In the dark, every other box is a shade deeper, so the nine stand apart.
+   Before the marks below, which look the same in all of them. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  :where(.dk[data-dark='true']) .dk-board > div[data-deep='true'],
+  :where(.dk[data-dark='true']) .dk-mini > span[data-deep='true'] {
+    background-color: color-mix(in srgb, var(--cell) 50%, var(--bg));
+  }
 }
 .dk-board > div[data-peer='true'] {
   background-color: var(--peer);
