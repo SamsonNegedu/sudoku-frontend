@@ -4,7 +4,7 @@ import stored from '../puzzles/beginner.json';
 import { place } from '../board';
 import { readPuzzle } from '../puzzle';
 import { difference, newGame, readBoard, writeBoard } from '../save';
-import { findTakeaway } from '../takeaway';
+import { findTakeaway, skillStops } from '../takeaway';
 
 const made = readPuzzle(stored[0]);
 const open = made.puzzle.flatMap((v, i) => (v ? [] : [i]));
@@ -54,5 +54,28 @@ describe('takeaway', () => {
     expect(
       findTakeaway({ ...solved(() => 4_000), thoughts: undefined })
     ).toBeNull();
+  });
+
+  it('AC-30: names the skill of every stop, and which were long', () => {
+    const stops = skillStops(solved(n => (n === 8 ? 90_000 : 4_000)));
+    expect(stops).toHaveLength(open.length);
+    expect(stops[0]).toEqual({ lesson: 'hiddenSingle', ms: 4_000 });
+    expect(stops.filter(s => s.long).map(s => s.ms)).toEqual([90_000]);
+    // A break is no stop
+    expect(skillStops(solved(n => (n ? 4_000 : 301_000)))).toHaveLength(
+      open.length - 1
+    );
+  });
+
+  it('AC-11, AC-30: crossing out in several moves is one stop', () => {
+    const game = solved(() => 4_000);
+    game.thoughts!.splice(
+      3,
+      0,
+      { at: 3, ms: 50_000, crossed: true },
+      { at: 3, ms: 2_000, crossed: true }
+    );
+    expect(findTakeaway(game)!.ms).toBe(56_000);
+    expect(skillStops(game)).toHaveLength(open.length);
   });
 });

@@ -5,6 +5,7 @@ import { PageFrame } from '../components/play/PageFrame';
 import { SolvedBoard } from '../components/play/SolvedBoard';
 import { LEVELS, levelTheme } from '../config/difficulty';
 import { clock } from '../game/save';
+import { skillTimes, toPractise } from '../game/skillTimes';
 import { useAnalyticsStore } from '../stores/analyticsStore';
 import { useGameStore } from '../stores/gameStore';
 import { usePlaySettings } from '../stores/playSettingsStore';
@@ -36,6 +37,11 @@ export function AnalyticsPage() {
       best: times.length ? Math.min(...times) : null,
     };
   });
+  const skills = skillTimes(solved);
+  const slowest = Math.max(...skills.map(s => s.usual ?? 0));
+  const practise = toPractise(skills);
+  const skillName = ({ lesson }: (typeof skills)[number]) =>
+    lesson.skills.map(s => t(`play.skill.${s}`)).join(' / ');
   const when = new Intl.DateTimeFormat(i18n.language, {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -83,6 +89,46 @@ export function AnalyticsPage() {
       </main>
       {games.length > 0 && (
         <div className="dk-more">
+          <section className="dk-wide">
+            <h2>{t('stats.skills')}</h2>
+            {practise && (
+              <div className="dk-ask">
+                <p>{t('stats.practise', { skill: skillName(practise) })}</p>
+                <Link
+                  className="dk-pill"
+                  to="/learn/$skill"
+                  params={{ skill: practise.lesson.id }}
+                >
+                  {t('stats.toLesson')}
+                </Link>
+              </div>
+            )}
+            <p>{t(skills.length ? 'stats.skillsHow' : 'stats.skillsEmpty')}</p>
+            {skills.length > 0 && (
+              <ul className="dk-skills">
+                {skills.map(s => (
+                  <li key={s.lesson.id} data-top={s === practise}>
+                    <Link to="/learn/$skill" params={{ skill: s.lesson.id }}>
+                      <b>{skillName(s)}</b>
+                      <i aria-hidden="true">
+                        {s.usual !== null && (
+                          <u
+                            style={{ width: `${(s.usual / slowest) * 100}%` }}
+                          />
+                        )}
+                      </i>
+                      <span>
+                        {s.usual === null ? t('stats.tooFew') : clock(s.usual)}
+                      </span>
+                      <small>
+                        {s.long > 0 && t('stats.long', { n: s.long })}
+                      </small>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
           <section>
             <h2>{t('stats.all')}</h2>
             <dl className="dk-tiles">

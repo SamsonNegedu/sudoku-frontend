@@ -66,6 +66,9 @@ const MOVES: Record<string, [number, number]> = {
   ArrowRight: [0, 1],
 };
 
+const stopText = (hinted: boolean, showTime: boolean) =>
+  (hinted ? 'play.tookHint' : 'play.longestStop') + (showTime ? '' : 'Plain');
+
 export function PlayScreen({ game }: { game: GameState }) {
   const { t } = useTranslation();
   const {
@@ -83,7 +86,8 @@ export function PlayScreen({ game }: { game: GameState }) {
     openHint: hint,
     showHint: setHint,
   } = useGameStore();
-  const { tipsDone, finishTip, panelOpen, showPanel } = usePlaySettings();
+  const { tipsDone, finishTip, panelOpen, showPanel, showTime } =
+    usePlaySettings();
   const [sel, setSel] = useState<number[]>([]);
   const [armed, setArmed] = useState<number | null>(null);
   const [notes, setNotes] = useState(false);
@@ -343,7 +347,9 @@ export function PlayScreen({ game }: { game: GameState }) {
   if (paused) strip = say(t('play.paused'));
   else if (solved && !review)
     strip = say(
-      t('play.solved', { time: clock(elapsed(game)) }),
+      showTime
+        ? t('play.solved', { time: clock(elapsed(game)) })
+        : t('play.solvedPlain'),
       newGame(true)
     );
   else if (marks)
@@ -404,7 +410,7 @@ export function PlayScreen({ game }: { game: GameState }) {
           </strong>
           <span>{t('play.toGo', { n: toGo })}</span>
         </p>
-        <div className="dk-clock">
+        <div className="dk-clock" data-bare={!showTime}>
           <button
             onClick={paused ? resumeGame : pauseGame}
             disabled={solved}
@@ -413,7 +419,7 @@ export function PlayScreen({ game }: { game: GameState }) {
           >
             {paused ? <Play size={22} /> : <Pause size={22} />}
           </button>
-          <PlayTime game={game} />
+          {showTime && <PlayTime game={game} />}
         </div>
         <button
           onClick={() => showPanel(true)}
@@ -477,7 +483,7 @@ export function PlayScreen({ game }: { game: GameState }) {
           ) : (
             <>
               <p className="dk-say">
-                {t(takeaway.hinted ? 'play.tookHint' : 'play.longestStop', {
+                {t(stopText(takeaway.hinted, showTime), {
                   time: clock(takeaway.ms),
                   skill: t(`play.skill.${takeaway.hint.skill}`),
                 })}

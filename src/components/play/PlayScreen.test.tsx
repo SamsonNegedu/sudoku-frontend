@@ -1,11 +1,19 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import '../../i18n';
 import save from '../../game/__tests__/save-before-rebuild.json';
 import { place } from '../../game/board';
 import { loadGame, readBoard, readSolution } from '../../game/save';
 import { GamePage } from '../../pages/GamePage';
+import { useAnalyticsStore } from '../../stores/analyticsStore';
 import { useGameStore } from '../../stores/gameStore';
+import { usePlaySettings } from '../../stores/playSettingsStore';
 
 vi.mock('../../game/requestPuzzle', () => ({
   requestPuzzle: async () => ({
@@ -122,7 +130,9 @@ describe('play screen', () => {
     fireEvent.click(button('Hint'));
     expect(screen.queryByRole('link', { name: 'Lesson' })).toBeNull();
     fireEvent.click(button('Why?'));
-    const href = screen.getByRole('link', { name: 'Lesson' }).getAttribute('href');
+    const href = screen
+      .getByRole('link', { name: 'Lesson' })
+      .getAttribute('href');
     expect(href).toBe('/learn/hiddenSingle');
     const { id } = useGameStore.getState().currentGame!;
     cleanup();
@@ -152,7 +162,18 @@ describe('play screen', () => {
       }
       expect(button('New game')).toBeTruthy();
       expect(!!screen.queryByText(/Your longest stop: 1:12/)).toBe(stop > 0);
+      const { skills } = useAnalyticsStore
+        .getState()
+        .userAnalytics!.gamesPlayed.at(-1)!;
+      expect(skills).toHaveLength(open.length);
+      expect(skills!.filter(s => s.long)).toHaveLength(stop ? 1 : 0);
       if (!stop) continue;
+      act(() => usePlaySettings.getState().change({ showTime: false }));
+      expect(
+        screen.getByText(/On the board at your longest stop/)
+      ).toBeTruthy();
+      expect(document.body.textContent).not.toMatch(/\d:\d\d/);
+      act(() => usePlaySettings.getState().change({ showTime: true }));
       fireEvent.click(button('Show me'));
       expect(empty()).toBe(open.length - 9);
       expect(screen.getByRole('link', { name: 'Lesson' })).toBeTruthy();
@@ -160,6 +181,34 @@ describe('play screen', () => {
       fireEvent.click(button('Close'));
       expect(empty()).toBe(0);
     }
+  });
+
+  it('AC-28: the clock can be hidden, and the pause button stays', () => {
+    act(() => usePlaySettings.getState().change({ showTime: false }));
+    expect(screen.queryByRole('timer')).toBeNull();
+    expect(button('Pause')).toBeTruthy();
+    act(() => usePlaySettings.getState().change({ showTime: true }));
+    expect(screen.getByRole('timer')).toBeTruthy();
+  });
+
+  it('coach AC-11: crossing out a possibility is a stop, writing one or losing the answer is not', async () => {
+    await act(() => useGameStore.getState().startNewGame('advanced'));
+    const store = () => useGameStore.getState();
+    const game = () => store().currentGame!;
+    const i = readBoard(game()).values.indexOf(0);
+    const answer = readSolution(game())[i];
+    const other = (answer % 9) + 1;
+    const note = (digits: number[]) => {
+      const board = readBoard(game());
+      const notes = board.notes.map((n, c) => (c === i ? digits : n));
+      act(() => store().commit({ ...board, notes }));
+    };
+    note([answer, other]);
+    expect(game().thoughts).toHaveLength(0);
+    note([answer]);
+    expect(game().thoughts).toMatchObject([{ crossed: true }]);
+    note([]);
+    expect(game().thoughts).toHaveLength(1);
   });
 
   it('AC-18: filling all notes is offered from Advanced up', async () => {

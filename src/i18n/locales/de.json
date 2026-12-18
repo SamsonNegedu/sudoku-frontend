@@ -137,7 +137,13 @@
     "why_nakedTriple_column": "Diese drei Felder teilen sich {{digits}}. Streiche sie im Rest der Spalte.",
     "why_hiddenTriple_column": "Nur diese drei Felder der Spalte können {{digits}} sein. Streiche den Rest.",
     "why_xyzWing": "Eines dieser drei Felder ist {{digit}}. Felder, die alle drei sehen, sind es nicht.",
-    "why_skyscraper": "Eines der zwei freien Enden ist {{digit}}. Felder, die beide sehen, sind es nicht."
+    "why_skyscraper": "Eines der zwei freien Enden ist {{digit}}. Felder, die beide sehen, sind es nicht.",
+    "clock": "Uhr",
+    "clockShow": "Zeigen",
+    "clockHide": "Ausblenden",
+    "solvedPlain": "Gelöst. Gut gemacht!",
+    "longestStopPlain": "Bei deiner längsten Pause lag auf dem Brett: {{skill}}.",
+    "tookHintPlain": "Tipp genommen. Auf dem Brett lag: {{skill}}."
   },
   "stats": {
     "empty": "Fülle dieses Brett.",
@@ -158,7 +164,14 @@
     "board": "Brett {{n}}.",
     "byLevel": "Gelöst je Stufe",
     "all": "Alle Spiele",
-    "how": "Jedes gelöste Rätsel färbt ein Feld."
+    "how": "Jedes gelöste Rätsel färbt ein Feld.",
+    "skills": "Was dich bremst",
+    "practise": "Hier hast du am häufigsten lange pausiert: {{skill}}.",
+    "toLesson": "Zur Lektion",
+    "skillsHow": "Deine übliche Zeit bis zum nächsten Schritt, je nach leichtester Technik auf dem Brett. Aus deinen letzten 10 gelösten Rätseln.",
+    "skillsEmpty": "Löse ein Rätsel und sieh, welche Techniken dich am meisten Zeit kosten.",
+    "tooFew": "Noch zu wenige",
+    "long": "Lange Pausen: {{n}}"
   },
   "videoTutorials": {
     "embeddedNotice": "Eingebettet von YouTube mit korrekter Zuordnung",
@@ -190,6 +203,18 @@
       },
       "video_xy_wing_1": {
         "title": "Swordfish, XY Wing, Eindeutigkeitstest in EINEM Puzzle"
+      },
+      "video_naked_triple_1": {
+        "title": "Nacktes Trio: Schritt für Schritt"
+      },
+      "video_hidden_triple_1": {
+        "title": "Verstecktes Trio: drei Beispiele"
+      },
+      "video_skyscraper_1": {
+        "title": "Schwere Sudokus mit dem Wolkenkratzer lösen"
+      },
+      "video_xyz_wing_1": {
+        "title": "XYZ-Wing: Anleitung für Fortgeschrittene"
       }
     },
     "offline": "Du bist offline. Videos brauchen eine Verbindung."

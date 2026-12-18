@@ -19,6 +19,7 @@ import {
 import type { Puzzle } from '../game/puzzle';
 import { requestPuzzle } from '../game/requestPuzzle';
 import type { Thought } from '../game/takeaway';
+import { skillStops } from '../game/takeaway';
 import { useAnalyticsStore } from './analyticsStore';
 
 export interface OpenHint {
@@ -73,7 +74,10 @@ const TECHNIQUE: Record<Skill, string> = {
 };
 
 /** Notes how long the player thought. Games from before this was kept have no start to count from. */
-const think = (game: GameState, hinted?: true): Thought[] | undefined =>
+const think = (
+  game: GameState,
+  kind?: 'hinted' | 'crossed'
+): Thought[] | undefined =>
   game.actedAt === undefined
     ? game.thoughts
     : [
@@ -81,7 +85,7 @@ const think = (game: GameState, hinted?: true): Thought[] | undefined =>
         {
           at: game.past?.length ?? 0,
           ms: elapsed(game) - game.actedAt,
-          ...(hinted && { hinted }),
+          ...(kind && { [kind]: true }),
         },
       ];
 
@@ -227,6 +231,15 @@ export const useGameStore = create<GameStore>()(
             c => next.values[c.i] && next.values[c.i] !== c.value
           );
           const wrong = !!placed && isWrong(next, solution, placed.i);
+          // Only possibilities taken away, and none of them the answer
+          const crossed = change.every(
+            c =>
+              !c.value &&
+              !next.values[c.i] &&
+              next.notes[c.i].length < c.notes.length &&
+              next.notes[c.i].every(d => c.notes.includes(d)) &&
+              next.notes[c.i].includes(solution[c.i])
+          );
           const solved = isSolved(next, solution);
           const updated: GameState = {
             ...writeBoard(game, next),
@@ -235,7 +248,10 @@ export const useGameStore = create<GameStore>()(
             attempts: game.attempts + (placed ? 1 : 0),
             past: [...(game.past ?? []), change],
             future: [],
-            thoughts: placed && !wrong && !hinted ? think(game) : game.thoughts,
+            thoughts:
+              hinted || wrong || !(placed || crossed)
+                ? game.thoughts
+                : think(game, crossed ? 'crossed' : undefined),
             actedAt: elapsed(game),
           };
           set({ currentGame: updated, replacedGame: null });
@@ -249,7 +265,12 @@ export const useGameStore = create<GameStore>()(
               !wrong,
               hinted
             );
-          if (solved) analytics.recordGameCompletion(true, elapsed(updated));
+          if (solved)
+            analytics.recordGameCompletion(
+              true,
+              elapsed(updated),
+              skillStops(updated)
+            );
         },
 
         undo: () => step('past'),
@@ -264,7 +285,7 @@ export const useGameStore = create<GameStore>()(
             currentGame: {
               ...game,
               hintsUsed: game.hintsUsed + 1,
-              thoughts: think(game, true),
+              thoughts: think(game, 'hinted'),
             },
           });
           recordGame(game);

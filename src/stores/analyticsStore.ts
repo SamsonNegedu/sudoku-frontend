@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { SkillStop } from '../game/takeaway';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { storageManager } from '../utils/storageManager';
 import type {
@@ -53,7 +54,7 @@ const calculateOverallStats = (gamesPlayed: GameAnalytics[]): OverallStats => {
   const completedGamesWithTime = gamesPlayed.filter(
     game => game.completed && game.duration !== undefined && game.duration > 0
   );
-  
+
   // Calculate average, but use median if we have outliers (games > 2 hours)
   let averageTimePerGame = 0;
   if (completedGamesWithTime.length > 0) {
@@ -61,22 +62,22 @@ const calculateOverallStats = (gamesPlayed: GameAnalytics[]): OverallStats => {
     const hasOutliers = completedGamesWithTime.some(
       game => game.duration! > MAX_REASONABLE_DURATION
     );
-    
+
     if (hasOutliers && completedGamesWithTime.length >= 3) {
       // Use median to avoid outlier skew
       const sortedDurations = completedGamesWithTime
         .map(game => game.duration!)
         .sort((a, b) => a - b);
       const mid = Math.floor(sortedDurations.length / 2);
-      averageTimePerGame = sortedDurations.length % 2 === 0
-        ? (sortedDurations[mid - 1] + sortedDurations[mid]) / 2
-        : sortedDurations[mid];
+      averageTimePerGame =
+        sortedDurations.length % 2 === 0
+          ? (sortedDurations[mid - 1] + sortedDurations[mid]) / 2
+          : sortedDurations[mid];
     } else {
       // Use mean average
-      averageTimePerGame = completedGamesWithTime.reduce(
-        (sum, game) => sum + game.duration!,
-        0
-      ) / completedGamesWithTime.length;
+      averageTimePerGame =
+        completedGamesWithTime.reduce((sum, game) => sum + game.duration!, 0) /
+        completedGamesWithTime.length;
     }
   }
 
@@ -140,7 +141,11 @@ interface AnalyticsStore {
     successful: boolean,
     wasHintBased: boolean
   ) => void;
-  recordGameCompletion: (completed: boolean, playingTime?: number) => void;
+  recordGameCompletion: (
+    completed: boolean,
+    playingTime?: number,
+    skills?: SkillStop[]
+  ) => void;
   stopGameRecording: () => void;
   recalculateOverallStats: () => void;
 
@@ -734,7 +739,11 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
         });
       },
 
-      recordGameCompletion: (completed: boolean, playingTime?: number) => {
+      recordGameCompletion: (
+        completed: boolean,
+        playingTime?: number,
+        skills?: SkillStop[]
+      ) => {
         const state = get();
 
         if (!state.isRecording || !state.currentGameAnalytics) {
@@ -771,6 +780,7 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
           duration,
           completed,
           accuracy: finalAccuracy,
+          ...(skills && { skills }),
           averageTimePerMove: moves.length > 0 ? duration / moves.length : 0,
           finalStats: {
             totalMoves: moves.length,
@@ -985,7 +995,9 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
               insights.push({
                 type: 'strength',
                 technique: tech.name,
-                message: `You've mastered ${formatTechniqueName(tech.name)}! ${successRate.toFixed(0)}% success rate.`,
+                message: `You've mastered ${formatTechniqueName(
+                  tech.name
+                )}! ${successRate.toFixed(0)}% success rate.`,
                 actionable: `Try applying this technique earlier in puzzles to solve them faster.`,
                 priority: 3,
                 level: tech.level,
@@ -994,7 +1006,11 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
               insights.push({
                 type: 'weakness',
                 technique: tech.name,
-                message: `${formatTechniqueName(tech.name)} needs practice - only ${successRate.toFixed(0)}% success rate.`,
+                message: `${formatTechniqueName(
+                  tech.name
+                )} needs practice - only ${successRate.toFixed(
+                  0
+                )}% success rate.`,
                 actionable: `Focus on recognizing the pattern before applying the technique. Take your time to verify the logic.`,
                 priority: 4,
                 level: tech.level,
@@ -1006,7 +1022,9 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
               insights.push({
                 type: 'improvement',
                 technique: tech.name,
-                message: `You're taking ${Math.round(avgTime / 1000)}s on average for ${formatTechniqueName(tech.name)}.`,
+                message: `You're taking ${Math.round(
+                  avgTime / 1000
+                )}s on average for ${formatTechniqueName(tech.name)}.`,
                 actionable: `Practice pattern recognition for this technique to reduce application time.`,
                 priority: 2,
                 level: tech.level,
@@ -1096,7 +1114,7 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
           const gamesWithDuration = games.filter(
             game => game.completed && game.duration && game.duration > 0
           );
-          
+
           // Calculate average, but use median if we have outliers (games > 2 hours)
           let averageTime = 0;
           if (gamesWithDuration.length > 0) {
@@ -1104,22 +1122,24 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
             const hasOutliers = gamesWithDuration.some(
               game => game.duration! > MAX_REASONABLE_DURATION
             );
-            
+
             if (hasOutliers && gamesWithDuration.length >= 3) {
               // Use median to avoid outlier skew
               const sortedDurations = gamesWithDuration
                 .map(game => game.duration!)
                 .sort((a, b) => a - b);
               const mid = Math.floor(sortedDurations.length / 2);
-              averageTime = sortedDurations.length % 2 === 0
-                ? (sortedDurations[mid - 1] + sortedDurations[mid]) / 2
-                : sortedDurations[mid];
+              averageTime =
+                sortedDurations.length % 2 === 0
+                  ? (sortedDurations[mid - 1] + sortedDurations[mid]) / 2
+                  : sortedDurations[mid];
             } else {
               // Use mean average
-              averageTime = gamesWithDuration.reduce(
-                (sum, game) => sum + game.duration!,
-                0
-              ) / gamesWithDuration.length;
+              averageTime =
+                gamesWithDuration.reduce(
+                  (sum, game) => sum + game.duration!,
+                  0
+                ) / gamesWithDuration.length;
             }
           }
 

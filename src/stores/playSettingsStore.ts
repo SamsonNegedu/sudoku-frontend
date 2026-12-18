@@ -10,13 +10,17 @@ interface PlaySettings {
   palette: (typeof PALETTES)[number] | 'level';
   textSize: (typeof TEXT_SIZES)[number];
   leftHanded: boolean;
+  /** Off for players who find a running clock stressful. */
+  showTime: boolean;
   /** Tips the player has used or closed. They never come back. */
   tipsDone: Tip[];
   /** Not saved: whether the settings panel is open. */
   panelOpen: boolean;
   showPanel: (open: boolean) => void;
   change: (
-    settings: Partial<Pick<PlaySettings, 'palette' | 'textSize' | 'leftHanded'>>
+    settings: Partial<
+      Pick<PlaySettings, 'palette' | 'textSize' | 'leftHanded' | 'showTime'>
+    >
   ) => void;
   finishTip: (tip: Tip) => void;
 }
@@ -27,6 +31,7 @@ export const usePlaySettings = create<PlaySettings>()(
       palette: 'level',
       textSize: 'normal',
       leftHanded: false,
+      showTime: true,
       tipsDone: [],
       panelOpen: false,
       showPanel: panelOpen => set({ panelOpen }),
@@ -46,10 +51,11 @@ export const usePlaySettings = create<PlaySettings>()(
           ? { ...saved, palette: 'level' as const }
           : saved;
       },
-      partialize: ({ palette, textSize, leftHanded, tipsDone }) => ({
+      partialize: ({ palette, textSize, leftHanded, showTime, tipsDone }) => ({
         palette,
         textSize,
         leftHanded,
+        showTime,
         tipsDone,
       }),
     }

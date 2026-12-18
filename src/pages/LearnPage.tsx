@@ -296,7 +296,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
                 {t(n ? 'learn.next' : 'learn.try')}
               </button>
             )}
-            {n === 0 && lesson.video && (
+            {n === 0 && (
               <Link
                 to="/videos/$videoId"
                 params={{ videoId: lesson.video }}

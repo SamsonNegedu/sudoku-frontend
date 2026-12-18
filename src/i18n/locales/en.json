@@ -137,7 +137,13 @@
     "why_nakedTriple_column": "These squares share {{digits}}, so cross those out in the rest of the column.",
     "why_hiddenTriple_column": "In this column, only these three squares can be {{digits}}. Cross out their other notes.",
     "why_xyzWing": "One of these three squares must be {{digit}}. Squares that see all three can't be {{digit}}.",
-    "why_skyscraper": "One of the two loose ends is {{digit}}, so squares that see both are not."
+    "why_skyscraper": "One of the two loose ends is {{digit}}, so squares that see both are not.",
+    "clock": "Clock",
+    "clockShow": "Show",
+    "clockHide": "Hide",
+    "solvedPlain": "Solved. Nicely done!",
+    "longestStopPlain": "On the board at your longest stop: {{skill}}.",
+    "tookHintPlain": "You took a hint. On the board then: {{skill}}."
   },
   "stats": {
     "empty": "Fill this board.",
@@ -158,7 +164,14 @@
     "board": "Board {{n}}.",
     "byLevel": "Solved by level",
     "all": "All games",
-    "how": "Each solved puzzle colours a square."
+    "how": "Each solved puzzle colours a square.",
+    "skills": "What slows you down",
+    "practise": "Your long stops were most often here: {{skill}}.",
+    "toLesson": "Open lesson",
+    "skillsHow": "Your usual time to find the next step, by the easiest skill on the board. From your last 10 solved puzzles.",
+    "skillsEmpty": "Solve a puzzle to see which skills take you longest.",
+    "tooFew": "Too few yet",
+    "long": "Long stops: {{n}}"
   },
   "videoTutorials": {
     "embeddedNotice": "Embedded from YouTube with proper attribution",
@@ -190,6 +203,18 @@
       },
       "video_xy_wing_1": {
         "title": "Swordfish, XY Wing, Uniqueness Test in ONE Puzzle"
+      },
+      "video_naked_triple_1": {
+        "title": "Naked Triple: Step-by-Step Guide"
+      },
+      "video_hidden_triple_1": {
+        "title": "Sudoku Hidden Triples: Three Examples"
+      },
+      "video_skyscraper_1": {
+        "title": "Crack Hard Sudoku Puzzles With the Skyscraper Pattern"
+      },
+      "video_xyz_wing_1": {
+        "title": "Sudoku XYZ-Wing: Advanced Tutorial"
       }
     },
     "offline": "You're offline. Videos need a connection."

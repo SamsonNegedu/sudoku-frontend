@@ -15,7 +15,7 @@ export interface VideoTutorial {
   creatorChannel: string;
   description: string;
   duration: number; // in minutes
-  licenseType: 'CC0' | 'CC-BY' | 'CC-BY-SA' | 'Educational';
+  licenseType: 'CC0' | 'CC-BY' | 'CC-BY-SA' | 'Educational' | 'YouTube';
   startTime?: number; // timestamp in seconds
   endTime?: number;
   tags: string[];
@@ -48,7 +48,7 @@ export const videoTutorials: VideoTutorial[] = [
     creatorChannel: 'https://www.youtube.com/@milloglez6936',
     description:
       'Master the Hidden Singles technique - one of the most important Sudoku strategies.',
-    duration: 10,
+    duration: 2,
     licenseType: 'Educational',
     tags: ['basics', 'hidden-singles', 'tutorial'],
   },
@@ -93,7 +93,7 @@ export const videoTutorials: VideoTutorial[] = [
     creatorChannel: 'https://www.youtube.com/@SudokuGuy',
     description:
       'Understand how candidates align between boxes and rows/columns.',
-    duration: 4,
+    duration: 3,
     licenseType: 'Educational',
     tags: ['intermediate', 'pointing-pairs', 'intersections'],
   },
@@ -108,7 +108,7 @@ export const videoTutorials: VideoTutorial[] = [
     creatorChannel: 'https://www.youtube.com/@SudokuVideoTutorials',
     description:
       'Master the powerful X-Wing pattern for advanced Sudoku solving.',
-    duration: 8,
+    duration: 7,
     licenseType: 'Educational',
     tags: ['advanced', 'x-wing', 'patterns'],
   },
@@ -123,7 +123,7 @@ export const videoTutorials: VideoTutorial[] = [
     creatorChannel: 'https://www.youtube.com/@LearnSomethingNewEveryDay',
     description:
       'Learn the Swordfish - an extension of X-Wing for three rows and columns.',
-    duration: 7,
+    duration: 6,
     licenseType: 'Educational',
     tags: ['advanced', 'swordfish', 'fish-patterns'],
   },
@@ -138,8 +138,65 @@ export const videoTutorials: VideoTutorial[] = [
     creatorChannel: 'https://www.youtube.com/@LearnSomethingNewEveryDay',
     description:
       'Master the complex XY-Wing technique with clear explanations.',
-    duration: 23,
+    duration: 22,
     licenseType: 'Educational',
     tags: ['advanced', 'xy-wing', 'expert-techniques'],
+  },
+  {
+    id: 'video_naked_triple_1',
+    techniqueId: 'naked_triple',
+    techniqueName: 'Naked Triples',
+    level: 'intermediate',
+    youtubeId: 'Vc5JOcLK6nQ',
+    title: 'Naked Triple – Step-by-Step Guide',
+    creator: 'Sudoku VC',
+    creatorChannel: 'https://www.youtube.com/@Sudoku_vc',
+    description: 'Three squares that share three digits, step by step.',
+    duration: 2,
+    licenseType: 'YouTube',
+    tags: ['intermediate', 'naked-triple'],
+  },
+  {
+    id: 'video_hidden_triple_1',
+    techniqueId: 'hidden_triple',
+    techniqueName: 'Hidden Triples',
+    level: 'intermediate',
+    youtubeId: '4R0hAGCJo4o',
+    title: 'Sudoku Hidden Triples - Three Examples',
+    creator: 'Smart Hobbies',
+    creatorChannel: 'https://www.youtube.com/@SmartHobbies',
+    description: 'How to find three digits that fit in only three squares.',
+    duration: 9,
+    licenseType: 'YouTube',
+    tags: ['intermediate', 'hidden-triple'],
+  },
+  {
+    id: 'video_skyscraper_1',
+    techniqueId: 'skyscraper',
+    techniqueName: 'Skyscraper',
+    level: 'advanced',
+    youtubeId: 'XaA7kS2fHe8',
+    title: 'Crack Hard Sudoku Puzzles With the Skyscraper Pattern',
+    creator: 'Learn Something',
+    creatorChannel: 'https://www.youtube.com/@LearnSomethingNewEveryDay',
+    description: 'Two examples, one along rows and one along columns.',
+    duration: 8,
+    licenseType: 'YouTube',
+    tags: ['advanced', 'skyscraper'],
+  },
+  {
+    id: 'video_xyz_wing_1',
+    techniqueId: 'xyz_wing',
+    techniqueName: 'XYZ-Wing',
+    level: 'expert',
+    youtubeId: 'uy-DZI_6OTI',
+    title: 'Sudoku XYZ-Wing - Advanced Tutorial',
+    creator: 'Smart Hobbies',
+    creatorChannel: 'https://www.youtube.com/@SmartHobbies',
+    description:
+      'What each square must hold, and how it differs from an XY-Wing.',
+    duration: 7,
+    licenseType: 'YouTube',
+    tags: ['expert', 'xyz-wing'],
   },
 ];

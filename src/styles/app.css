@@ -811,6 +811,9 @@ iframe {
 .dk-head .dk-clock button {
   width: 38px;
 }
+.dk-clock[data-bare='true'] {
+  padding: 0 3px;
+}
 .dk-clock button::after {
   content: '';
   position: absolute;

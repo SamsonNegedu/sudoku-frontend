@@ -8,8 +8,7 @@ export interface Lesson {
   level: number;
   /** Nine squares that picture it on its tile. */
   mark: string;
-  /** Not every skill has one. */
-  video?: string;
+  video: string;
 }
 
 /** Easiest first. */
@@ -54,12 +53,14 @@ export const LESSONS: Lesson[] = [
     skills: ['nakedTriple'],
     level: 4,
     mark: '2  2  2',
+    video: 'video_naked_triple_1',
   },
   {
     id: 'hiddenTriple',
     skills: ['hiddenTriple'],
     level: 4,
     mark: ' 4  4  4',
+    video: 'video_hidden_triple_1',
   },
   {
     id: 'xWing',
@@ -73,6 +74,7 @@ export const LESSONS: Lesson[] = [
     skills: ['skyscraper'],
     level: 5,
     mark: '8     8 8',
+    video: 'video_skyscraper_1',
   },
   {
     id: 'xyWing',
@@ -86,6 +88,7 @@ export const LESSONS: Lesson[] = [
     skills: ['xyzWing'],
     level: 6,
     mark: '1 2   1 3',
+    video: 'video_xyz_wing_1',
   },
   {
     id: 'swordfish',

@@ -137,7 +137,13 @@
     "why_nakedTriple_column": "Ces trois cases se partagent {{digits}}. Barrez-les dans le reste de la colonne.",
     "why_hiddenTriple_column": "{{digits}} ne vont que dans ces trois cases de la colonne. Barrez le reste.",
     "why_xyzWing": "Une de ces trois cases est {{digit}}. Celles qui voient les trois ne le sont pas.",
-    "why_skyscraper": "Un des deux bouts libres est {{digit}}. Les cases qui voient les deux ne le sont pas."
+    "why_skyscraper": "Un des deux bouts libres est {{digit}}. Les cases qui voient les deux ne le sont pas.",
+    "clock": "Chrono",
+    "clockShow": "Afficher",
+    "clockHide": "Masquer",
+    "solvedPlain": "Résolu. Bravo !",
+    "longestStopPlain": "Sur la grille à votre plus longue pause : {{skill}}.",
+    "tookHintPlain": "Indice demandé. Sur la grille : {{skill}}."
   },
   "stats": {
     "empty": "Remplissez cette grille.",
@@ -158,7 +164,14 @@
     "board": "Grille {{n}}.",
     "byLevel": "Résolus par niveau",
     "all": "Toutes les parties",
-    "how": "Chaque sudoku résolu colore une case."
+    "how": "Chaque sudoku résolu colore une case.",
+    "skills": "Ce qui vous ralentit",
+    "practise": "C'est ici que vos longues pauses sont les plus fréquentes : {{skill}}.",
+    "toLesson": "Voir la leçon",
+    "skillsHow": "Votre temps habituel jusqu'à l'étape suivante, selon la technique la plus simple sur la grille. Sur vos 10 derniers sudokus résolus.",
+    "skillsEmpty": "Résolvez un sudoku pour voir quelles techniques vous prennent le plus de temps.",
+    "tooFew": "Pas encore assez",
+    "long": "Longues pauses : {{n}}"
   },
   "videoTutorials": {
     "embeddedNotice": "Intégré depuis YouTube avec attribution correcte",
@@ -190,6 +203,18 @@
       },
       "video_xy_wing_1": {
         "title": "Swordfish, XY Wing, Test d'Unicité dans UN Puzzle"
+      },
+      "video_naked_triple_1": {
+        "title": "Trio nu : guide pas à pas"
+      },
+      "video_hidden_triple_1": {
+        "title": "Trio caché : trois exemples"
+      },
+      "video_skyscraper_1": {
+        "title": "Résoudre des sudokus difficiles avec le gratte-ciel"
+      },
+      "video_xyz_wing_1": {
+        "title": "XYZ-Wing : tutoriel avancé"
       }
     },
     "offline": "Vous êtes hors ligne. Les vidéos ont besoin d'une connexion."

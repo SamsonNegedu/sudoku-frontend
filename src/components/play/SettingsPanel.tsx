@@ -24,7 +24,7 @@ const LANGUAGES = {
 
 export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const { t, i18n } = useTranslation();
-  const { palette, textSize, leftHanded, change } = usePlaySettings();
+  const { palette, textSize, leftHanded, showTime, change } = usePlaySettings();
   const { theme, isDarkMode, setTheme } = useThemeStore();
   const [canInstall, setCanInstall] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -150,6 +150,21 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
                   Aa
                 </span>
                 {t(`play.${z}`)}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="dk-set">
+          <h3>{t('play.clock')}</h3>
+          <div className="dk-seg">
+            {[true, false].map(show => (
+              <button
+                key={String(show)}
+                aria-pressed={showTime === show}
+                onClick={() => change({ showTime: show })}
+              >
+                {t(show ? 'play.clockShow' : 'play.clockHide')}
               </button>
             ))}
           </div>

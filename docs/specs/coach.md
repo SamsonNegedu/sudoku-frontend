@@ -54,7 +54,7 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 **After a game**
 
 - **AC-10**: Given a solved game with a stuck moment, when the solved screen shows, then it has one takeaway: the time spent, the name of the skill that was available, and Show me.
-- **AC-11**: Given a solved game, then a stuck moment is the longest pause before a correct digit that lasted at least 30 seconds and at least three times the player's usual pause in that game. A spot where the player took a hint also counts. Time while paused or in the background does not count, and a pause over 5 minutes is ignored.
+- **AC-11**: Given a solved game, then a stuck moment is the longest pause before a correct digit, or before crossing out possibilities (several in a row at one skill are one pause), that lasted at least 30 seconds and at least three times the player's usual pause in that game. A spot where the player took a hint also counts. Time while paused or in the background does not count, and a pause over 5 minutes is ignored.
 - **AC-12**: Given a solved game without a stuck moment, when the solved screen shows, then it has no takeaway and no invented praise.
 - **AC-13**: Given a takeaway, when the player chooses Show me, then their board appears exactly as it was at that moment, with the skill's squares marked and the reason in one or two short sentences, and a link to the skill's lesson.
 - **AC-14**: Given a takeaway, then it says what was available on the board, never what the player does not know.
@@ -76,6 +76,12 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 - **AC-27**: Given a new game, then its puzzle has exactly one solution and every step to it can be explained by a hint, without guessing.
 - **AC-28**: Given a level, then its puzzles cannot be solved without that level's skills and need nothing harder: Beginner only the last place in a box; Intermediate the last place in a row or column or the last digit for a square; Advanced a pointing pair or box-line; Expert a pair or triple; Master an X-Wing, Skyscraper or XY-Wing; Grandmaster an XYZ-Wing or Swordfish. Expert, Master and Grandmaster each mix their skills.
 - **AC-29**: Given a level already played, when a new game starts, then it opens without a wait, also offline, and does not look like an earlier one.
+
+**Statistics**
+
+- **AC-30**: Given solved games with timing, then Statistics lists every skill the player met in the last 10 of them, easiest first, each with the usual time to the next step (from three stops on) and the number of long stops as defined in AC-11, and each opens its lesson.
+- **AC-31**: Given a skill with at least two long stops, then Statistics suggests the lesson of the skill at which the largest share of stops was long; otherwise it suggests nothing.
+- **AC-32**: Given only games from before timing was kept, then Statistics says how to fill this part instead of showing it empty.
 
 **Everywhere**
 
@@ -110,7 +116,7 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 
 ## Out of scope
 
-Skill boxes on the Statistics page, suggestions to change level, practice made from the player's own games, skills beyond Swordfish, new videos, accounts and sync.
+Suggestions to change level, practice made from the player's own games, skills beyond Swordfish, new videos, accounts and sync.
 
 ## Coverage
 
@@ -125,4 +131,5 @@ Filled in by `implement-loop` when the project's tickets are done.
 | 10-15, 18 | `src/game/takeaway.ts`, `PlayScreen.tsx` | `takeaway.test.ts`, `PlayScreen.test.tsx` |
 | 16, 17 | all of the above | browser, at every size and language |
 | 19-26 | `LearnPage.tsx`, `scripts/build-lessons.ts` | `LearnPage.test.tsx` |
+| 30-32 | `src/game/skillTimes.ts`, `AnalyticsPage.tsx` | `skillTimes.test.ts`, `AnalyticsPage.test.tsx` |
 | 27-29 | `src/game/grade.ts`, `scripts/build-puzzles.ts` | `puzzle.test.ts`, browser |
