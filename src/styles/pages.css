@@ -274,6 +274,13 @@
     margin-top: 28px;
   }
 }
+/* Sized to its column, so a sentence stays on one line */
+.dk-stats main {
+  container-type: inline-size;
+}
+.dk-stats .dk-hello {
+  font-size: calc(clamp(19px, 100cqi / 18, 40px) * var(--t));
+}
 /* With more below, the board makes room, so the next part shows on the first screen */
 .dk-stats:has(.dk-more) {
   --m: round(down, min(var(--w) - 32px, 20dvh), 9px);
