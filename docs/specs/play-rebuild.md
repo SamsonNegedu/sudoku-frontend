@@ -34,6 +34,12 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 - **AC-12**: Given 4x CPU slowdown, when a cell or digit is tapped or keyed, then the result is painted within 50 ms; while a puzzle is generated, the page keeps responding to input.
 - **AC-13**: Given an empty cache, when `/game` first loads, then it transfers at most 130 KB of JS and 20 KB of CSS, gzipped. Given one earlier visit, when the device is offline, then `/game` opens and a new game can be played.
 - **AC-14**: Given a game in progress, analytics history and a theme saved by the previous version, when the new version first opens, then all three are kept and the game can be continued.
+- **AC-15**: Given an unfinished saved game, when the app opens, then one tap continues it. Given none, then one tap starts a new game at the last level played, or Beginner on a first visit.
+- **AC-16**: Given a game in progress, when the player asks for a hint, then the first step shows where to look, the second says why, and only the third places the digit; the player can stop after any step.
+- **AC-17**: Given any theme, then amber is used only for notes mode (on the controls and the selected cells), red only for mistakes, and green only for a brief mark when a row, column or box is completed; the player's digits look different from the given ones.
+- **AC-18**: Given a game in progress, when the player chooses to fill in notes, then every empty cell gets all its possible digits as one undoable action; placing a digit removes it from the notes in its row, column and box.
+- **AC-19**: Given the settings, when the player picks one of at least three colour themes, in light or dark, then it applies at once and survives a reload.
+- **AC-20**: Given a control the player has not used, when a tip is useful, then one short tip appears outside the board and pad; once used or dismissed, it does not return.
 
 ## User stories
 
@@ -42,6 +48,8 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 3. As a desktop player, I want to play without leaving the keyboard, so that I can play fast.
 4. As a careful solver, I want to note several cells at once and undo anything, so that I can explore safely.
 5. As a returning player, I want my game and history kept, so that the update costs me nothing.
+6. As a new player, I want to start in one tap and learn as I play, so that I never need a tutorial.
+7. As a stuck player, I want a hint that teaches before it tells, so that I still solve it myself.
 
 ## Decisions
 
@@ -51,7 +59,8 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 - One set of design tokens drives colour, size and motion. One component library remains; the Radix Themes and Tailwind overlap goes.
 - Puzzle generation runs in a web worker. Analytics and videos load only when opened.
 - The current storage keys stay; older saves are migrated when read.
-- Visual direction is chosen by the user from a clickable prototype before production UI work.
+- Visual direction: the Dock look, chosen from three prototypes. One control panel holds a Digit/Notes switch, the actions and the keys. Each key shows its remaining count as a number, and erase is labelled.
+- Colour carries meaning, so digits do not each get their own colour. The left- or right-handed choice lives in settings.
 
 ## Testing
 
