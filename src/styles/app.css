@@ -937,12 +937,13 @@ iframe {
   display: grid;
   grid-template-columns: 2fr 3fr;
   background: var(--well);
-  border-radius: 28px;
+  /* The corners of the keys: a full pill turns a short word into a ball */
+  border-radius: 14px;
 }
 .dk-mode button {
   min-width: 0;
   height: 48px;
-  border-radius: 28px;
+  border-radius: inherit;
   display: flex;
   gap: 5px;
   align-items: center;
