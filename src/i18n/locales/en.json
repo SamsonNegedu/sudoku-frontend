@@ -39,7 +39,7 @@
     "placeIt": "Place it",
     "fixFirst": "Fix this number first, then the rest gets easier.",
     "started": "New game: {{level}}.",
-    "goBack": "Go back",
+    "goBack": "Previous game",
     "wrong": "{{digit}} doesn't go there.",
     "eraseIt": "Erase it",
     "noteTap": "Tap squares to note {{digit}}.",
@@ -105,8 +105,12 @@
       "boxLine": "Box-line",
       "nakedPair": "Naked pair",
       "hiddenPair": "Hidden pair",
+      "nakedTriple": "Naked triple",
+      "hiddenTriple": "Hidden triple",
       "xWing": "X-Wing",
+      "skyscraper": "Skyscraper",
       "xyWing": "XY-Wing",
+      "xyzWing": "XYZ-Wing",
       "swordfish": "Swordfish"
     },
     "why_pointing_row": "This box needs its {{digit}} in this row, so cross out {{digit}} in the rest of the row.",
@@ -125,7 +129,15 @@
     "why_nakedPair_column": "These two squares must be {{digit}} and {{b}}, so cross those out in the rest of the column.",
     "why_hiddenPair_column": "In this column, only these two squares can be {{digit}} and {{b}}. Cross out their other notes.",
     "longestStop": "Your longest stop: {{time}}. On the board then: {{skill}}.",
-    "tookHint": "You took a hint after {{time}}. On the board then: {{skill}}."
+    "tookHint": "You took a hint after {{time}}. On the board then: {{skill}}.",
+    "why_nakedTriple_box": "These squares share {{digits}}, so cross those out in the rest of the box.",
+    "why_hiddenTriple_box": "In this box, only these three squares can be {{digits}}. Cross out their other notes.",
+    "why_nakedTriple_row": "These squares share {{digits}}, so cross those out in the rest of the row.",
+    "why_hiddenTriple_row": "In this row, only these three squares can be {{digits}}. Cross out their other notes.",
+    "why_nakedTriple_column": "These squares share {{digits}}, so cross those out in the rest of the column.",
+    "why_hiddenTriple_column": "In this column, only these three squares can be {{digits}}. Cross out their other notes.",
+    "why_xyzWing": "One of these three squares must be {{digit}}. Squares that see all three can't be {{digit}}.",
+    "why_skyscraper": "One of the two loose ends is {{digit}}, so squares that see both are not."
   },
   "stats": {
     "empty": "Fill this board.",
@@ -198,8 +210,12 @@
       "pointing": "If a digit must go where a box and a line cross, cross it out in the rest of both.",
       "nakedPair": "Two squares share the same two digits, so their neighbours can't have them.",
       "hiddenPair": "Two digits fit in only two squares, so nothing else can go there.",
+      "nakedTriple": "Three squares share the same three digits, so their neighbours can't have them.",
+      "hiddenTriple": "Three digits fit in only three squares, so nothing else can go there.",
       "xWing": "One digit in two rows and the same two columns rules it out in the rest of those columns.",
+      "skyscraper": "Two rows hold a digit twice and line up at one end, so one of the loose ends has it.",
       "xyWing": "Three squares with two digits each rule out a digit where two of them meet.",
+      "xyzWing": "An XY-Wing whose middle square can be the digit too.",
       "swordfish": "An X-Wing with three rows and three columns."
     },
     "ask": {
@@ -212,13 +228,15 @@
       "nakedPair": "Find the two squares with the same two digits. Tap a square that loses one.",
       "hiddenPair": "Two digits fit in only two of these squares. Tap one of the two.",
       "lines": "{{skill}} with {{digit}} in these lines. Tap a square that loses its {{digit}}.",
-      "xyWing": "These three squares rule out {{digit}}. Tap a square that loses its {{digit}}."
+      "xyWing": "These three squares rule out {{digit}}. Tap a square that loses its {{digit}}.",
+      "nakedTriple": "Find three squares that share three digits. Tap a square that loses one.",
+      "hiddenTriple": "Three digits fit in only three of these squares. Tap one of the three."
     },
     "wrong": {
       "outside": "Look inside the marked squares.",
       "filled": "This square is already filled.",
       "blocked": "{{digit}} is already in its row, column or box.",
-      "neither": "The two digits don't fit here.",
+      "neither": "Those digits don't fit here.",
       "pattern": "This square is part of the pattern, so it keeps its digits.",
       "far": "The pattern doesn't reach this square.",
       "nothing": "There is nothing to cross out here."

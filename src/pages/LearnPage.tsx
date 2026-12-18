@@ -9,10 +9,10 @@ import { Square } from '../components/play/Square';
 import { StepText } from '../components/play/StepText';
 import { LEVELS } from '../config/difficulty';
 import boards from '../data/lessons.json';
-import { CELLS, DIGITS, candidates } from '../game/board';
+import { CELLS, DIGITS } from '../game/board';
 import type { Lesson } from '../game/lessons';
 import { LESSONS } from '../game/lessons';
-import { disguise, readPuzzle } from '../game/puzzle';
+import { disguise, optionsOf, readPuzzle } from '../game/puzzle';
 import type { Skill, Step } from '../game/solver';
 import { nextStep } from '../game/solver';
 import { usePlaySettings } from '../stores/playSettingsStore';
@@ -64,22 +64,27 @@ interface Shown {
 }
 function open(stored: string, mixed: boolean): Shown {
   const read = readPuzzle(stored);
-  const { puzzle: values } = mixed ? disguise(read) : read;
-  const options = CELLS.map(i => candidates({ values, notes: [] }, i));
+  const made = mixed ? disguise(read) : read;
+  const values = made.puzzle;
+  const options = optionsOf(made);
   return { values, options, step: nextStep(options)! };
 }
 
-const isPair = (skill: Skill) =>
-  skill === 'nakedPair' || skill === 'hiddenPair';
+const isHidden = (skill: Skill) =>
+  skill === 'hiddenPair' || skill === 'hiddenTriple';
+const isGroup = (skill: Skill) =>
+  isHidden(skill) || skill === 'nakedPair' || skill === 'nakedTriple';
+const isWing = (skill: Skill) => skill === 'xyWing' || skill === 'xyzWing';
 /** Skills whose move lands inside the marked squares. */
-const staysInside = (skill: Skill) => skill === 'hiddenSingle' || isPair(skill);
+const staysInside = (skill: Skill) =>
+  skill === 'hiddenSingle' || isGroup(skill);
 
 /** The possible digits that matter for the step, so the board stays calm. */
 function notesOf({ step, options }: Shown, i: number) {
   const { skill, area, cells, digits } = step;
   if (step.place) return [];
-  if (isPair(skill)) return area.includes(i) ? options[i] : [];
-  if (skill === 'xyWing' && cells.includes(i)) return options[i];
+  if (isGroup(skill)) return area.includes(i) ? options[i] : [];
+  if (isWing(skill) && cells.includes(i)) return options[i];
   return options[i].filter(d => digits.includes(d));
 }
 
@@ -87,10 +92,12 @@ function notesOf({ step, options }: Shown, i: number) {
 function mistake({ step, options, values }: Shown, i: number) {
   const { skill, area, cells, digits, place, removes } = step;
   if (place ? place.cell === i : removes.some(r => r.cell === i)) return null;
+  // One of its squares may have nothing to lose, but finding it is the move
+  if (isHidden(skill) && cells.includes(i)) return null;
   if (staysInside(skill) && !area.includes(i)) return 'outside';
   if (values[i]) return 'filled';
   if (place) return 'blocked';
-  if (skill === 'hiddenPair') return 'neither';
+  if (isHidden(skill)) return 'neither';
   if (cells.includes(i)) return 'pattern';
   return digits.some(d => options[i].includes(d)) ? 'far' : 'nothing';
 }
@@ -167,8 +174,8 @@ function LessonView({ lesson }: { lesson: Lesson }) {
     const isCell = cells.includes(i);
     const isArea = area.includes(i);
     if (asking) {
-      if (skill === 'nakedSingle' || skill === 'xyWing')
-        return isCell ? 'cell' : skill === 'xyWing' || isArea ? 'area' : 'dim';
+      if (skill === 'nakedSingle' || isWing(skill))
+        return isCell ? 'cell' : isWing(skill) || isArea ? 'area' : 'dim';
       return staysInside(skill) && !isArea ? 'dim' : 'area';
     }
     if (isCell) return 'cell';
@@ -179,7 +186,8 @@ function LessonView({ lesson }: { lesson: Lesson }) {
   const ask = () => {
     const values = { digit: digits[0], skill: t(`play.skill.${skill}`) };
     if (skill === 'hiddenSingle') return t(`learn.ask.place_${unit}`, values);
-    if (skill === 'xWing' || skill === 'swordfish')
+    if (isWing(skill)) return t('learn.ask.xyWing', values);
+    if (skill === 'xWing' || skill === 'skyscraper' || skill === 'swordfish')
       return t('learn.ask.lines', values);
     return t(`learn.ask.${skill}`, values);
   };
@@ -288,7 +296,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
                 {t(n ? 'learn.next' : 'learn.try')}
               </button>
             )}
-            {n === 0 && (
+            {n === 0 && lesson.video && (
               <Link
                 to="/videos/$videoId"
                 params={{ videoId: lesson.video }}

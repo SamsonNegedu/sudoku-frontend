@@ -39,7 +39,7 @@
     "placeIt": "Ponerlo",
     "fixFirst": "Corrige primero este número y lo demás será más fácil.",
     "started": "Nueva partida: {{level}}.",
-    "goBack": "Volver",
+    "goBack": "Partida anterior",
     "wrong": "El {{digit}} no va ahí.",
     "eraseIt": "Borrarlo",
     "noteTap": "Toca casillas para anotar el {{digit}}.",
@@ -105,8 +105,12 @@
       "boxLine": "Bloque-línea",
       "nakedPair": "Par desnudo",
       "hiddenPair": "Par oculto",
+      "nakedTriple": "Trío desnudo",
+      "hiddenTriple": "Trío oculto",
       "xWing": "X-Wing",
+      "skyscraper": "Rascacielos",
       "xyWing": "XY-Wing",
+      "xyzWing": "XYZ-Wing",
       "swordfish": "Pez espada"
     },
     "why_pointing_row": "El {{digit}} del bloque va en esta fila. Táchalo en el resto de la fila.",
@@ -125,7 +129,15 @@
     "why_nakedPair_column": "Estas dos casillas son {{digit}} y {{b}}. Táchalos en el resto de la columna.",
     "why_hiddenPair_column": "{{digit}} y {{b}} solo caben en estas dos casillas de la columna. Tacha sus otras notas.",
     "longestStop": "Tu pausa más larga: {{time}}. En el tablero había: {{skill}}.",
-    "tookHint": "Pediste una pista a los {{time}}. En el tablero había: {{skill}}."
+    "tookHint": "Pediste una pista a los {{time}}. En el tablero había: {{skill}}.",
+    "why_nakedTriple_box": "Estas tres casillas comparten {{digits}}. Táchalos en el resto del bloque.",
+    "why_hiddenTriple_box": "{{digits}} solo caben en estas tres casillas del bloque. Tacha sus otras notas.",
+    "why_nakedTriple_row": "Estas tres casillas comparten {{digits}}. Táchalos en el resto de la fila.",
+    "why_hiddenTriple_row": "{{digits}} solo caben en estas tres casillas de la fila. Tacha sus otras notas.",
+    "why_nakedTriple_column": "Estas tres casillas comparten {{digits}}. Táchalos en el resto de la columna.",
+    "why_hiddenTriple_column": "{{digits}} solo caben en estas tres casillas de la columna. Tacha sus otras notas.",
+    "why_xyzWing": "Una de estas tres casillas es {{digit}}. Las que ven las tres no pueden serlo.",
+    "why_skyscraper": "Uno de los dos extremos libres es {{digit}}. Las casillas que ven ambos no lo son."
   },
   "stats": {
     "empty": "Llena este tablero.",
@@ -198,8 +210,12 @@
       "pointing": "Si un número debe ir donde se cruzan un bloque y una línea, táchalo en el resto de ambos.",
       "nakedPair": "Dos casillas comparten los mismos dos números, así que sus vecinas no pueden tenerlos.",
       "hiddenPair": "Dos números solo caben en dos casillas, así que ahí no va nada más.",
+      "nakedTriple": "Tres casillas comparten los mismos tres números, así que sus vecinas no pueden tenerlos.",
+      "hiddenTriple": "Tres números solo caben en tres casillas, así que ahí no va nada más.",
       "xWing": "Un número en dos filas y las mismas dos columnas se tacha en el resto de esas columnas.",
+      "skyscraper": "Dos filas tienen un número dos veces y coinciden en un extremo: uno de los extremos libres lo tiene.",
       "xyWing": "Tres casillas con dos números cada una descartan un número donde dos de ellas coinciden.",
+      "xyzWing": "Un XY-Wing cuya casilla central también puede tener el número.",
       "swordfish": "Un X-Wing con tres filas y tres columnas."
     },
     "ask": {
@@ -212,13 +228,15 @@
       "nakedPair": "Busca dos casillas con los mismos dos números. Toca una casilla que pierda uno.",
       "hiddenPair": "Dos números solo caben en dos de estas casillas. Toca una de las dos.",
       "lines": "{{skill}} con {{digit}} en estas líneas. Toca una casilla que pierda el {{digit}}.",
-      "xyWing": "Estas tres casillas descartan el {{digit}}. Toca una casilla que lo pierda."
+      "xyWing": "Estas tres casillas descartan el {{digit}}. Toca una casilla que lo pierda.",
+      "nakedTriple": "Busca tres casillas que compartan tres números. Toca una casilla que pierda uno.",
+      "hiddenTriple": "Tres números solo caben en tres de estas casillas. Toca una de las tres."
     },
     "wrong": {
       "outside": "Mira dentro de las casillas marcadas.",
       "filled": "Esta casilla ya está llena.",
       "blocked": "El {{digit}} ya está en su fila, columna o bloque.",
-      "neither": "Los dos números no caben aquí.",
+      "neither": "Esos números no caben aquí.",
       "pattern": "Esta casilla es parte del patrón y conserva sus números.",
       "far": "El patrón no llega a esta casilla.",
       "nothing": "Aquí no hay nada que tachar."

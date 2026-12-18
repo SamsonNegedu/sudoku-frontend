@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LEVELS } from '../../config/difficulty';
 import { CELLS } from '../board';
-import { levelOf } from '../grade';
+import { grade } from '../grade';
 import { countSolutions, disguise, readPuzzle } from '../puzzle';
 
 const stored = import.meta.glob<string[]>('../puzzles/*.json', {
@@ -22,8 +22,8 @@ describe('puzzles', () => {
       for (const text of puzzles) {
         const original = readPuzzle(text);
         const shown = disguise(original);
-        expect(levelOf(original.puzzle)).toBe(level);
-        expect(levelOf(shown.puzzle)).toBe(level);
+        expect(grade(original.puzzle)?.level).toBe(level);
+        expect(grade(shown.puzzle)?.level).toBe(level);
         expect(countSolutions(shown.puzzle)).toBe(1);
         expect(shown.puzzle).not.toEqual(original.puzzle);
         expect(
@@ -33,4 +33,21 @@ describe('puzzles', () => {
     },
     30_000
   );
+
+  it('AC-28: the hard levels mix their skills', () => {
+    for (const [level, skills] of Object.entries({
+      expert: ['nakedPair', 'hiddenPair', 'nakedTriple', 'hiddenTriple'],
+      master: ['xWing', 'skyscraper', 'xyWing'],
+      grandmaster: ['xyzWing', 'swordfish'],
+    })) {
+      const hardest = stored[`../puzzles/${level}.json`].map(
+        text => grade(readPuzzle(text).puzzle)?.hardest
+      );
+      for (const skill of skills)
+        expect(
+          hardest.filter(s => s === skill).length,
+          skill
+        ).toBeGreaterThanOrEqual(15);
+    }
+  });
 });

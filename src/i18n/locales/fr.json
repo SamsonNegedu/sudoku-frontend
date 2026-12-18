@@ -39,7 +39,7 @@
     "placeIt": "Placer",
     "fixFirst": "Corrigez d'abord ce chiffre, la suite sera plus facile.",
     "started": "Nouvelle partie : {{level}}.",
-    "goBack": "Revenir",
+    "goBack": "Partie précédente",
     "wrong": "Le {{digit}} ne va pas là.",
     "eraseIt": "Effacer",
     "noteTap": "Touchez des cases pour noter le {{digit}}.",
@@ -105,8 +105,12 @@
       "boxLine": "Bloc-ligne",
       "nakedPair": "Paire nue",
       "hiddenPair": "Paire cachée",
+      "nakedTriple": "Trio nu",
+      "hiddenTriple": "Trio caché",
       "xWing": "X-Wing",
+      "skyscraper": "Gratte-ciel",
       "xyWing": "XY-Wing",
+      "xyzWing": "XYZ-Wing",
       "swordfish": "Espadon"
     },
     "why_pointing_row": "Le {{digit}} du bloc est dans cette ligne. Barrez-le dans le reste de la ligne.",
@@ -125,7 +129,15 @@
     "why_nakedPair_column": "Ces deux cases sont {{digit}} et {{b}}. Barrez-les dans le reste de la colonne.",
     "why_hiddenPair_column": "{{digit}} et {{b}} ne vont que dans ces deux cases de la colonne. Barrez le reste.",
     "longestStop": "Votre plus longue pause : {{time}}. Sur la grille : {{skill}}.",
-    "tookHint": "Indice demandé après {{time}}. Sur la grille : {{skill}}."
+    "tookHint": "Indice demandé après {{time}}. Sur la grille : {{skill}}.",
+    "why_nakedTriple_box": "Ces trois cases se partagent {{digits}}. Barrez-les dans le reste du bloc.",
+    "why_hiddenTriple_box": "{{digits}} ne vont que dans ces trois cases du bloc. Barrez le reste.",
+    "why_nakedTriple_row": "Ces trois cases se partagent {{digits}}. Barrez-les dans le reste de la ligne.",
+    "why_hiddenTriple_row": "{{digits}} ne vont que dans ces trois cases de la ligne. Barrez le reste.",
+    "why_nakedTriple_column": "Ces trois cases se partagent {{digits}}. Barrez-les dans le reste de la colonne.",
+    "why_hiddenTriple_column": "{{digits}} ne vont que dans ces trois cases de la colonne. Barrez le reste.",
+    "why_xyzWing": "Une de ces trois cases est {{digit}}. Celles qui voient les trois ne le sont pas.",
+    "why_skyscraper": "Un des deux bouts libres est {{digit}}. Les cases qui voient les deux ne le sont pas."
   },
   "stats": {
     "empty": "Remplissez cette grille.",
@@ -198,8 +210,12 @@
       "pointing": "Si un chiffre doit aller au croisement d'un bloc et d'une ligne, barrez-le dans le reste des deux.",
       "nakedPair": "Deux cases partagent les deux mêmes chiffres : leurs voisines ne peuvent pas les avoir.",
       "hiddenPair": "Deux chiffres ne vont que dans deux cases : rien d'autre ne peut y aller.",
+      "nakedTriple": "Trois cases partagent les trois mêmes chiffres : leurs voisines ne peuvent pas les avoir.",
+      "hiddenTriple": "Trois chiffres ne vont que dans trois cases : rien d'autre ne peut y aller.",
       "xWing": "Un chiffre sur deux lignes et les deux mêmes colonnes se barre dans le reste de ces colonnes.",
+      "skyscraper": "Deux lignes ont un chiffre deux fois et s'alignent à un bout : l'un des bouts libres l'a.",
       "xyWing": "Trois cases à deux chiffres excluent un chiffre là où deux d'entre elles se croisent.",
+      "xyzWing": "Un XY-Wing dont la case du milieu peut aussi avoir le chiffre.",
       "swordfish": "Un X-Wing avec trois lignes et trois colonnes."
     },
     "ask": {
@@ -212,13 +228,15 @@
       "nakedPair": "Trouvez deux cases avec les deux mêmes chiffres. Touchez une case qui en perd un.",
       "hiddenPair": "Deux chiffres ne vont que dans deux de ces cases. Touchez l'une des deux.",
       "lines": "{{skill}} avec {{digit}} sur ces axes. Touchez une case qui perd son {{digit}}.",
-      "xyWing": "Ces trois cases excluent le {{digit}}. Touchez une case qui le perd."
+      "xyWing": "Ces trois cases excluent le {{digit}}. Touchez une case qui le perd.",
+      "nakedTriple": "Trouvez trois cases qui partagent trois chiffres. Touchez une case qui en perd un.",
+      "hiddenTriple": "Trois chiffres ne vont que dans trois de ces cases. Touchez l'une des trois."
     },
     "wrong": {
       "outside": "Regardez dans les cases marquées.",
       "filled": "Cette case est déjà remplie.",
       "blocked": "Le {{digit}} est déjà dans sa ligne, colonne ou bloc.",
-      "neither": "Les deux chiffres ne vont pas ici.",
+      "neither": "Ces chiffres ne vont pas ici.",
       "pattern": "Cette case fait partie du motif et garde ses chiffres.",
       "far": "Le motif n'atteint pas cette case.",
       "nothing": "Il n'y a rien à barrer ici."

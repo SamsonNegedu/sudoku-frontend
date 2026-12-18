@@ -63,8 +63,12 @@ const TECHNIQUE: Record<Skill, string> = {
   boxLine: 'pointing-pairs',
   nakedPair: 'naked_pair',
   hiddenPair: 'hidden_pair',
+  nakedTriple: 'naked_triple',
+  hiddenTriple: 'hidden_triple',
   xWing: 'x_wing',
+  skyscraper: 'skyscraper',
   xyWing: 'xy_wing',
+  xyzWing: 'xyz_wing',
   swordfish: 'swordfish',
 };
 
@@ -231,8 +235,7 @@ export const useGameStore = create<GameStore>()(
             attempts: game.attempts + (placed ? 1 : 0),
             past: [...(game.past ?? []), change],
             future: [],
-            thoughts:
-              placed && !wrong && !hinted ? think(game) : game.thoughts,
+            thoughts: placed && !wrong && !hinted ? think(game) : game.thoughts,
             actedAt: elapsed(game),
           };
           set({ currentGame: updated, replacedGame: null });

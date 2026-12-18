@@ -39,7 +39,7 @@
     "placeIt": "Inserisci",
     "fixFirst": "Correggi prima questo numero, poi sarà più facile.",
     "started": "Nuova partita: {{level}}.",
-    "goBack": "Torna",
+    "goBack": "Partita di prima",
     "wrong": "{{digit}} non va lì.",
     "eraseIt": "Cancella",
     "noteTap": "Tocca le caselle per annotare {{digit}}.",
@@ -105,8 +105,12 @@
       "boxLine": "Blocco-linea",
       "nakedPair": "Coppia nuda",
       "hiddenPair": "Coppia nascosta",
+      "nakedTriple": "Tris nudo",
+      "hiddenTriple": "Tris nascosto",
       "xWing": "X-Wing",
+      "skyscraper": "Grattacielo",
       "xyWing": "XY-Wing",
+      "xyzWing": "XYZ-Wing",
       "swordfish": "Pesce spada"
     },
     "why_pointing_row": "Il {{digit}} del blocco è in questa riga. Cancellalo nel resto della riga.",
@@ -125,7 +129,15 @@
     "why_nakedPair_column": "Queste due caselle sono {{digit}} e {{b}}. Cancellali nel resto della colonna.",
     "why_hiddenPair_column": "{{digit}} e {{b}} vanno solo in queste due caselle della colonna. Cancella le altre note.",
     "longestStop": "La tua pausa più lunga: {{time}}. Sulla griglia c'era: {{skill}}.",
-    "tookHint": "Hai chiesto un aiuto dopo {{time}}. Sulla griglia c'era: {{skill}}."
+    "tookHint": "Hai chiesto un aiuto dopo {{time}}. Sulla griglia c'era: {{skill}}.",
+    "why_nakedTriple_box": "Queste tre caselle condividono {{digits}}. Cancellali nel resto del blocco.",
+    "why_hiddenTriple_box": "{{digits}} vanno solo in queste tre caselle del blocco. Cancella le altre note.",
+    "why_nakedTriple_row": "Queste tre caselle condividono {{digits}}. Cancellali nel resto della riga.",
+    "why_hiddenTriple_row": "{{digits}} vanno solo in queste tre caselle della riga. Cancella le altre note.",
+    "why_nakedTriple_column": "Queste tre caselle condividono {{digits}}. Cancellali nel resto della colonna.",
+    "why_hiddenTriple_column": "{{digits}} vanno solo in queste tre caselle della colonna. Cancella le altre note.",
+    "why_xyzWing": "Una di queste tre caselle è {{digit}}. Quelle che vedono tutte e tre non lo sono.",
+    "why_skyscraper": "Uno dei due capi liberi è {{digit}}. Le caselle che vedono entrambi non lo sono."
   },
   "stats": {
     "empty": "Riempi questa griglia.",
@@ -198,8 +210,12 @@
       "pointing": "Se un numero deve stare dove si incrociano un blocco e una linea, cancellalo nel resto di entrambi.",
       "nakedPair": "Due caselle condividono gli stessi due numeri, quindi le vicine non possono averli.",
       "hiddenPair": "Due numeri vanno solo in due caselle, quindi lì non può andare altro.",
+      "nakedTriple": "Tre caselle condividono gli stessi tre numeri, quindi le vicine non possono averli.",
+      "hiddenTriple": "Tre numeri vanno solo in tre caselle, quindi lì non può andare altro.",
       "xWing": "Un numero in due righe e nelle stesse due colonne si cancella nel resto di quelle colonne.",
+      "skyscraper": "Due righe hanno un numero due volte e si allineano a un capo: uno dei capi liberi ce l'ha.",
       "xyWing": "Tre caselle con due numeri ciascuna escludono un numero dove due di loro si incontrano.",
+      "xyzWing": "Un XY-Wing in cui anche la casella centrale può avere il numero.",
       "swordfish": "Un X-Wing con tre righe e tre colonne."
     },
     "ask": {
@@ -212,13 +228,15 @@
       "nakedPair": "Trova due caselle con gli stessi due numeri. Tocca una casella che ne perde uno.",
       "hiddenPair": "Due numeri vanno solo in due di queste caselle. Tocca una delle due.",
       "lines": "{{skill}} con {{digit}} in queste linee. Tocca una casella che perde il {{digit}}.",
-      "xyWing": "Queste tre caselle escludono il {{digit}}. Tocca una casella che lo perde."
+      "xyWing": "Queste tre caselle escludono il {{digit}}. Tocca una casella che lo perde.",
+      "nakedTriple": "Trova tre caselle che condividono tre numeri. Tocca una casella che ne perde uno.",
+      "hiddenTriple": "Tre numeri vanno solo in tre di queste caselle. Tocca una delle tre."
     },
     "wrong": {
       "outside": "Guarda dentro le caselle segnate.",
       "filled": "Questa casella è già piena.",
       "blocked": "Il {{digit}} è già nella sua riga, colonna o blocco.",
-      "neither": "I due numeri non vanno qui.",
+      "neither": "Quei numeri non vanno qui.",
       "pattern": "Questa casella fa parte dello schema e tiene i suoi numeri.",
       "far": "Lo schema non arriva a questa casella.",
       "nothing": "Qui non c'è nulla da cancellare."

@@ -1,32 +1,41 @@
 import type { Difficulty } from '../types';
 import type { Skill } from './solver';
-import { solveBySkill } from './solver';
+import { SKILLS, solveBySkill } from './solver';
 
-const filled = (puzzle: number[]) => puzzle.filter(Boolean).length;
+const LEVEL: Record<
+  Exclude<Skill, 'hiddenSingle' | 'nakedSingle'>,
+  Difficulty
+> = {
+  pointing: 'advanced',
+  boxLine: 'advanced',
+  nakedPair: 'expert',
+  hiddenPair: 'expert',
+  nakedTriple: 'expert',
+  hiddenTriple: 'expert',
+  xWing: 'master',
+  skyscraper: 'master',
+  xyWing: 'master',
+  xyzWing: 'grandmaster',
+  swordfish: 'grandmaster',
+};
 
 /**
- * The level a puzzle belongs to, by the hardest skills it cannot be solved without.
+ * The level a puzzle belongs to, and the hardest skill it takes. Skills are
+ * tried easiest first, so a hard one is used only where no easier one works.
  * Null if it needs more than our skills, or fits no level well.
  */
-export function levelOf(puzzle: number[]): Difficulty | null {
+export function grade(
+  puzzle: number[]
+): { level: Difficulty; hardest: Skill } | null {
   const steps = solveBySkill(puzzle);
   if (!steps) return null;
-  // Skills are tried easiest first, so a harder one is used only when needed
-  const needs = (...skills: Skill[]) =>
-    steps.some(s => skills.includes(s.skill));
+  const hardest = SKILLS[Math.max(...steps.map(s => SKILLS.indexOf(s.skill)))];
+  if (hardest !== 'hiddenSingle' && hardest !== 'nakedSingle')
+    return { level: LEVEL[hardest], hardest };
 
-  if (needs('swordfish')) return 'grandmaster';
-  if (needs('xWing', 'xyWing'))
-    // Which wing was used can be chance, so check that neither does it alone
-    return solveBySkill(puzzle, ['xWing', 'swordfish']) ||
-      solveBySkill(puzzle, ['xyWing', 'swordfish'])
-      ? 'master'
-      : 'grandmaster';
-  if (needs('nakedPair', 'hiddenPair')) return 'expert';
-  if (needs('pointing', 'boxLine')) return 'advanced';
-  const clues = filled(puzzle);
+  const clues = puzzle.filter(Boolean).length;
   // Boxes are the easiest to scan, so a first puzzle never needs a row or column
   if (steps.every(s => s.unit === 'box'))
-    return clues >= 38 ? 'beginner' : null;
-  return clues >= 28 && clues <= 36 ? 'intermediate' : null;
+    return clues >= 38 ? { level: 'beginner', hardest } : null;
+  return clues >= 28 && clues <= 36 ? { level: 'intermediate', hardest } : null;
 }

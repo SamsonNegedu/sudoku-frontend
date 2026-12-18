@@ -3,9 +3,13 @@ import { describe, expect, it, vi } from 'vitest';
 import i18n from '../i18n';
 import boards from '../data/lessons.json';
 import { videoTutorials } from '../data/videoTutorials';
-import { CELLS, candidates } from '../game/board';
 import { LESSONS } from '../game/lessons';
-import { countSolutions, disguise, readPuzzle } from '../game/puzzle';
+import {
+  countSolutions,
+  disguise,
+  optionsOf,
+  readPuzzle,
+} from '../game/puzzle';
 import { nextStep } from '../game/solver';
 import { useAnalyticsStore } from '../stores/analyticsStore';
 import { useGameStore } from '../stores/gameStore';
@@ -21,24 +25,26 @@ vi.mock('@tanstack/react-router', () => ({
 const button = (name: string) => screen.getByRole('button', { name });
 
 describe('learn', () => {
-  it('AC-19: lists all eight skills with what each does', () => {
+  it('AC-19: lists every skill with what each does', () => {
     render(<LearnPage />);
     for (const { id } of LESSONS)
       expect(screen.getByText(i18n.t(`learn.about.${id}`))).toBeTruthy();
-    expect(LESSONS).toHaveLength(8);
+    expect(LESSONS).toHaveLength(12);
   });
 
   it.each(LESSONS)('AC-22, AC-23, AC-24: boards and video of $id', lesson => {
     const stored = boards[lesson.id as keyof typeof boards];
     expect(new Set(stored).size).toBeGreaterThanOrEqual(4);
-    expect(videoTutorials.some(v => v.id === lesson.video)).toBe(true);
+    if (lesson.video)
+      expect(videoTutorials.some(v => v.id === lesson.video)).toBe(true);
     for (const text of stored)
-      for (const { puzzle } of [readPuzzle(text), disguise(readPuzzle(text))]) {
-        expect(countSolutions(puzzle)).toBe(1);
-        const step = nextStep(
-          CELLS.map(i => candidates({ values: puzzle, notes: [] }, i))
+      for (const board of [readPuzzle(text), disguise(readPuzzle(text))]) {
+        expect(countSolutions(board.puzzle)).toBe(1);
+        // What is crossed out already is never the answer
+        board.crossed?.forEach((digits, i) =>
+          expect(digits).not.toContain(board.solution[i])
         );
-        expect(lesson.skills).toContain(step?.skill);
+        expect(lesson.skills).toContain(nextStep(optionsOf(board))?.skill);
       }
   });
 

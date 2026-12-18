@@ -1,8 +1,10 @@
-import { CELLS, DIGITS, box, col, row } from './board';
+import { CELLS, DIGITS, candidates, box, col, row } from './board';
 
 export interface Puzzle {
   puzzle: number[];
   solution: number[];
+  /** Digits that earlier steps ruled out, per square. Only lessons start with some. */
+  crossed?: number[][];
 }
 
 /** Counts solutions, stopping at `limit`. Fills the emptiest choice first. */
@@ -60,14 +62,34 @@ export function countSolutions(puzzle: number[], limit = 2): number {
   return found;
 }
 
-/** Stored as 81 characters: digits are given, letters answer the empty squares. */
+/**
+ * Stored as 81 characters: digits are given, letters answer the empty squares.
+ * A lesson can add what is crossed out, as square:digits, after a space.
+ */
 export function readPuzzle(stored: string): Puzzle {
-  const solution = [...stored].map(c => Number(c) || c.charCodeAt(0) - 96);
+  const [board, ...rest] = stored.split(' ');
+  const solution = [...board].map(c => Number(c) || c.charCodeAt(0) - 96);
+  const crossed = rest.map(entry => entry.split(':'));
   return {
-    puzzle: solution.map((v, i) => (Number(stored[i]) ? v : 0)),
+    puzzle: solution.map((v, i) => (Number(board[i]) ? v : 0)),
     solution,
+    ...(crossed.length && {
+      crossed: CELLS.map(i =>
+        [...(crossed.find(([cell]) => Number(cell) === i)?.[1] ?? '')].map(
+          Number
+        )
+      ),
+    }),
   };
 }
+
+/** The digits still possible in each square. */
+export const optionsOf = ({ puzzle, crossed }: Puzzle): number[][] =>
+  CELLS.map(i =>
+    candidates({ values: puzzle, notes: [] }, i).filter(
+      d => !crossed?.[i].includes(d)
+    )
+  );
 
 const mixed = (list: number[]) =>
   list
@@ -83,7 +105,7 @@ const mixedLines = () =>
  * The same puzzle in disguise: other digits, rows and columns. It stays just as
  * hard, and one puzzle has billions of these.
  */
-export function disguise({ puzzle, solution }: Puzzle): Puzzle {
+export function disguise({ puzzle, solution, crossed }: Puzzle): Puzzle {
   const digit = [0, ...mixed(DIGITS)];
   const rows = mixedLines();
   const cols = mixedLines();
@@ -93,5 +115,11 @@ export function disguise({ puzzle, solution }: Puzzle): Puzzle {
     return turned ? c * 9 + r : r * 9 + c;
   });
   const change = (grid: number[]) => from.map(i => digit[grid[i]]);
-  return { puzzle: change(puzzle), solution: change(solution) };
+  return {
+    puzzle: change(puzzle),
+    solution: change(solution),
+    ...(crossed && {
+      crossed: from.map(i => crossed[i].map(d => digit[d])),
+    }),
+  };
 }

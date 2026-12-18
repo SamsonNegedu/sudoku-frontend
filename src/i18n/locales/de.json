@@ -39,7 +39,7 @@
     "placeIt": "Eintragen",
     "fixFirst": "Korrigiere zuerst diese Zahl, dann wird es leichter.",
     "started": "Neues Spiel: {{level}}.",
-    "goBack": "Zurück",
+    "goBack": "Voriges Spiel",
     "wrong": "{{digit}} passt hier nicht.",
     "eraseIt": "Löschen",
     "noteTap": "Tippe auf Felder, um {{digit}} zu notieren.",
@@ -105,8 +105,12 @@
       "boxLine": "Block-Linie",
       "nakedPair": "Nacktes Paar",
       "hiddenPair": "Verstecktes Paar",
+      "nakedTriple": "Nacktes Trio",
+      "hiddenTriple": "Verstecktes Trio",
       "xWing": "X-Wing",
+      "skyscraper": "Wolkenkratzer",
       "xyWing": "XY-Wing",
+      "xyzWing": "XYZ-Wing",
       "swordfish": "Schwertfisch"
     },
     "why_pointing_row": "Die {{digit}} des Blocks liegt in dieser Zeile. Streiche sie im Rest der Zeile.",
@@ -125,7 +129,15 @@
     "why_nakedPair_column": "Diese zwei Felder sind {{digit}} und {{b}}. Streiche beide im Rest der Spalte.",
     "why_hiddenPair_column": "Nur diese zwei Felder der Spalte können {{digit}} und {{b}} sein. Streiche den Rest.",
     "longestStop": "Deine längste Pause: {{time}}. Auf dem Brett lag: {{skill}}.",
-    "tookHint": "Tipp genommen nach {{time}}. Auf dem Brett lag: {{skill}}."
+    "tookHint": "Tipp genommen nach {{time}}. Auf dem Brett lag: {{skill}}.",
+    "why_nakedTriple_box": "Diese drei Felder teilen sich {{digits}}. Streiche sie im Rest des Blocks.",
+    "why_hiddenTriple_box": "Nur diese drei Felder des Blocks können {{digits}} sein. Streiche den Rest.",
+    "why_nakedTriple_row": "Diese drei Felder teilen sich {{digits}}. Streiche sie im Rest der Zeile.",
+    "why_hiddenTriple_row": "Nur diese drei Felder der Zeile können {{digits}} sein. Streiche den Rest.",
+    "why_nakedTriple_column": "Diese drei Felder teilen sich {{digits}}. Streiche sie im Rest der Spalte.",
+    "why_hiddenTriple_column": "Nur diese drei Felder der Spalte können {{digits}} sein. Streiche den Rest.",
+    "why_xyzWing": "Eines dieser drei Felder ist {{digit}}. Felder, die alle drei sehen, sind es nicht.",
+    "why_skyscraper": "Eines der zwei freien Enden ist {{digit}}. Felder, die beide sehen, sind es nicht."
   },
   "stats": {
     "empty": "Fülle dieses Brett.",
@@ -198,8 +210,12 @@
       "pointing": "Muss eine Ziffer dort liegen, wo sich Block und Linie kreuzen, streiche sie im Rest von beiden.",
       "nakedPair": "Zwei Felder teilen sich dieselben zwei Ziffern. Ihre Nachbarn können sie nicht haben.",
       "hiddenPair": "Zwei Ziffern passen nur in zwei Felder. Sonst kann dort nichts stehen.",
+      "nakedTriple": "Drei Felder teilen sich dieselben drei Ziffern. Ihre Nachbarn können sie nicht haben.",
+      "hiddenTriple": "Drei Ziffern passen nur in drei Felder. Sonst kann dort nichts stehen.",
       "xWing": "Eine Ziffer in zwei Zeilen und denselben zwei Spalten fällt im Rest dieser Spalten weg.",
+      "skyscraper": "Zwei Zeilen haben eine Ziffer je zweimal und stehen an einem Ende übereinander. Eines der freien Enden hat sie.",
       "xyWing": "Drei Felder mit je zwei Ziffern schließen dort eine Ziffer aus, wo sich zwei von ihnen treffen.",
+      "xyzWing": "Ein XY-Wing, dessen mittleres Feld die Ziffer auch haben kann.",
       "swordfish": "Ein X-Wing mit drei Zeilen und drei Spalten."
     },
     "ask": {
@@ -212,13 +228,15 @@
       "nakedPair": "Finde zwei Felder mit denselben zwei Ziffern. Tippe auf ein Feld, das eine verliert.",
       "hiddenPair": "Zwei Ziffern passen nur in zwei dieser Felder. Tippe auf eines davon.",
       "lines": "{{skill}} mit {{digit}} in diesen Linien. Tippe auf ein Feld, das die {{digit}} verliert.",
-      "xyWing": "Diese drei Felder schließen die {{digit}} aus. Tippe auf ein Feld, das sie verliert."
+      "xyWing": "Diese drei Felder schließen die {{digit}} aus. Tippe auf ein Feld, das sie verliert.",
+      "nakedTriple": "Finde drei Felder, die sich drei Ziffern teilen. Tippe auf ein Feld, das eine verliert.",
+      "hiddenTriple": "Drei Ziffern passen nur in drei dieser Felder. Tippe auf eines davon."
     },
     "wrong": {
       "outside": "Schau in die markierten Felder.",
       "filled": "Dieses Feld ist schon gefüllt.",
       "blocked": "Die {{digit}} steht schon in Zeile, Spalte oder Block.",
-      "neither": "Die zwei Ziffern passen hier nicht.",
+      "neither": "Diese Ziffern passen hier nicht.",
       "pattern": "Dieses Feld gehört zum Muster und behält seine Ziffern.",
       "far": "Das Muster reicht nicht bis zu diesem Feld.",
       "nothing": "Hier gibt es nichts zu streichen."

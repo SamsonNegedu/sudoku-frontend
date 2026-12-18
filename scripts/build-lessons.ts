@@ -1,90 +1,96 @@
-// Picks the lesson boards out of the app's own puzzles. Run:
-// npx vite-node scripts/build-lessons.ts
-// A board qualifies when the skill is the easiest next step from its digits alone.
+// Finds the lesson boards: moments from the app's own puzzles at which the
+// skill is the easiest next step. Boards that still teach their skill are kept.
+// Run: npx vite-node scripts/build-lessons.ts
 import { readFileSync, writeFileSync } from 'node:fs';
-import { LEVELS } from '../src/config/difficulty';
-import { CELLS, candidates } from '../src/game/board';
-import { disguise, readPuzzle } from '../src/game/puzzle';
-import type { Skill, Step } from '../src/game/solver';
+import { related } from '../src/game/board';
+import { LESSONS } from '../src/game/lessons';
+import { optionsOf, readPuzzle } from '../src/game/puzzle';
+import type { Skill } from '../src/game/solver';
 import { nextStep, solveBySkill } from '../src/game/solver';
 
-/** The first board is the example, the others are for practice. */
-const WANTED: Record<string, [Skill, Step['unit']?][]> = {
-  hiddenSingle: [
-    ['hiddenSingle', 'box'],
-    ['hiddenSingle', 'box'],
-    ['hiddenSingle', 'row'],
-    ['hiddenSingle', 'column'],
-  ],
-  nakedSingle: Array(4).fill(['nakedSingle']),
-  pointing: [['pointing'], ['boxLine'], ['pointing'], ['boxLine']],
-  nakedPair: Array(4).fill(['nakedPair']),
-  hiddenPair: Array(4).fill(['hiddenPair']),
-  xWing: Array(4).fill(['xWing']),
-  xyWing: Array(4).fill(['xyWing']),
-  swordfish: Array(4).fill(['swordfish']),
-};
+const PER_LESSON = 4;
+/** Few enough open squares to stay calm, but not nearly solved. */
+const CALM = 24;
 
-interface Found {
-  board: string;
-  source: string;
-  open: number;
+interface Moment {
+  stored: string;
+  from: string;
   skill: Skill;
-  unit: Step['unit'];
+  open: number;
+  /** How many digits earlier steps had crossed out. */
+  crossed: number;
 }
-const found: Found[] = [];
-for (const level of LEVELS)
-  for (const stored of JSON.parse(
-    readFileSync(`src/game/puzzles/${level}.json`, 'utf8')
-  ) as string[])
-    // Turned and shuffled, the same puzzle is solved in another order
-    for (let n = 0; n < 8; n++) {
-      const { puzzle, solution } = disguise(readPuzzle(stored));
-      const values = [...puzzle];
-      const look = () => {
-        const b = { values, notes: [] };
-        const step = nextStep(CELLS.map(i => candidates(b, i)));
-        if (!step) return;
-        found.push({
-          board: solution
-            .map((v, i) => (values[i] ? v : 'abcdefghi'[v - 1]))
-            .join(''),
-          source: stored,
-          open: values.filter(v => !v).length,
-          skill: step.skill,
-          unit: step.unit,
-        });
-      };
-      look();
-      for (const { place } of solveBySkill(puzzle) ?? [])
-        if (place) {
-          values[place.cell] = place.digit;
-          look();
-        }
-    }
 
+/** Every moment on the way through a puzzle. */
+function moments(from: string): Moment[] {
+  const read = readPuzzle(from);
+  const { solution } = read;
+  const values = [...read.puzzle];
+  let options = optionsOf(read);
+  return (solveBySkill(read.puzzle) ?? []).map(step => {
+    const crossed = optionsOf({ puzzle: values, solution }).map((all, i) =>
+      all.filter(d => !options[i].includes(d))
+    );
+    const moment = {
+      stored: [
+        solution.map((v, i) => (values[i] ? v : 'abcdefghi'[v - 1])).join(''),
+        ...crossed.flatMap((out, i) =>
+          out.length ? `${i}:${out.join('')}` : []
+        ),
+      ].join(' '),
+      from,
+      skill: step.skill,
+      open: values.filter(v => !v).length,
+      crossed: crossed.flat().length,
+    };
+    options = options.map((all, i) =>
+      all.filter(
+        d =>
+          !step.removes.some(r => r.cell === i && r.digit === d) &&
+          !(
+            step.place &&
+            (i === step.place.cell ||
+              (d === step.place.digit && related(i, step.place.cell)))
+          )
+      )
+    );
+    if (step.place) values[step.place.cell] = step.place.digit;
+    return moment;
+  });
+}
+
+const all = ['expert', 'master', 'grandmaster']
+  .flatMap(
+    level =>
+      JSON.parse(
+        readFileSync(`src/game/puzzles/${level}.json`, 'utf8')
+      ) as string[]
+  )
+  .flatMap(moments)
+  .filter(m => m.open >= CALM)
+  // The less has happened before, the easier it is to follow
+  .sort((a, b) => a.crossed - b.crossed || a.open - b.open);
+
+const kept: Record<string, string[]> = JSON.parse(
+  readFileSync('src/data/lessons.json', 'utf8')
+);
 const used = new Set<string>();
 const lessons = Object.fromEntries(
-  Object.entries(WANTED).map(([lesson, wanted]) => [
-    lesson,
-    wanted.map(([skill, unit]) => {
-      // A calm board: few open squares, but not nearly solved
-      const pick = found
-        .filter(
-          f =>
-            f.skill === skill &&
-            (!unit || f.unit === unit) &&
-            f.open >= 24 &&
-            !used.has(f.source)
-        )
-        .sort((a, b) => a.open - b.open)[0];
-      if (!pick) throw new Error(`No board for ${skill}`);
-      used.add(pick.source);
-      return pick.board;
-    }),
-  ])
+  LESSONS.map(({ id, skills }) => {
+    const boards = (kept[id] ?? []).filter(stored => {
+      const step = nextStep(optionsOf(readPuzzle(stored)));
+      return step && skills.includes(step.skill);
+    });
+    while (boards.length < PER_LESSON) {
+      const skill = skills[boards.length % skills.length];
+      const next = all.find(m => m.skill === skill && !used.has(m.from));
+      if (!next) throw new Error(`No board for ${skill}`);
+      used.add(next.from);
+      boards.push(next.stored);
+      console.log(skill, `${next.open} open, ${next.crossed} crossed out`);
+    }
+    return [id, boards];
+  })
 );
-const count: Record<string, number> = {};
-for (const f of found) count[f.skill] = (count[f.skill] ?? 0) + 1;
-console.log(count);
 writeFileSync('src/data/lessons.json', JSON.stringify(lessons, null, 2) + '\n');
+console.log(Object.keys(lessons).length, 'lessons');

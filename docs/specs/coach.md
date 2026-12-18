@@ -24,9 +24,13 @@ From easiest to hardest. "Easiest" in the criteria means first in this list.
 3. Pointing pair, and its reverse, box-line
 4. Naked pair
 5. Hidden pair
-6. X-Wing
-7. XY-Wing
-8. Swordfish
+6. Naked triple
+7. Hidden triple
+8. X-Wing
+9. Skyscraper
+10. XY-Wing
+11. XYZ-Wing
+12. Swordfish
 
 ## Acceptance criteria
 
@@ -36,7 +40,7 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 
 - **AC-1**: Given a board with no mistakes, when the next step is asked for, then the answer names the easiest skill that works, the squares that show it, and the digit it places or the possibilities it removes.
 - **AC-2**: Given any puzzle the app makes, when the solver's steps are applied from start to finish, then no step ever contradicts the solution.
-- **AC-3**: Given a board that none of the eight skills can open, when the next step is asked for, then the answer says so instead of naming a skill.
+- **AC-3**: Given a board that none of the skills can open, when the next step is asked for, then the answer says so instead of naming a skill.
 - **AC-4**: Given any board at any level, when a hint is asked for, then it appears within 100 ms with 4x CPU slowdown.
 
 **Hints**
@@ -44,7 +48,7 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 - **AC-5**: Given a step that places a digit, when the player asks for a hint, then it shows where to look, then why, then places the digit, as today.
 - **AC-6**: Given a step that only removes possibilities, when the player asks for a hint, then it shows where to look, then names the skill and why it works with its squares marked, and the last step removes those possibilities from the notes as one undoable action.
 - **AC-7**: Given squares without notes, when a hint removes possibilities from them, then those squares first get their possible digits, in the same undoable action.
-- **AC-8**: Given a board that none of the eight skills can open, when the player asks for a hint, then it says that this spot needs more than the skills it teaches and offers to place one digit.
+- **AC-8**: Given a board that none of the skills can open, when the player asks for a hint, then it says that this spot needs more than the skills it teaches and offers to place one digit.
 - **AC-9**: Given a hint that names a skill, then a link to that skill's lesson is shown; coming back returns to the same game and the same hint.
 
 **After a game**
@@ -58,11 +62,11 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 
 **Learn**
 
-- **AC-19**: Given the start screen, when the player opens Learn, then all eight skills are listed from easiest to hardest, each with one plain sentence on what it does.
+- **AC-19**: Given the start screen, when the player opens Learn, then every skill is listed from easiest to hardest, each with one plain sentence on what it does.
 - **AC-20**: Given a lesson, when it opens, then it shows a real board with the skill's squares marked and explains the move in one or two short sentences.
 - **AC-21**: Given a lesson, when the player chooses Try it, then they make the move themselves on a board; a right move is confirmed, and a wrong one says why it does not work and lets them try again.
 - **AC-22**: Given a lesson, then it has at least three different boards to try, and the player can leave at any point.
-- **AC-23**: Given any lesson board, then it has exactly one solution, and the solver finds the taught skill as the easiest next step on it.
+- **AC-23**: Given any lesson board, then it has exactly one solution, and the solver finds the taught skill as the easiest next step on it. A board may start with notes that easier steps have already crossed out.
 - **AC-24**: Given a skill with a video, then the video is offered after the example and is never needed to finish the lesson. Links to the current video pages keep working.
 - **AC-25**: Given any of the five languages, then every lesson's text is in that language.
 - **AC-26**: Given practice in a lesson, then the unfinished game and the statistics stay as they were.
@@ -70,7 +74,7 @@ Tickets cite these IDs; tests name them (for example `it('AC-3: ...')`). Never r
 **Levels**
 
 - **AC-27**: Given a new game, then its puzzle has exactly one solution and every step to it can be explained by a hint, without guessing.
-- **AC-28**: Given a level, then its puzzles cannot be solved without that level's skills and need nothing harder: Beginner only the last place in a box; Intermediate the last place in a row or column or the last digit for a square; Advanced a pointing pair or box-line; Expert a pair; Master an X-Wing or XY-Wing; Grandmaster a Swordfish, or both wings.
+- **AC-28**: Given a level, then its puzzles cannot be solved without that level's skills and need nothing harder: Beginner only the last place in a box; Intermediate the last place in a row or column or the last digit for a square; Advanced a pointing pair or box-line; Expert a pair or triple; Master an X-Wing, Skyscraper or XY-Wing; Grandmaster an XYZ-Wing or Swordfish. Expert, Master and Grandmaster each mix their skills.
 - **AC-29**: Given a level already played, when a new game starts, then it opens without a wait, also offline, and does not look like an earlier one.
 
 **Everywhere**

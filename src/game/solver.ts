@@ -1,6 +1,15 @@
 // Solves the way a person does: the easiest skill that works, one step at a time.
 import type { Board, UnitName } from './board';
-import { CELLS, DIGITS, UNITS, candidates, place, related } from './board';
+import {
+  CELLS,
+  DIGITS,
+  UNITS,
+  candidates,
+  col,
+  place,
+  related,
+  row,
+} from './board';
 
 /** Easiest first. The order is the order in which they are tried. */
 export type Skill =
@@ -10,8 +19,12 @@ export type Skill =
   | 'boxLine'
   | 'nakedPair'
   | 'hiddenPair'
+  | 'nakedTriple'
+  | 'hiddenTriple'
   | 'xWing'
+  | 'skyscraper'
   | 'xyWing'
+  | 'xyzWing'
   | 'swordfish';
 
 interface Note {
@@ -44,8 +57,15 @@ type Options = number[][];
 const LINES = UNITS.filter(u => u.name !== 'box');
 const BOXES = UNITS.filter(u => u.name === 'box');
 
-const pairs = <T>(list: T[]) =>
-  list.flatMap((a, n) => list.slice(n + 1).map(b => [a, b] as const));
+/** Every choice of `size` items from the list. */
+const groups = <T>(list: T[], size: number): T[][] =>
+  size
+    ? list.flatMap((x, n) =>
+        groups(list.slice(n + 1), size - 1).map(rest => [x, ...rest])
+      )
+    : [[]];
+const union = (lists: number[][]) =>
+  [...new Set(lists.flat())].sort((a, b) => a - b);
 
 const removals = (options: Options, cells: number[], digits: number[]) =>
   cells.flatMap(cell =>
@@ -55,9 +75,6 @@ const removals = (options: Options, cells: number[], digits: number[]) =>
   );
 const without = (cells: number[], not: number[]) =>
   cells.filter(i => !not.includes(i));
-const same = (a: number[], b: number[]) =>
-  a.length === b.length && a.every((x, n) => x === b[n]);
-
 type Finder = (options: Options) => Generator<Step>;
 
 const hiddenSingle: Finder = function* (options) {
@@ -111,39 +128,50 @@ const crossing = (skill: 'pointing' | 'boxLine'): Finder =>
       }
   };
 
-const nakedPair: Finder = function* (options) {
-  for (const { name, cells } of UNITS)
-    for (const two of pairs(cells.filter(i => options[i].length === 2)))
-      if (same(options[two[0]], options[two[1]]))
-        yield {
-          skill: 'nakedPair',
-          area: cells,
-          unit: name,
-          cells: [...two],
-          digits: options[two[0]],
-          removes: removals(options, without(cells, [...two]), options[two[0]]),
-        };
-};
+/** As many squares as digits: those digits are taken for the rest of the unit. */
+const naked = (skill: Skill, size: 2 | 3): Finder =>
+  function* (options) {
+    for (const { name, cells } of UNITS) {
+      const few = cells.filter(
+        i => options[i].length > 1 && options[i].length <= size
+      );
+      for (const group of groups(few, size)) {
+        const digits = union(group.map(i => options[i]));
+        if (digits.length === size)
+          yield {
+            skill,
+            area: cells,
+            unit: name,
+            cells: group,
+            digits,
+            removes: removals(options, without(cells, group), digits),
+          };
+      }
+    }
+  };
 
-const hiddenPair: Finder = function* (options) {
-  for (const { name, cells } of UNITS) {
-    const spots = (d: number) => cells.filter(i => options[i].includes(d));
-    for (const two of pairs(DIGITS.filter(d => spots(d).length === 2)))
-      if (same(spots(two[0]), spots(two[1])))
-        yield {
-          skill: 'hiddenPair',
-          area: cells,
-          unit: name,
-          cells: spots(two[0]),
-          digits: [...two],
-          removes: removals(
-            options,
-            spots(two[0]),
-            DIGITS.filter(d => !two.includes(d))
-          ),
-        };
-  }
-};
+/** As many digits as squares they fit in: nothing else can go there. */
+const hidden = (skill: Skill, size: 2 | 3): Finder =>
+  function* (options) {
+    for (const { name, cells } of UNITS) {
+      const spots = (d: number) => cells.filter(i => options[i].includes(d));
+      const few = DIGITS.filter(
+        d => spots(d).length > 1 && spots(d).length <= size
+      );
+      for (const digits of groups(few, size)) {
+        const group = union(digits.map(spots));
+        if (group.length === size)
+          yield {
+            skill,
+            area: cells,
+            unit: name,
+            cells: group,
+            digits,
+            removes: removals(options, group, without(DIGITS, digits)),
+          };
+      }
+    }
+  };
 
 /** Two (X-Wing) or three (Swordfish) lines whose digit fits only in as many crossing lines. */
 const fish = (skill: 'xWing' | 'swordfish', size: 2 | 3): Finder =>
@@ -160,13 +188,7 @@ const fish = (skill: 'xWing' | 'swordfish', size: 2 | 3): Finder =>
             ),
           }))
           .filter(l => l.at.length > 1 && l.at.length <= size);
-        const groups =
-          size === 2
-            ? pairs(open)
-            : pairs(open).flatMap(([a, b]) =>
-                open.slice(open.indexOf(b) + 1).map(c => [a, b, c])
-              );
-        for (const group of groups) {
+        for (const group of groups(open, size)) {
           const across = [...new Set(group.flatMap(l => l.at))];
           if (across.length !== size) continue;
           const area = group.flatMap(l => l.cells);
@@ -190,6 +212,44 @@ const fish = (skill: 'xWing' | 'swordfish', size: 2 | 3): Finder =>
     }
   };
 
+/** Two lines that hold a digit twice and line up at one end: one of the other ends has it. */
+const skyscraper: Finder = function* (options) {
+  for (const name of ['row', 'column'] as const) {
+    const lines = LINES.filter(u => u.name === name);
+    const across = name === 'row' ? col : row;
+    for (const digit of DIGITS) {
+      const open = lines
+        .map(u => ({
+          area: u.cells,
+          ends: u.cells.filter(i => options[i].includes(digit)),
+        }))
+        .filter(l => l.ends.length === 2);
+      for (const [a, b] of groups(open, 2))
+        for (const n of [0, 1])
+          for (const m of [0, 1]) {
+            if (across(a.ends[n]) !== across(b.ends[m])) continue;
+            const [endA, endB] = [a.ends[1 - n], b.ends[1 - m]];
+            const cells = [...a.ends, ...b.ends];
+            yield {
+              skill: 'skyscraper',
+              area: [...a.area, ...b.area],
+              unit: name,
+              cells,
+              digits: [digit],
+              removes: removals(
+                options,
+                CELLS.filter(
+                  i =>
+                    !cells.includes(i) && related(i, endA) && related(i, endB)
+                ),
+                [digit]
+              ),
+            };
+          }
+    }
+  }
+};
+
 const xyWing: Finder = function* (options) {
   const two = CELLS.filter(i => options[i].length === 2);
   for (const pivot of two) {
@@ -199,7 +259,7 @@ const xyWing: Finder = function* (options) {
         related(i, pivot) &&
         options[i].filter(d => options[pivot].includes(d)).length === 1
     );
-    for (const [a, b] of pairs(wings)) {
+    for (const [a, b] of groups(wings, 2)) {
       const shared = options[a].filter(d => options[b].includes(d));
       if (shared.length !== 1 || options[pivot].includes(shared[0])) continue;
       const cells = [pivot, a, b];
@@ -220,42 +280,72 @@ const xyWing: Finder = function* (options) {
   }
 };
 
+/** Like an XY-Wing, but the middle square can be the digit too, so it must be seen as well. */
+const xyzWing: Finder = function* (options) {
+  const two = CELLS.filter(i => options[i].length === 2);
+  for (const pivot of CELLS.filter(i => options[i].length === 3)) {
+    const wings = two.filter(
+      i =>
+        related(i, pivot) && options[i].every(d => options[pivot].includes(d))
+    );
+    for (const [a, b] of groups(wings, 2)) {
+      const shared = options[a].filter(d => options[b].includes(d));
+      if (shared.length !== 1) continue;
+      const cells = [pivot, a, b];
+      yield {
+        skill: 'xyzWing',
+        area: cells,
+        cells,
+        digits: shared,
+        removes: removals(
+          options,
+          CELLS.filter(
+            i => !cells.includes(i) && cells.every(c => related(i, c))
+          ),
+          shared
+        ),
+      };
+    }
+  }
+};
+
 const FINDERS: [Skill, Finder][] = [
   ['hiddenSingle', hiddenSingle],
   ['nakedSingle', nakedSingle],
   ['pointing', crossing('pointing')],
   ['boxLine', crossing('boxLine')],
-  ['nakedPair', nakedPair],
-  ['hiddenPair', hiddenPair],
+  ['nakedPair', naked('nakedPair', 2)],
+  ['hiddenPair', hidden('hiddenPair', 2)],
+  ['nakedTriple', naked('nakedTriple', 3)],
+  ['hiddenTriple', hidden('hiddenTriple', 3)],
   ['xWing', fish('xWing', 2)],
+  ['skyscraper', skyscraper],
   ['xyWing', xyWing],
+  ['xyzWing', xyzWing],
   ['swordfish', fish('swordfish', 3)],
 ];
 
+/** Easiest first. */
+export const SKILLS = FINDERS.map(([skill]) => skill);
+
 /** The easiest step that gets anywhere, or null if no skill does. */
-export function nextStep(options: Options, not: Skill[] = []): Step | null {
-  for (const [skill, find] of FINDERS) {
-    if (not.includes(skill)) continue;
+export function nextStep(options: Options): Step | null {
+  for (const [, find] of FINDERS)
     for (const step of find(options))
       if (step.place || step.removes.length) return step;
-  }
   return null;
 }
 
 /**
  * Every step from the first to the last, or null if the skills are not enough.
- * Leave skills out to learn whether a puzzle needs them.
  */
-export function solveBySkill(
-  puzzle: number[],
-  not: Skill[] = []
-): Step[] | null {
+export function solveBySkill(puzzle: number[]): Step[] | null {
   const b: Board = { values: puzzle, notes: [] };
   const options = CELLS.map(i => candidates(b, i));
   let left = puzzle.filter(v => !v).length;
   const steps: Step[] = [];
   while (left) {
-    const step = nextStep(options, not);
+    const step = nextStep(options);
     if (!step) return null;
     steps.push(step);
     for (const { cell, digit } of step.removes)

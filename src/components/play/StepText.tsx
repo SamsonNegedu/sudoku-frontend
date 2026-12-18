@@ -15,16 +15,18 @@ export function StepText({ skill, unit, digits, where }: Props) {
     b: digits[1],
   };
   if (where) {
-    if (skill === 'xWing' || skill === 'swordfish')
+    if (skill === 'xWing' || skill === 'skyscraper' || skill === 'swordfish')
       return t(`play.where_${unit}s`, values);
-    if (skill === 'xyWing') return t('play.where_three');
+    if (skill === 'xyWing' || skill === 'xyzWing') return t('play.where_three');
     if (skill === 'pointing') return t('play.where_box');
     return t(`play.where_${unit ?? 'near'}`);
   }
   if (!skill) return t('play.why_beyond');
   if (skill === 'nakedSingle') return t('play.why_digit', values);
   if (skill === 'hiddenSingle') return t(`play.why_${unit}`, values);
-  const why = skill === 'xyWing' ? 'xyWing' : `${skill}_${unit}`;
+  // These read the same for rows and columns, or have no single unit
+  const alike = !unit || skill === 'skyscraper';
+  const why = alike ? skill : `${skill}_${unit}`;
   return (
     <>
       <b>{t(`play.skill.${skill}`)}.</b> {t(`play.why_${why}`, values)}
