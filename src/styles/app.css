@@ -477,7 +477,7 @@ iframe {
   --body: 15px;
   --side: 320px;
   --keys: 56px;
-  --head: max(44px, calc(41px * var(--t)));
+  --head: calc(44px * var(--t));
   --strip: calc(50px * var(--t));
   --gap: 3px;
   --chrome: calc(var(--head) + var(--strip) + 2 * var(--keys) + 98px);
@@ -760,6 +760,21 @@ iframe {
 .dk-head span {
   font-size: calc(var(--body) * var(--t));
   color: var(--fg-dim);
+}
+.dk-time {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.dk-time svg {
+  width: 1em;
+  height: 1em;
+  align-self: center;
+}
+/* The largest text needs the icon's room to stay on two lines */
+.dk[data-size='extraLarge'] .dk-time svg {
+  display: none;
 }
 .dk-strip {
   grid-area: strip;

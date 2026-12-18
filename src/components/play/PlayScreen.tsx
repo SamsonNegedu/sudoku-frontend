@@ -37,6 +37,7 @@ import {
 import { useGameStore } from '../../stores/gameStore';
 import { usePlaySettings } from '../../stores/playSettingsStore';
 import type { GameState } from '../../types';
+import { PlayTime } from './PlayTime';
 
 const FLASH_MS = 900;
 const MOVES: Record<string, [number, number]> = {
@@ -334,6 +335,7 @@ export function PlayScreen({ game }: { game: GameState }) {
         <p>
           <strong>{level}</strong>
           <span>{t('play.toGo', { n: toGo })}</span>
+          <PlayTime game={game} />
         </p>
         <button
           onClick={paused ? resumeGame : pauseGame}

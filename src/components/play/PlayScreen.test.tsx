@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import '../../i18n';
 import save from '../../game/__tests__/save-before-rebuild.json';
 import { loadGame } from '../../game/save';
@@ -18,12 +18,32 @@ describe('play screen', () => {
     render(<GamePage />);
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('AC-10: pausing hides the digits, and the same button resumes', () => {
     fireEvent.click(button('Pause'));
     expect(cells().every(c => c.textContent === '')).toBe(true);
     fireEvent.click(screen.getAllByRole('button', { name: 'Resume' })[0]);
     expect(button('Pause')).toBeTruthy();
     expect(cells()[0].textContent).toBe('8');
+  });
+
+  it('AC-27: the clock runs, and stands still while paused', () => {
+    vi.useFakeTimers({ now: Date.now() });
+    act(() => useGameStore.getState().pauseGame());
+    act(() => useGameStore.getState().resumeGame());
+    const time = () => screen.getByRole('timer').textContent;
+    expect(time()).toBe('0:00');
+    act(() => vi.advanceTimersByTime(65_000));
+    expect(time()).toBe('1:05');
+    fireEvent.click(button('Pause'));
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(time()).toBe('1:05');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Resume' })[0]);
+    act(() => vi.advanceTimersByTime(2_000));
+    expect(time()).toBe('1:07');
   });
 
   it('AC-16: a hint shows where, then why, and only then the digit', () => {
