@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CSSProperties,
+  MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
   ReactNode,
 } from 'react';
@@ -44,6 +45,13 @@ import type { GameState } from '../../types';
 import { PlayTime } from './PlayTime';
 
 const FLASH_MS = 900;
+
+/** A clicked button must not keep the focus: its ring would show at the next key press. */
+const dropFocus = (e: ReactMouseEvent) => {
+  e.preventDefault();
+  if (document.activeElement instanceof HTMLElement)
+    document.activeElement.blur();
+};
 const MOVES: Record<string, [number, number]> = {
   ArrowUp: [-1, 0],
   ArrowDown: [1, 0],
@@ -70,7 +78,11 @@ export function PlayScreen({ game }: { game: GameState }) {
   const [sel, setSel] = useState<number[]>([]);
   const [armed, setArmed] = useState<number | null>(null);
   const [notes, setNotes] = useState(false);
-  const [hint, setHint] = useState<{ data: Hint; step: 1 | 2 } | null>(null);
+  const [hint, setHint] = useState<{
+    data: Hint;
+    step: 1 | 2;
+    byKey: boolean;
+  } | null>(null);
   const [fixFirst, setFixFirst] = useState(false);
   const [flash, setFlash] = useState<number[]>([]);
   const dragging = useRef(false);
@@ -178,7 +190,7 @@ export function PlayScreen({ game }: { game: GameState }) {
   }, []);
 
   /** First where to look, then why, and only then the digit. */
-  const askHint = () => {
+  const askHint = (byKey = false) => {
     if (hint?.step === 1) {
       setHint({ ...hint, step: 2 });
       return;
@@ -201,7 +213,7 @@ export function PlayScreen({ game }: { game: GameState }) {
     if (!data) return;
     recordHint(data);
     setSel([]);
-    setHint({ data, step: 1 });
+    setHint({ data, step: 1, byKey });
   };
   const hintText = () => {
     const { reason, digit: d } = hint!.data;
@@ -326,7 +338,7 @@ export function PlayScreen({ game }: { game: GameState }) {
 
   const locked = paused || solved;
   return (
-    <div className="dk-game" data-notes={notes}>
+    <div className="dk-game" data-notes={notes} onMouseDown={dropFocus}>
       <header className="dk-head">
         <button
           onClick={openHome}
@@ -421,8 +433,8 @@ export function PlayScreen({ game }: { game: GameState }) {
       <section className="dk-dock" aria-label={t('play.controls')}>
         {hint ? (
           <div className="dk-tools dk-hinting">
-            {/* Takes the focus of the Hint button it replaces */}
-            <button autoFocus onClick={askHint}>
+            {/* For keyboard players: takes the focus of the Hint button */}
+            <button autoFocus={hint.byKey} onClick={() => askHint()}>
               {t(hint.step === 1 ? 'play.whyAction' : 'play.placeIt')}
             </button>
             <button onClick={() => setHint(null)}>{t('play.dismiss')}</button>
@@ -463,7 +475,7 @@ export function PlayScreen({ game }: { game: GameState }) {
               <Redo2 size={20} />
               {t('play.redo')}
             </button>
-            <button onClick={askHint} disabled={locked}>
+            <button onClick={e => askHint(e.detail === 0)} disabled={locked}>
               <Lightbulb size={20} />
               {t('play.hint')}
             </button>
