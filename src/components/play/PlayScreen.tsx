@@ -386,6 +386,8 @@ export function PlayScreen({ game }: { game: GameState }) {
     strip = say(t('play.tapStart'), undefined, () => finishTip('start'));
 
   const locked = paused || solved;
+  // A paused board is blank: even a tint would tell where the digits are
+  const marked = !review && !paused;
   return (
     <div className="dk-game" data-notes={notes} onMouseDown={dropFocus}>
       <header className="dk-head">
@@ -438,13 +440,13 @@ export function PlayScreen({ game }: { game: GameState }) {
             hidden={paused}
             isKey={d => isKey(i, d)}
             isOut={d => isOut(i, d)}
-            data-sel={!review && sel.includes(i)}
-            data-peer={!review && sel.length === 1 && related(sel[0], i)}
-            data-same={!review && focusDigit !== null && v === focusDigit}
-            data-hint={shownHint(i)}
-            data-flash={flash.includes(i)}
+            data-sel={marked && sel.includes(i)}
+            data-peer={marked && sel.length === 1 && related(sel[0], i)}
+            data-same={marked && focusDigit !== null && v === focusDigit}
+            data-hint={paused ? undefined : shownHint(i)}
+            data-flash={!paused && flash.includes(i)}
             data-wrong={!paused && isWrong(shown, solution, i)}
-            aria-selected={sel.includes(i)}
+            aria-selected={!paused && sel.includes(i)}
             onPointerDown={e => {
               if (e.button > 0) return;
               if (e.currentTarget.hasPointerCapture(e.pointerId))

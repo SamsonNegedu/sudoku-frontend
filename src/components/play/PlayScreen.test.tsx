@@ -47,11 +47,22 @@ describe('play screen', () => {
   });
 
   it('AC-10: pausing hides the digits, and the same button resumes', () => {
+    const marks = () =>
+      cells().filter(c =>
+        ['sel', 'peer', 'same', 'wrong', 'flash'].some(
+          m => c.getAttribute(`data-${m}`) === 'true'
+        )
+      ).length;
+    fireEvent.pointerDown(cells()[0]);
+    const before = marks();
+    expect(before).toBeGreaterThan(0);
     fireEvent.click(button('Pause'));
     expect(cells().every(c => c.textContent === '')).toBe(true);
+    expect(marks()).toBe(0);
     fireEvent.click(screen.getAllByRole('button', { name: 'Resume' })[0]);
     expect(button('Pause')).toBeTruthy();
     expect(cells()[0].textContent).toBe('8');
+    expect(marks()).toBe(before);
   });
 
   it('AC-27: the clock runs, and stands still while paused', () => {
