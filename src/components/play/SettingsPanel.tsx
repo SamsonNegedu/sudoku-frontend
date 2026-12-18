@@ -13,12 +13,13 @@ import {
 import { useThemeStore } from '../../stores/themeStore';
 
 const SAMPLE = [5, 3, '', 6, '', 9, 4, '', 8];
+// A wide space, as flags run into the name with a normal one
 const LANGUAGES = {
-  en: 'English',
-  de: 'Deutsch',
-  es: 'Español',
-  fr: 'Français',
-  it: 'Italiano',
+  en: '🇺🇸\u2002English',
+  de: '🇩🇪\u2002Deutsch',
+  es: '🇪🇸\u2002Español',
+  fr: '🇫🇷\u2002Français',
+  it: '🇮🇹\u2002Italiano',
 };
 
 export function SettingsPanel({ onClose }: { onClose: () => void }) {
