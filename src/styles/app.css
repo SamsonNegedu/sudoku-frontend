@@ -970,6 +970,10 @@ iframe {
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
+/* When it needs two lines, it breaks between the sentences */
+.dk-hello span {
+  display: inline-block;
+}
 .dk-go {
   min-height: 72px;
   padding: 10px 28px;

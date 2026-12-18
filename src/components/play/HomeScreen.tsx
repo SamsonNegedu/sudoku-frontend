@@ -111,7 +111,7 @@ export function HomeScreen() {
       </button>
       <main>
         <p className="dk-hello" aria-live="polite">
-          {t(`play.${partOfDay()}`)} {status}
+          <span>{t(`play.${partOfDay()}`)}</span> <span>{status}</span>
         </p>
         <button
           className="dk-go"
